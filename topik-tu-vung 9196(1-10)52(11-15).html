@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trắc nghiệm từ vựng TOPIK II – Đọc hiểu</title>
-<meta name="claude:search" content="Bài trắc nghiệm 15 câu từ vựng tiếng Hàn TOPIK II phần đọc hiểu, lấy từ đề 91, 96 và 52 (mỗi đề 5 từ). Người học chọn nghĩa tiếng Việt đúng, xem đáp án ngay và nhận điểm cuối bài. Giao diện đơn giản, giống một bài quiz flashcard.">
+<meta name="claude:search" content="Bài trắc nghiệm 15 câu từ vựng tiếng Hàn TOPIK II phần đọc hiểu, lấy từ đề 91, 96 và 52 (mỗi đề 5 từ). Mỗi câu có 15 giây, người học chọn nghĩa tiếng Việt đúng, xem đáp án ngay và nhận điểm cuối bài. Giao diện đơn giản, giống một bài quiz flashcard.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f7f4;--card:#fff;--tx:#1f2328;--mut:#6b7280;--bd:#d9dce1;--ok:#1a7f4b;--okb:#e3f5ea;--no:#b42318;--nob:#fde8e6;--ac:#3b5bdb}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--card:#20242a;--tx:#e8eaed;--mut:#9aa3af;--bd:#363b44;--ok:#5dd39e;--okb:#16352a;--no:#ff8a80;--nob:#3b1d1a;--ac:#8aa4ff}}
@@ -25,15 +25,21 @@ h1{font-size:20px;margin:8px 0 2px}
 .res{display:none;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;text-align:center;margin:16px 0}
 .res b{font-size:32px}
 button.r{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer;margin-top:8px}
+.tm{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:2px}
+#tb{display:block;height:100%;width:100%;background:var(--ac)}
+#tb.lo{background:var(--no)}
+.tl{font-size:13px;color:var(--mut);text-align:right;margin-top:2px}
+.to{color:var(--no);font-weight:600;margin-top:6px}
 </style>
 </head>
 <body>
 <main>
 <h1>Trắc nghiệm từ vựng TOPIK II – Đọc hiểu</h1>
-<div class="sub">15 câu · mỗi đề 91 / 96 / 52 gồm 5 từ. Chọn nghĩa tiếng Việt đúng.</div>
-<div class="bar"><span id="prog">Đã làm 0/15</span><span id="sc">Đúng 0</span></div>
-<div id="list"></div>
-<div class="res" id="res"><div>Kết quả của bạn</div><b id="fin"></b><div id="msg" style="color:var(--mut);margin-top:4px"></div><button class="r" onclick="location.reload()">Làm lại</button></div>
+<div class="sub">15 câu · mỗi đề 91 / 96 / 52 gồm 5 từ · 15 giây mỗi câu. Hết giờ tính là sai.</div>
+<div class="bar"><span id="prog">Câu 1/15</span><span id="sc">Đúng 0</span></div>
+<div class="tm"><i id="tb"></i></div><div class="tl" id="tl">15 giây</div>
+<div id="box"></div>
+<div class="res" id="res"><div>Kết quả của bạn</div><b id="fin"></b><div id="msg" style="color:var(--mut);margin:4px 0 8px"></div><div id="miss" style="text-align:left;font-size:14px"></div><button class="r" onclick="location.reload()">Làm lại</button></div>
 </main>
 <script>
 var D=[
@@ -54,29 +60,42 @@ var D=[
 ["Đề 52","숨기다","giấu",["đào","tìm","để lại lời nhắn"]]
 ];
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-var score=0,done=0,list=document.getElementById("list");
-sh(D).forEach(function(d,i){
+var T=15,Q=sh(D),i=0,score=0,miss=[],iv,t0,box=document.getElementById("box"),tb=document.getElementById("tb"),tl=document.getElementById("tl");
+function $(id){return document.getElementById(id)}
+function show(){
+  var d=Q[i],answered=false;
+  $("prog").textContent="Câu "+(i+1)+"/15";
+  box.innerHTML="";
   var q=document.createElement("div");q.className="q";
-  q.innerHTML='<div class="tag">Câu '+(i+1)+' · '+d[0]+'</div><div class="w">'+d[1]+'</div>';
-  var answered=false;
-  sh([d[2]].concat(d[3])).forEach(function(t){
-    var b=document.createElement("button");b.className="o";b.textContent=t;
-    b.onclick=function(){
-      if(answered)return;answered=true;done++;
-      var bs=q.querySelectorAll(".o");
-      bs.forEach(function(x){x.disabled=true;if(x.textContent===d[2])x.classList.add("ok")});
-      if(t===d[2])score++;else b.classList.add("no");
-      document.getElementById("prog").textContent="Đã làm "+done+"/15";
-      document.getElementById("sc").textContent="Đúng "+score;
-      if(done===15){var r=document.getElementById("res");r.style.display="block";
-        document.getElementById("fin").textContent=score+"/15";
-        document.getElementById("msg").textContent=score>=13?"Xuất sắc!":score>=9?"Khá tốt, ôn thêm vài từ nữa nhé.":"Cần ôn lại từ vựng, thử làm lại nhé.";
-        r.scrollIntoView({behavior:"smooth"})}
-    };
-    q.appendChild(b);
+  q.innerHTML='<div class="tag">'+d[0]+'</div><div class="w">'+d[1]+'</div>';
+  function finish(chosen){
+    if(answered)return;answered=true;clearInterval(iv);
+    q.querySelectorAll(".o").forEach(function(x){x.disabled=true;if(x.textContent===d[2])x.classList.add("ok");else if(x.textContent===chosen)x.classList.add("no")});
+    if(chosen===d[2])score++;else{miss.push(d);if(chosen===null){var n=document.createElement("div");n.className="to";n.textContent="Hết giờ!";q.appendChild(n)}}
+    $("sc").textContent="Đúng "+score;
+    setTimeout(function(){i++;if(i<15)show();else fin()},1600);
+  }
+  sh([d[2]].concat(d[3])).forEach(function(x){
+    var b=document.createElement("button");b.className="o";b.textContent=x;
+    b.onclick=function(){finish(x)};q.appendChild(b);
   });
-  list.appendChild(q);
-});
+  box.appendChild(q);
+  t0=Date.now();tb.style.width="100%";tb.className="";
+  iv=setInterval(function(){
+    var left=T-(Date.now()-t0)/1000;if(left<0)left=0;
+    tb.style.width=(left/T*100)+"%";tl.textContent=Math.ceil(left)+" giây";
+    if(left<=5)tb.className="lo";
+    if(left<=0)finish(null);
+  },100);
+}
+function fin(){
+  box.innerHTML="";tb.style.width="0";tl.textContent="Hoàn thành";
+  var r=$("res");r.style.display="block";
+  $("fin").textContent=score+"/15";
+  $("msg").textContent=score>=13?"Xuất sắc!":score>=9?"Khá tốt, ôn thêm vài từ nữa nhé.":"Cần ôn lại từ vựng, thử làm lại nhé.";
+  if(miss.length){var h="<b style='font-size:15px'>Từ cần ôn lại:</b><br>";miss.forEach(function(m){h+=m[1]+" = "+m[2]+"<br>"});$("miss").innerHTML=h}
+}
+show();
 </script>
 </body>
 </html>
