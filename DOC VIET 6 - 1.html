@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빵의 역사 – Trắc nghiệm ôn tập</title>
+<style>
+:root{--bg:#FBF4E8;--br:#7A4A1E;--dk:#2F1B0F;--tl:#CDE5DF;--td:#2F6B5E;--ok:#2e7d4f;--no:#b3392f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dk);font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{color:var(--br);font-size:26px;margin:8px 0 4px}
+.sub{color:#8A6A4F;margin:0 0 18px}
+.card{background:#fff;border:1px solid #E0D2BC;border-radius:12px;padding:18px;margin-bottom:16px}
+label{font-weight:700;color:var(--td)}
+input[type=text]{width:100%;padding:10px;border:1px solid #cdbb9f;border-radius:8px;font-size:16px;margin:8px 0 14px}
+button{background:var(--br);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px;cursor:pointer}
+button.alt{background:var(--td)}
+button:disabled{opacity:.5;cursor:default}
+.tag{display:inline-block;background:var(--tl);color:var(--td);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
+.q{font-size:18px;font-weight:700;margin:4px 0 12px;white-space:pre-line}
+.opt{display:block;width:100%;text-align:left;background:#FBF4E8;color:var(--dk);border:1px solid #E0D2BC;margin:8px 0;padding:12px}
+.opt:hover:not(:disabled){border-color:var(--br)}
+.opt.ok{background:#dff0e5;border-color:var(--ok)}
+.opt.no{background:#f7dedb;border-color:var(--no)}
+.exp{margin-top:12px;padding:12px;background:var(--tl);border-radius:8px;font-size:15px;white-space:pre-line}
+.bar{height:8px;background:#E0D2BC;border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--td);width:0}
+.score{font-size:40px;font-weight:700;color:var(--br)}
+.hide{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:6px;border-bottom:1px solid #eee;vertical-align:top}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>빵의 역사 · Trắc nghiệm ôn tập</h1>
+  <p class="sub">경희한국어 고급 1 읽고 쓰기 · Unit 1 · 10 câu</p>
+
+  <div id="start" class="card">
+    <label for="name">Họ tên học viên</label>
+    <input id="name" type="text" placeholder="Nhập họ tên rồi bấm Bắt đầu" maxlength="60">
+    <button id="go">Bắt đầu</button>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="card">
+      <span class="tag" id="tag"></span>
+      <div class="q" id="q"></div>
+      <div id="opts"></div>
+      <div class="exp hide" id="exp"></div>
+      <p><button id="next" class="alt hide">Câu tiếp</button></p>
+    </div>
+  </div>
+
+  <div id="result" class="card hide">
+    <div>Kết quả của <b id="who"></b></div>
+    <div class="score"><span id="sc"></span>/10</div>
+    <p id="msg"></p>
+    <table id="review"></table>
+    <p style="margin-top:14px"><button id="again">Làm lại</button> <span id="sent"></span></p>
+  </div>
+</div>
+
+<script>
+// Điền địa chỉ Google Apps Script (Web app) vào đây nếu muốn nhận kết quả của học viên. Để trống = không gửi.
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwktcg6NyMbycyKCd8C3SD8hnx-DxoCCVkymSMs78ngssHXMV5aIRykRC7vv2nf3gE/exec";
+
+const QS = [
+ {t:"Từ vựng",q:"빵은 서양 사람들의 식탁에서 빼놓을 수 없는 ( )이다.",o:["주식","임금","신분","화폐"],a:0,
+  e:"주식 = lương thực chính. 빼놓을 수 없는 + 주식: không thể thiếu, là lương thực chính.\n임금 = tiền công, 신분 = địa vị, 화폐 = tiền tệ."},
+ {t:"Từ vựng",q:"Từ nào có nghĩa là \"bắt nguồn, có nguồn gốc\"?\n(빵은 기원전 4,000년경 이집트에서 ~ 했다.)",o:["대체하다","유래하다","지급하다","발명되다"],a:1,
+  e:"유래하다 = bắt nguồn. 대체하다 = thay thế, 지급하다 = chi trả, 발명되다 = được phát minh."},
+ {t:"Ngữ pháp",q:"밀가루에 물과 소금, 효모를 넣고 ( ) 다음 구워서 만듭니다.",o:["반죽한","반죽하는","반죽할","반죽했던"],a:0,
+  e:"-(으)ㄴ 다음 = sau khi… Dùng với động từ ở dạng -(으)ㄴ: 반죽하다 → 반죽한 다음 (nhào xong rồi mới nướng)."},
+ {t:"Ngữ pháp",q:"제빵 기술이 발전하고 생산량이 늘면서 누구나 빵을 주식으로 ( ).",o:["먹을 수 없었다","먹게 되었다","먹기 위해서였다","먹지 않았다"],a:1,
+  e:"-게 되다 = dần trở nên…, kết quả hình thành qua một quá trình: 먹게 되었다 = đã dần ăn bánh mì như lương thực chính."},
+ {t:"Ngữ pháp",q:"빵을 화폐처럼 임금으로 지급하기도 했다.\nCâu này có nghĩa là gì?",o:["Bánh mì luôn luôn được dùng để trả công","Bánh mì cũng có lúc được dùng để trả công","Bánh mì không bao giờ được dùng để trả công","Bánh mì bắt buộc phải dùng để trả công"],a:1,
+  e:"-기도 하다 = cũng (có lúc) làm… Nó bổ sung một cách làm khác, không nói đó là cách duy nhất hay thường xuyên."},
+ {t:"Ngữ pháp",q:"모든 사람이 같은 빵을 먹었던 것은 아니다.\nCâu này có nghĩa là gì?",o:["Không ai ăn cùng một loại bánh","Tất cả mọi người đều ăn cùng một loại bánh","Không phải ai cũng ăn cùng một loại bánh","Mọi người đều không ăn bánh"],a:2,
+  e:"-았/었던 것은 아니다 phủ định một phần: \"không phải là (tất cả đều) đã ăn…\". Khác với \"tất cả đều không ăn\"."},
+ {t:"Ngữ pháp",q:"가난한 사람들은 검은 빵을 먹었는데 실제로는 그것( ) 얻기 어려울 때가 많았다.",o:["마저도","에게","으로","보다"],a:0,
+  e:"N + 마저(도) = ngay cả… (cũng). 그것마저도 = ngay cả (loại bánh đen thô) đó cũng…, nhấn mạnh sự thiếu thốn."},
+ {t:"Ngữ pháp",q:"기근과 전쟁이 계속되면서 삶은 비참해졌다. ( ) 하얀 빵에 대한 열망은 더욱 커져만 갔다.\n(Chọn từ nghĩa \"càng như vậy thì càng…\")",o:["그러나","그래서","그럴수록","뿐만 아니라"],a:2,
+  e:"그럴수록 = 그렇다 + -(으)ㄹ수록: càng trong hoàn cảnh như vậy thì càng… Đi cùng 더욱 ở vế sau."},
+ {t:"Đọc hiểu",q:"Theo bài đọc, vì sao ở thời Trung cổ chỉ người giàu mới ăn được bánh mì trắng?",o:["Vì bánh mì trắng chỉ làm được ở Ai Cập","Vì làm từ bột mì cao cấp đã tinh chế (정제) nhiều lần","Vì làm từ hạt sồi và yến mạch","Vì luật cấm người nghèo ăn bánh mì trắng"],a:1,
+  e:"여러 번 정제한 고급 밀가루로 만들어야 했기 때문에 부자들만 먹을 수 있는 음식이었다. (-기 때문에 chỉ nguyên nhân)"},
+ {t:"Đọc hiểu",q:"어떤 빵을 먹느냐가 그 사람의 신분을 나타낸 것이다.\nCâu này có nghĩa là gì?",o:["Người có địa vị cao thì không ăn bánh mì","Loại bánh mì một người ăn thể hiện địa vị của người đó","Địa vị xã hội quyết định giá của bánh mì","Ai ăn nhiều bánh mì thì có địa vị cao"],a:1,
+  e:"먹느냐 = câu hỏi gián tiếp \"ăn loại nào?\", thêm 가 làm chủ ngữ. 나타낸 것이다 = chính là thể hiện (kết luận của tác giả)."}
+];
+
+const $ = id => document.getElementById(id);
+let order, i, score, log, name;
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+
+$("go").onclick = () => {
+  name = $("name").value.trim();
+  if(!name){ $("name").focus(); return; }
+  i = 0; score = 0; log = [];
+  $("start").classList.add("hide"); $("result").classList.add("hide"); $("quiz").classList.remove("hide");
+  show();
+};
+
+function show(){
+  const Q = QS[i];
+  $("bar").style.width = (i/QS.length*100)+"%";
+  $("tag").textContent = "Câu "+(i+1)+"/"+QS.length+" · "+Q.t;
+  $("q").textContent = Q.q;
+  $("exp").classList.add("hide"); $("next").classList.add("hide");
+  const idx = shuffle(Q.o.map((_,k)=>k));
+  $("opts").innerHTML = "";
+  idx.forEach(k=>{
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = Q.o[k];
+    b.onclick = () => pick(b,k,idx);
+    $("opts").appendChild(b);
+  });
+}
+
+function pick(btn,k,idx){
+  const Q = QS[i], right = k===Q.a;
+  if(right) score++;
+  log.push({n:i+1,ok:right});
+  [...$("opts").children].forEach((b,pos)=>{
+    b.disabled = true;
+    if(idx[pos]===Q.a) b.classList.add("ok");
+  });
+  if(!right) btn.classList.add("no");
+  $("exp").textContent = (right?"Đúng! ":"Chưa đúng. ")+"\n"+Q.e;
+  $("exp").classList.remove("hide");
+  $("next").textContent = i===QS.length-1 ? "Xem kết quả" : "Câu tiếp";
+  $("next").classList.remove("hide");
+}
+
+$("next").onclick = () => { i++; i<QS.length ? show() : finish(); };
+
+function finish(){
+  $("quiz").classList.add("hide"); $("result").classList.remove("hide");
+  $("who").textContent = name; $("sc").textContent = score;
+  $("msg").textContent = score>=9 ? "Xuất sắc!" : score>=7 ? "Tốt, ôn lại các câu sai nhé." : "Hãy xem lại slide từ vựng và ngữ pháp rồi làm lại.";
+  $("review").innerHTML = log.map(l=>"<tr><td>Câu "+l.n+"</td><td>"+(l.ok?"✔ Đúng":"✘ Sai")+"</td><td>"+(l.ok?"":QS[l.n-1].o[QS[l.n-1].a])+"</td></tr>").join("");
+  $("sent").textContent = "";
+  if(SUBMIT_URL){
+    fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
+      body:JSON.stringify({name:name,score:score,total:QS.length,time:new Date().toISOString(),quiz:"bread-history"})})
+      .then(()=>{$("sent").textContent="Đã gửi kết quả cho giáo viên.";})
+      .catch(()=>{$("sent").textContent="Không gửi được kết quả.";});
+  }
+}
+
+$("again").onclick = () => { $("result").classList.add("hide"); $("start").classList.remove("hide"); };
+</script>
+</body>
+</html>
