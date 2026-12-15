@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ngữ pháp 2: (는/ㄴ)다니(요)?</title>
+<style>
+:root{--bg:#eef6fb;--card:#fff;--ink:#2d3a4a;--sub:#6b7b8d;--pink:#f4a6bd;--pink-d:#e0708f;--blue:#a9d3ee;--blue-d:#4f95c4;--cream:#fff6e8;--ok:#5cb88a;--bad:#e5677f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans KR","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:18px}
+.wrap{width:100%;max-width:560px}
+.card{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 6px 24px rgba(79,149,196,.15)}
+.hidden{display:none}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--sub);font-size:14px;margin-bottom:18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tag{background:var(--cream);border-radius:20px;padding:5px 12px;font-size:13px}
+label{display:block;font-size:14px;margin:12px 0 5px;font-weight:600}
+input{width:100%;padding:12px 14px;border:2px solid var(--blue);border-radius:12px;font-size:16px;font-family:inherit}
+input:focus{outline:none;border-color:var(--pink-d)}
+button{font-family:inherit;cursor:pointer}
+.btn{width:100%;margin-top:20px;padding:14px;border:0;border-radius:14px;background:var(--pink-d);color:#fff;font-size:18px;font-weight:700}
+.btn:hover{background:#d25f80}
+.btn.alt{background:var(--blue-d)}
+.err{color:var(--bad);font-size:14px;margin-top:10px;min-height:18px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub);margin-bottom:10px}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.b-v{background:var(--blue);color:#1e4f72}.b-g{background:var(--pink);color:#7a2a43}
+.gname{font-size:14px;color:var(--sub);margin-bottom:6px}
+.bar{height:12px;background:#e6eef5;border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:100%;background:var(--ok);border-radius:8px}
+.sec{font-size:22px;font-weight:800;text-align:right;min-height:30px}
+.q{font-size:21px;line-height:1.55;margin:14px 0 18px;font-weight:600;white-space:pre-line}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:14px 16px;border:2px solid var(--blue);background:#fff;border-radius:14px;font-size:17px;color:var(--ink)}
+.opt:hover{background:var(--cream);border-color:var(--pink)}
+.opt.sel{background:var(--blue);border-color:var(--blue-d)}
+.opt.right{background:#dff3e8;border-color:var(--ok);font-weight:700}
+.opt.bad{background:#fde3e8;border-color:var(--bad);text-decoration:line-through}
+.exp{font-size:15px;line-height:1.55;background:var(--cream);border-radius:12px;padding:10px 14px;margin-top:10px}
+.exp:empty{display:none}
+.note{font-size:15px;font-weight:700;margin-top:10px;min-height:22px}
+.score{font-size:46px;font-weight:800;color:var(--pink-d);text-align:center;margin:6px 0}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #d5e3ee;font-size:16px}
+.st{font-size:14px;margin:14px 0 4px;text-align:center}
+.wrong{background:var(--cream);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:15px;line-height:1.5}
+.wrong b{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- MÀN HÌNH BẮT ĐẦU -->
+<div id="s-start" class="card">
+  <h1>Ngữ pháp 2: (는/ㄴ)다니(요)?</h1>
+  <div class="sub">Ôn tập 경희한국어 중급 2 · 10 câu ngữ pháp</div>
+  <div class="tags">
+    <span class="tag">10 câu</span>
+    <span class="tag">25 giây/câu</span>
+  </div>
+  <label for="ten">Họ và tên học viên</label>
+  <input id="ten" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name">
+  <label for="lop">Lớp</label>
+  <input id="lop" placeholder="Ví dụ: Trung cấp 2 - tối 2-4-6">
+  <div class="err" id="err"></div>
+  <button class="btn" id="bat-dau">Bắt đầu làm bài</button>
+</div>
+
+<!-- MÀN HÌNH LÀM BÀI -->
+<div id="s-quiz" class="card hidden">
+  <div class="top"><span id="tien-do"></span><span id="diem-tam"></span></div>
+  <div class="gname" id="gname"></div>
+  <span class="badge" id="badge"></span>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="sec" id="sec"></div>
+  <div class="q" id="q"></div>
+  <div id="opts"></div>
+  <div class="note" id="note"></div>
+  <div class="exp" id="exp"></div>
+  <button class="btn alt hidden" id="next">Câu tiếp theo</button>
+</div>
+
+<!-- MÀN HÌNH KẾT QUẢ -->
+<div id="s-end" class="card hidden">
+  <h1 style="text-align:center">Hoàn thành! 🎉</h1>
+  <div class="sub" style="text-align:center" id="who"></div>
+  <div class="score" id="tong"></div>
+  <div class="row"><span id="r-lb">Điểm ngữ pháp</span><b id="r-v"></b></div>
+  <div class="row"><span>Tổng thời gian</span><b id="r-t"></b></div>
+  <div class="st" id="st"></div>
+  <button class="btn alt hidden" id="gui-lai">Gửi lại kết quả</button>
+  <h3 style="margin:22px 0 4px">Các câu cần xem lại</h3>
+  <div id="sai"></div>
+  <a class="btn alt" href="trung2.html#trung4/nguphap" style="display:block;text-align:center;text-decoration:none">Về danh sách bài</a>
+  <button class="btn" onclick="location.reload()">Làm lại</button>
+</div>
+
+</div>
+
+<script src="config.js"></script>
+<script>
+/* ====== CÀI ĐẶT ====== */
+// Link Apps Script được đặt trong file config.js (sửa 1 lần cho tất cả bài)
+const SCRIPT_URL = (window.CONFIG && window.CONFIG.SCRIPT_URL) || "";
+const TEN_BAI = "Ngữ pháp 2: (는/ㄴ)다니(요)?";
+const LOAI = "g";
+const GIAY = {v:15, g:25};
+const NHAN = {2:"Ngữ pháp 2: (는/ㄴ)다니(요)?"};
+
+/* ====== CÂU HỎI ======  o[0] là đáp án đúng (web tự xáo trộn khi làm bài) */
+const Q = [
+  {"g":2,"t":"g","q":"남자가 치마를 ( )?","o":["입는다니","입은다니","입으라니","입자니"],"e":"Động từ + -는/ㄴ다니(요)?: 입다 có patchim → 입는다니."},
+  {"g":2,"t":"g","q":"가: 나츠미 씨, 이 정도 가격이면 저렴하지 않아요?\n나: ( )? 그것보다 싼 책장이 얼마나 많은데요.","o":["저렴하다니요","저렴한다니요","저렴하냐니요","저렴하자니요"],"e":"Tính từ + -다니(요)?, không thêm -ㄴ/는."},
+  {"g":2,"t":"g","q":"가: 여기가 서울에서 제일 유명한 맛집이래요.\n나: 여기가 ( )? 음식 맛이 너무 평범한데요.","o":["맛집이라니요","맛집이다니요","맛집한다니요","맛집인다니요"],"e":"Danh từ + -(이)라니(요)?: 맛집 có patchim → 맛집이라니요."},
+  {"g":2,"t":"g","q":"수지 씨가 이틀 동안 잠만 ( )?","o":["잤다니","잔다니","자겠다니","자라니"],"e":"Quá khứ dùng -았/었다니(요)?: 자다 → 잤다니."},
+  {"g":2,"t":"g","q":"가: 이번 주는 바쁘니까 다음 주에 만나서 이야기합시다.\n나: 다음 주에 ( )? 우리 내일 보기로 했잖아요.","o":["만나자니요","만난다니요","만나냐니요","만나라니요"],"e":"Nhắc lại lời đề nghị 'cùng làm' (-ㅂ시다) dùng -자니(요)?. Nhắc lại câu hỏi dùng -냐니, nhắc lại mệnh lệnh dùng -(으)라니."},
+  {"g":2,"t":"g","q":"가: 한나 씨가 남자 친구와 심하게 다퉈서 서로 연락도 안 한대요.\n나: 연락도 안 ( )? 아까 두 사람이 사이좋게 손잡고 가는 걸 봤는데요.","o":["한다니요","하라니요","하냐니요","하자니요"],"e":"Động từ + -는/ㄴ다니요?: nhắc lại lời người kia với thái độ không đồng ý. 하다 → 한다니요."},
+  {"g":2,"t":"g","q":"가: 할머니께서 병원에 입원하셨대요.\n나: 입원( )? 어디가 편찮으신데요?","o":["하셨다니요","하신다니요","하시라니요","하시자니요"],"e":"Việc đã xảy ra dùng -았/었다니(요)?: 입원하셨다니요."},
+  {"g":2,"t":"g","q":"가: 레아 씨가 좀 아프대요.\n나: ( )? 오전에 교실에서 만났을 때는 괜찮았는데요.","o":["아프다니요","아픈다니요","아프냐니요","아프자니요"],"e":"Tính từ + -다니(요)?, không thêm -ㄴ/는: 아프다니요."},
+  {"g":2,"t":"g","q":"가: 방학 기간 동안 집을 비워 두셔도 전기 요금을 내셔야 합니다.\n나: 집을 비워 둬도 전기 요금을 ( )? 사용하지도 않은 요금을 왜 내야 하나요?","o":["내라니요","낸다니요","내냐니요","내자니요"],"e":"Nhắc lại một mệnh lệnh/yêu cầu dùng -(으)라니(요)?: 내라니요."},
+  {"g":2,"t":"g","q":"'-ㄴ/는다니(요)?' thể hiện thái độ nào của người nói?","o":["Ngạc nhiên, không tin, hơi phản đối","Vui mừng, cảm ơn","Xin lỗi, hối hận","Mong muốn, hy vọng"],"e":"Dùng để nhắc lại lời người khác với cảm xúc ngạc nhiên, không tin hoặc không đồng ý."}
+];
+
+/* ====== XỬ LÝ ====== */
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+let ten, lop, idx=0, dung=0, timer=null, t0=0, canh=0, chiTiet=[], payload=null, daChon=false;
+const D = {v:0,g:0,1:0,2:0,3:0};
+
+$("bat-dau").onclick = () => {
+  ten = $("ten").value.trim(); lop = $("lop").value.trim();
+  if(!ten || !lop){ $("err").textContent = "Vui lòng nhập đủ họ tên và lớp."; return; }
+  $("s-start").classList.add("hidden"); $("s-quiz").classList.remove("hidden");
+  hien();
+};
+
+function hien(){
+  const c = Q[idx]; daChon = false;
+  $("tien-do").textContent = "Câu " + (idx+1) + "/" + Q.length;
+  $("diem-tam").textContent = ten;
+  $("gname").textContent = NHAN[c.g];
+  const b = $("badge"); b.textContent = c.t==="v" ? "Từ vựng · 15 giây" : "Ngữ pháp · 25 giây";
+  b.className = "badge " + (c.t==="v" ? "b-v" : "b-g");
+  $("q").textContent = c.q;
+  $("note").textContent = ""; $("exp").textContent = ""; $("next").classList.add("hidden");
+  const box = $("opts"); box.innerHTML = "";
+  shuffle(c.o).forEach(text => {
+    const bt = document.createElement("button");
+    bt.className = "opt"; bt.textContent = text;
+    bt.onclick = () => chon(bt, text);
+    box.appendChild(bt);
+  });
+  canh = GIAY[c.t]; t0 = Date.now(); dem();
+}
+
+function dem(){
+  clearInterval(timer);
+  const tong = canh*1000;
+  timer = setInterval(() => {
+    const con = Math.max(0, tong - (Date.now()-t0));
+    $("bar").style.width = (con/tong*100) + "%";
+    $("bar").style.background = con < tong*0.3 ? "var(--bad)" : "var(--ok)";
+    $("sec").textContent = Math.ceil(con/1000) + " giây";
+    if(con <= 0){ clearInterval(timer); daChon = true; reveal(null, null); }
+  }, 100);
+}
+
+function chon(bt, text){
+  if(daChon) return; daChon = true;
+  clearInterval(timer);
+  reveal(bt, text);
+}
+
+// Hiện đáp án đúng/sai rồi mới sang câu tiếp
+function reveal(bt, text){
+  const c = Q[idx];
+  const giay = Math.min(canh, +((Date.now()-t0)/1000).toFixed(1));
+  const ok = text === c.o[0];
+  const note = $("note");
+  document.querySelectorAll(".opt").forEach(x => {
+    x.disabled = true;
+    if(x.textContent === c.o[0]) x.classList.add("right");
+  });
+  if(ok){
+    note.style.color = "var(--ok)"; note.textContent = "✅ Chính xác!";
+  } else {
+    if(bt) bt.classList.add("bad");
+    note.style.color = "var(--bad)";
+    note.textContent = text === null ? "⏰ Hết giờ! Đáp án đúng: " + c.o[0] : "❌ Chưa đúng. Đáp án đúng: " + c.o[0];
+  }
+  if(ok){ setTimeout(() => ghi(text, giay), 700); return; }
+  if(c.e) $("exp").textContent = "💡 " + c.e;
+  const nb = $("next"); nb.classList.remove("hidden");
+  nb.onclick = () => { nb.classList.add("hidden"); ghi(text, giay); };
+}
+
+function ghi(text, giay){
+  const c = Q[idx];
+  const ok = text === c.o[0];
+  if(ok){ dung++; D[c.t==="v"?"v":"g"]++; D[c.g]++; }
+  chiTiet.push({cau:idx+1, nhom:c.g, loai:c.t, chon:text||"(hết giờ)", dapan:c.o[0], dung:ok?1:0, giay:giay});
+  idx++;
+  if(idx < Q.length) hien(); else ketThuc();
+}
+
+function ketThuc(){
+  clearInterval(timer);
+  $("s-quiz").classList.add("hidden"); $("s-end").classList.remove("hidden");
+  const tg = chiTiet.reduce((s,x)=>s+x.giay,0);
+  const m = Math.floor(tg/60), s = Math.round(tg%60);
+  $("who").textContent = ten + " – " + lop;
+  $("tong").textContent = dung + " / " + Q.length;
+  $("r-v").textContent = dung + " / " + Q.length;
+  $("r-t").textContent = m + " phút " + s + " giây";
+  const sai = chiTiet.filter(x => !x.dung);
+  $("sai").innerHTML = sai.length ? "" : "<div class='wrong'>Bạn làm đúng tất cả. Giỏi quá! 👏</div>";
+  sai.forEach(x => {
+    const q = Q[x.cau-1];
+    const d = document.createElement("div"); d.className = "wrong";
+    d.innerHTML = "<b></b>"; d.firstChild.textContent = "Câu " + x.cau + ": ";
+    d.append(q.q.replace(/\n/g," ") + "  →  đáp án đúng: ");
+    const bb = document.createElement("b"); bb.textContent = x.dapan; d.append(bb); if(q.e) d.append("  💡 " + q.e);
+    $("sai").appendChild(d);
+  });
+  payload = {
+    thoiGian: new Date().toLocaleString("vi-VN"),
+    hoTen: ten, lop: lop, tenBai: TEN_BAI,
+    tongDiem: dung, tongCau: Q.length,
+    tuVung: LOAI==="v"?dung:"", nguPhap: LOAI==="g"?dung:"",
+    nguPhap1: "", nguPhap2: "", nguPhap3: "",
+    tongGiay: Math.round(tg),
+    chiTiet: JSON.stringify(chiTiet)
+  };
+  gui();
+}
+
+function gui(){
+  const st = $("st");
+  if(SCRIPT_URL.indexOf("script.google.com") === -1){
+    st.textContent = "⚠️ Chưa cài link Google Sheet nên kết quả chưa được lưu."; return;
+  }
+  st.textContent = "Đang gửi kết quả cho giáo viên...";
+  $("gui-lai").classList.add("hidden");
+  fetch(SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload)})
+    .then(() => { st.textContent = "✅ Đã gửi kết quả cho giáo viên."; })
+    .catch(() => { st.textContent = "❌ Gửi chưa được. Kiểm tra mạng rồi bấm gửi lại."; $("gui-lai").classList.remove("hidden"); });
+}
+$("gui-lai").onclick = gui;
+</script>
+</body>
+</html>
