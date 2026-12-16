@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz từ vựng TOPIK II</title>
+<meta name="claude:search" content="Quiz trắc nghiệm 15 câu từ vựng tiếng Hàn trung cấp cho người Việt, lấy từ phần đọc TOPIK II đề 83, 91, 96. Mỗi câu đếm ngược 15 giây, chọn sai sẽ hiện đáp án đúng.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9eef6;--card:#fff;--ink:#17233f;--mute:#56627d;--line:#c9d3e6;--blue:#2747c7;--on:#fff;--ok:#0f7a52;--okbg:#dcf3e8;--no:#c22f3f;--nobg:#fbe3e5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111828;--card:#1a2338;--ink:#edf1fb;--mute:#a7b2cc;--line:#33415f;--blue:#8ea4ff;--on:#111828;--ok:#62d6a6;--okbg:#143a30;--no:#ff8c96;--nobg:#46202a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111828;--card:#1a2338;--ink:#edf1fb;--mute:#a7b2cc;--line:#33415f;--blue:#8ea4ff;--on:#111828;--ok:#62d6a6;--okbg:#143a30;--no:#ff8c96;--nobg:#46202a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 16px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:22px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 8px}
+p{margin:0 0 16px;color:var(--mute)}
+button{font:inherit;cursor:pointer;border-radius:6px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.main{width:100%;background:var(--blue);color:var(--on);border:0;padding:14px;font-weight:600}
+.top{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.bar{height:10px;background:var(--line);margin-bottom:20px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.low .bar i{background:var(--no)}
+.low #sec{color:var(--no)}
+.word{font:2.4rem/1.3 "Gowun Dodum","Malgun Gothic",sans-serif;text-align:center;margin:0 0 4px}
+.ask{text-align:center}
+.opt{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);padding:12px 14px;margin-bottom:10px}
+.opt b{font-weight:800}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--no)}
+#fb{min-height:3em;font-weight:600;margin:6px 0 12px}
+li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<main><div class="card" id="app"></div></main>
+<script>
+// [từ, nghĩa, đề, 3 đáp án nhiễu, hỏi ngược Việt→Hàn]
+const DATA=[
+["최초","đầu tiên",83,["cuối cùng","tốt nhất","gần đây"]],
+["주목받다","nhận được sự chú ý",83,["nhận giải thưởng","bị phê bình","được mời tham dự"]],
+["발표하다","công bố, xuất bản",83,["phát hiện","thẩm định","thể hiện, diễn đạt"]],
+["심사하다","thẩm định, chấm giải",83,["điều tra tai nạn","dự thi","tư vấn"]],
+["상상하다","tưởng tượng",83,["상징하다","감상하다","상담하다"],1],
+["배려하다","quan tâm, nghĩ cho người khác",91,["배달하다","배우다","반대하다"],1],
+["저렴하다","rẻ, phải chăng",91,["đắt đỏ","tiện lợi","quý giá"]],
+["붐비다","đông đúc, nhộn nhịp",91,["vắng vẻ","trơn trượt","rộng rãi"]],
+["뒤늦게","muộn màng",91,["sớm sủa","bất ngờ","thường xuyên"]],
+["친숙하다","thân thuộc, gần gũi",91,["친절하다","충분하다","특별하다"],1],
+["조종하다","điều khiển",96,["điều chỉnh lượng","sửa chữa","tham gia"]],
+["균형을 잡다","giữ thăng bằng",96,["nắm bắt cơ hội","giữ lời hứa","lấy lại sức"]],
+["드러내다","bộc lộ, thể hiện",96,["che giấu","kéo lại","hạ xuống"]],
+["골고루","một cách đồng đều",96,["가만히","꼼꼼히","저절로"],1],
+["희망하다","hy vọng, mong muốn",96,["환영하다","흥분하다","확인하다"],1]
+];
+const app=document.getElementById("app");
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let qs,n,score,wrong,timer,done;
+function home(){
+  app.innerHTML=`<h1>Từ vựng TOPIK II<br>đọc câu 11–15</h1><p>15 câu từ đề 83, 91 và 96. Mỗi câu có 15 giây.</p><button class="main" id="go">Bắt đầu</button>`;
+  document.getElementById("go").onclick=start;
+}
+function start(){qs=mix(DATA);n=0;score=0;wrong=[];show()}
+function show(){
+  const [ko,vi,de,bad,rev]=qs[n];
+  const right=rev?ko:vi, opts=mix([right,...bad]);
+  done=false;
+  app.classList.remove("low");
+  app.innerHTML=`<div class="top"><span>Câu ${n+1}/15 (đề ${de})</span><span id="sec" role="timer">15 giây</span></div><div class="bar"><i id="fill" style="width:100%"></i></div>
+  <h2 class="word">${rev?vi:ko}</h2><p class="ask">${rev?"Từ tiếng Hàn nào có nghĩa này?":"Từ này nghĩa là gì?"}</p><div id="opts"></div><div id="fb" aria-live="polite"></div>`;
+  const btns=opts.map((o,i)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=`<b>${"①②③④"[i]}</b><span>${o}</span>`;b.onclick=()=>answer(o);document.getElementById("opts").append(b);return b});
+  const end=Date.now()+15000;
+  function answer(pick){
+    if(done)return;done=true;clearInterval(timer);
+    btns.forEach((b,i)=>{b.disabled=true;if(opts[i]===right)b.classList.add("ok");else if(opts[i]===pick)b.classList.add("no")});
+    const fb=document.getElementById("fb");
+    if(pick===right){score++;fb.textContent="Đúng rồi!"}
+    else{wrong.push([ko,vi]);fb.textContent=(pick===null?"Hết giờ.":"Chưa đúng.")+` Đáp án đúng: ${right} (${ko} = ${vi})`}
+    const nx=document.createElement("button");nx.className="main";nx.textContent=n<14?"Câu tiếp theo":"Xem kết quả";
+    nx.onclick=()=>{n++;n<15?show():result()};app.append(nx);nx.focus({preventScroll:true});
+  }
+  timer=setInterval(()=>{
+    const left=Math.max(0,end-Date.now());
+    document.getElementById("sec").textContent=Math.ceil(left/1000)+" giây";
+    document.getElementById("fill").style.width=left/150+"%";
+    app.classList.toggle("low",left<=5000);
+    if(!left)answer(null);
+  },100);
+}
+function result(){
+  app.classList.remove("low");
+  app.innerHTML=`<h1>Bạn đúng ${score}/15 câu</h1>`+(wrong.length?`<p>Các từ cần ôn lại:</p><ul>${wrong.map(([k,v])=>`<li><b>${k}</b>: ${v}</li>`).join("")}</ul>`:`<p>Không sai câu nào. 잘했어요!</p>`)+`<button class="main" id="go">Làm lại</button>`;
+  document.getElementById("go").onclick=start;
+}
+home();
+</script>
+</body>
+</html>
