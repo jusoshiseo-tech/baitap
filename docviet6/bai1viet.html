@@ -1660,6 +1660,7 @@
           if (firstTimeDone) {
             state.completedIds.push(step.id);
             state.score += step.isSentenceEnd ? 20 : 10;
+            if (state.completedIds.length === FLAT_STEPS.length) setTimeout(submitResultToGoogleSheet, 500);
           }
 
           if (state.currentIdx + 1 > state.maxUnlockedIdx && state.currentIdx + 1 < FLAT_STEPS.length) {

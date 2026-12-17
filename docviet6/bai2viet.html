@@ -1495,6 +1495,7 @@
           if (firstTime) {
             state.completedIds.push(step.id);
             state.streak += 1;
+            if (state.completedIds.length === TOTAL_STEPS) setTimeout(submitResultToGoogleSheet, 500);
             const bonus = currentHintsShown.vocab || currentHintsShown.chosung ? 10 : 15;
             state.score += bonus;
             playSfx(step.isSentenceEnd ? "fanfare" : "correct");
@@ -1690,12 +1691,15 @@
         const completedSentences = buildCompletedSentencesList();
         const assembledEssay = completedSentences.join(" ");
         const payload = {
+          name: studentClass ? `${studentName} (${studentClass})` : studentName,
+          total: TOTAL_STEPS,
+          quiz: `[${activityName}] ${assembledEssay || `Đã xong ${state.completedIds.length}/${TOTAL_STEPS} nấc`}`,
           submittedAt: new Date().toISOString(),
           activityId: ACTIVITY_CONFIG.activityId,
           activityName,
           studentName,
           studentClass,
-          score: state.score,
+          score: state.completedIds.length,
           completedStepsCount: state.completedIds.length,
           totalSteps: TOTAL_STEPS,
           progressPercent: Math.round((state.completedIds.length / TOTAL_STEPS) * 100),
