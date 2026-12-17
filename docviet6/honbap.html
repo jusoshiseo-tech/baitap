@@ -5,6 +5,8 @@ body{margin:0 auto;max-width:700px;padding:18px;background:var(--bg);color:var(-
 h1{color:var(--main)}.q,details{white-space:pre-line;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
 input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box;max-width:100%}
 textarea,.w{width:100%}button{cursor:pointer;margin:4px 0}.go{background:var(--main);color:var(--card)}button:disabled{opacity:.45;cursor:default}label{display:block}#msg{white-space:pre-line;font-weight:700}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
+.btn-sm{font-size:.82em;padding:4px 10px;margin:0}
 .vi-mean{background:var(--soft);border-left:4px solid var(--main);padding:8px 10px;border-radius:6px;margin:6px 0 10px;font-size:.95em}
 .pool,.ans-box{display:flex;flex-direction:column;gap:6px;margin:8px 0}
 .ans-box{min-height:46px;padding:8px;border:2px dashed var(--line);border-radius:8px}
@@ -113,13 +115,15 @@ const say=x=>$("#msg").textContent=x;
 const fail=e=>say(typeof e=="string"?e:"Chưa kết nối được. Kiểm tra mạng hoặc báo giáo viên.");
 function nav(){const n=$("#nav");n.textContent="";S.forEach((s,i)=>{const open=S.slice(0,i).every((_,j)=>done[j]);const b=add(n,"button",(done[i]?"✅ ":open?"▶ ":"🔒 ")+(i+1)+". "+s.n);b.disabled=!open;b.onclick=()=>show(i)})}
 
-function makeOrderWidget(parent, cfg){
+function makeOrderWidget(parent, cfg, head){
+  const resetBtn=add(head,"button","Xáo trộn lại","btn-sm");
+  resetBtn.type="button";
   add(parent,"div",cfg.vi,"vi-mean");
   add(parent,"div","Câu đã xếp (bấm vào câu để bỏ ra):","row-info");
   const ansBox=add(parent,"div","","ans-box");
   add(parent,"div","Các câu tiếng Hàn (bấm để chọn theo thứ tự):","row-info");
   const pool=add(parent,"div","","pool");
-  const state={picked:[],correct:cfg.sents,chips:[]};
+  const state={picked:[],shuffled:mix(cfg.sents)};
 
   function render(){
     ansBox.textContent="";
@@ -136,10 +140,10 @@ function makeOrderWidget(parent, cfg){
       b.onclick=()=>{state.picked.push(s);render()};
     });
   }
-  state.shuffled=mix(cfg.sents);
+  resetBtn.onclick=()=>{state.picked=[];state.shuffled=mix(cfg.sents);render()};
   render();
 
-  const ctrl={
+  return{
     isOrder:true,
     get value(){return state.picked.length===cfg.sents.length?state.picked.join(" "):""},
     mark(){
@@ -151,17 +155,19 @@ function makeOrderWidget(parent, cfg){
     isCorrect(){return state.picked.every((s,idx)=>s===cfg.sents[idx])},
     parentNode:parent
   };
-  return ctrl;
 }
 
 function show(i){const s=S[i],box=$("#main");box.textContent="";say(fb[i]?"Giáo viên nhận xét: "+fb[i]:"");add(box,"h2",s.n);
 if(s.note)add(box,"p",s.note).style.whiteSpace="pre-line";
 if(i==0){const d=add(box,"details");add(d,"summary","Học 16 từ trước (bấm để mở)");V.forEach(([w,v])=>add(d,"div",w+": "+v))}
 if(i==4&&!s.ready)return say("Giáo viên chưa đăng bài đọc.");
-const fields=s.items.map(it=>{const d=add(box,"div","","q");add(d,"div",it.q);if(it.h)add(d,"small","Từ gợi ý: "+it.h);let f;
-if(it.order){f=makeOrderWidget(d,it.order)}
-else if(it.text){f=add(d,"textarea");f.rows=it.min?10:2;f.onpaste=e=>e.preventDefault();if(it.min){const c=add(d,"small","0자");f.oninput=()=>c.textContent=f.value.length+"자"}}
-else{f=add(d,"select","","w");add(f,"option","Chọn đáp án").value="";mix(it.o).forEach(o=>add(f,"option",VI[o]?o+" ("+VI[o]+")":o).value=o)}return f});
+const fields=s.items.map(it=>{const d=add(box,"div","","q");
+let f;
+if(it.order){const head=add(d,"div","","q-head");add(head,"span",it.q);f=makeOrderWidget(d,it.order,head)}
+else{add(d,"div",it.q);if(it.h)add(d,"small","Từ gợi ý: "+it.h);
+if(it.text){f=add(d,"textarea");f.rows=it.min?10:2;f.onpaste=e=>e.preventDefault();if(it.min){const c=add(d,"small","0자");f.oninput=()=>c.textContent=f.value.length+"자"}}
+else{f=add(d,"select","","w");add(f,"option","Chọn đáp án").value="";mix(it.o).forEach(o=>add(f,"option",VI[o]?o+" ("+VI[o]+")":o).value=o)}}
+return f});
 const b=add(box,"button","Nộp nhiệm vụ","go w");b.onclick=async()=>{
 if(fields.some((f,k)=>!f.value.trim()||f.value.length<(s.items[k].min||0)))return say(i==4?"Em xếp đủ tất cả câu trong mỗi đoạn và chọn đủ đáp án trắc nghiệm rồi nộp nhé.":"Em làm đủ tất cả câu (bài viết từ 250자) rồi nộp nhé.");
 if(i==4){
