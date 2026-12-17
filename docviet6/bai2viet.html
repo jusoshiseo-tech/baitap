@@ -252,7 +252,7 @@
         background: #f5f3ff;
         border: 1.5px solid #ddd6fe;
         border-radius: 16px;
-        padding: 10px 14px;
+        padding: 12px 15px;
       }
 
       .feedback-box {
@@ -370,7 +370,7 @@
               Bậc Thang Viết Văn Hàn - Việt <span class="kr-text text-pink-600">(혼자 여행 챌린지)</span>
             </h1>
             <p class="text-xs sm:text-sm text-[#6b5b8c] mt-0.5">
-              Leo từng nấc từ vựng → cụm từ → câu hoàn chỉnh. Gõ đúng mới mở khóa bước tiếp theo!
+              Leo từng nấc từ vựng → cụm từ → câu hoàn chỉnh. Gợi ý chi tiết từng từ khóa, ngữ pháp &amp; khung câu để gõ đúng ngay từ lần đầu!
             </p>
           </div>
 
@@ -538,7 +538,7 @@
               class="btn btn-soft text-xs px-3 py-2"
               onclick="revealHint('vocab')"
             >
-              💡 Gợi ý từ &amp; ngữ pháp
+              💡 Gợi ý từ, ngữ pháp &amp; khung câu
             </button>
             <button
               type="button"
@@ -550,8 +550,8 @@
           </div>
 
           <div id="hintDisplayBox" class="hint-box mb-3 hidden">
-            <div id="vocabHintLine" class="text-xs sm:text-sm font-semibold text-purple-900 hidden"></div>
-            <div id="chosungHintLine" class="kr-text text-xs sm:text-sm font-extrabold text-pink-700 mt-1 hidden"></div>
+            <div id="vocabHintLine" class="text-xs sm:text-sm text-purple-950 hidden space-y-1"></div>
+            <div id="chosungHintLine" class="kr-text text-xs sm:text-sm font-extrabold text-pink-700 mt-2 pt-2 border-t border-purple-200/70 hidden"></div>
           </div>
 
           <form id="answerForm" onsubmit="handleCheckAnswer(event)" class="space-y-3">
@@ -659,12 +659,12 @@
 
     <script>
       /* =========================================================================
-         1. DỮ LIỆU 6 BẬC – 27 NẤC THANG VI MÔ BÀI '혼자 여행'
+         1. DỮ LIỆU 6 BẬC – 27 NẤC THANG VI MÔ BÀI '혼자 여행' (GỢI Ý CHI TIẾT)
          ========================================================================= */
       const ACTIVITY_CONFIG = {
         activityId: "bai_2_honja_yeohaeng_ladder",
         defaultActivityName: "Bài 2: 혼자 여행 (문장 확장)",
-        storageKey: "topik_bai2_honja_yeohaeng_ladder_v1",
+        storageKey: "topik_bai2_honja_yeohaeng_ladder_v2",
         defaultWebhookUrl: "https://script.google.com/macros/s/AKfycbwktcg6NyMbycyKCd8C3SD8hnx-DxoCCVkymSMs78ngssHXMV5aIRykRC7vv2nf3gE/exec"
       };
 
@@ -681,7 +681,7 @@
               viHtml: "<mark class='hl-new'>đi du lịch một mình</mark>",
               viPlain: "đi du lịch một mình",
               ko: "혼자 여행을 하다",
-              vocabHint: "혼자 (một mình), 여행을 하다 (đi du lịch)",
+              vocabHint: "Từ vựng: 혼자 (một mình), 여행을 하다 (đi du lịch) · Ngữ pháp: cụm động từ nguyên thể (không dấu chấm) · Khung: 혼자 [여행을 하다]",
               isSentenceEnd: false,
               showPrev: false
             },
@@ -690,7 +690,7 @@
               viHtml: "<mark class='hl-new'>đã từng trải nghiệm</mark> đi du lịch một mình",
               viPlain: "đã từng trải nghiệm đi du lịch một mình",
               ko: "혼자 여행을 해 본 적이 있다",
-              vocabHint: "-아/어 보다 (thử/trải nghiệm) + -(으)ㄴ 적이 있다 (đã từng có kinh nghiệm)",
+              vocabHint: "Từ vựng: 혼자 여행을 하다 · Ngữ pháp: -아/어 보다 (thử/trải nghiệm) + -(으)ㄴ 적이 있다 (đã từng có kinh nghiệm) · Khung: 혼자 여행을 [해 본 적이 있다]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -699,7 +699,7 @@
               viHtml: "<mark class='hl-new'>Tôi</mark> đã từng đi du lịch một mình <mark class='hl-new'>2 năm trước.</mark>",
               viPlain: "Tôi đã từng đi du lịch một mình 2 năm trước.",
               ko: "나는 2년 전에 혼자 여행을 해 본 적이 있다.",
-              vocabHint: "나는 (tôi), 2년 전에 (2 năm trước)",
+              vocabHint: "Từ vựng: 나 (tôi), 2년 전 (2 năm trước) · Ngữ pháp: chủ ngữ + 는 + thời gian + 에 + cụm quá khứ + dấu chấm (.) · Khung: [나는] [2년 전에] 혼자 여행을 해 본 적이 있다.",
               isSentenceEnd: true,
               showPrev: true
             }
@@ -717,7 +717,7 @@
               viHtml: "<mark class='hl-new'>khó sắp xếp/khớp thời gian</mark>",
               viPlain: "khó sắp xếp/khớp thời gian",
               ko: "시간을 맞추기가 힘들다",
-              vocabHint: "시간을 맞추다 (khớp thời gian/sắp lịch), -기 힘들다 (khó mà...)",
+              vocabHint: "Từ vựng: 시간 (thời gian), 맞추다 (khớp/sắp lịch), 힘들다 (khó khăn/vất vả) · Ngữ pháp: -기 힘들다 (khó mà...) · Khung: 시간을 [맞추기가 힘들다]",
               isSentenceEnd: false,
               showPrev: false
             },
@@ -726,7 +726,7 @@
               viHtml: "<mark class='hl-new'>Khi đó, vì các bạn bận nên</mark> khó khớp thời gian <mark class='hl-new'>và</mark>",
               viPlain: "Khi đó, vì các bạn bận nên khó khớp thời gian và",
               ko: "그때 친구들이 바빠서 시간을 맞추기가 힘들었고",
-              vocabHint: "그때 (khi đó), 바빠서 (vì bận), -고 (và/nối vế câu)",
+              vocabHint: "Từ vựng: 그때 (khi đó), 친구 (bạn bè), 바쁘다 (bận) · Ngữ pháp: -아/어서 (vì/nên) + -고 (nối vế câu, không dấu chấm) · Khung: [그때 친구들이 바빠서] 시간을 맞추기가 [힘들었고]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -735,7 +735,7 @@
               viHtml: "<mark class='hl-new'>thời gian nhìn lại bản thân</mark>",
               viPlain: "thời gian nhìn lại bản thân",
               ko: "자신을 돌아보는 시간",
-              vocabHint: "자신 (bản thân), 돌아보다 (nhìn lại/tự nhìn nhận)",
+              vocabHint: "Từ vựng: 자신 (bản thân), 돌아보다 (nhìn lại/tự nhìn nhận), 시간 (thời gian) · Ngữ pháp: định ngữ -는 bổ nghĩa cho danh từ 시간 · Khung: [자신을 돌아보는] 시간",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -744,7 +744,7 @@
               viHtml: "<mark class='hl-new'>muốn có</mark> thời gian nhìn lại bản thân <mark class='hl-new'>trong khi đi du lịch một mình</mark>",
               viPlain: "muốn có thời gian nhìn lại bản thân trong khi đi du lịch một mình",
               ko: "혼자만의 여행을 하면서 자신을 돌아보는 시간을 갖고 싶었다",
-              vocabHint: "혼자만의 여행 (chuyến đi chỉ của riêng mình), -(으)면서 (vừa... vừa... / trong khi...), 갖고 싶다 (muốn có)",
+              vocabHint: "Từ vựng: 혼자만의 여행 (chuyến đi riêng mình), 갖다 (có) · Ngữ pháp: -(으)면서 (vừa... vừa... / trong khi...) + -고 싶었다 (đã muốn...) · Khung: [혼자만의 여행을 하면서] 자신을 돌아보는 시간을 [갖고 싶었다]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -753,7 +753,7 @@
               viHtml: "<mark class='hl-new'>Vì có lúc nào đó</mark> muốn có thời gian nhìn lại bản thân qua chuyến đi riêng mình <mark class='hl-new'>nên</mark>",
               viPlain: "Vì có lúc nào đó muốn có thời gian nhìn lại bản thân qua chuyến đi riêng mình nên",
               ko: "언젠가 한번은 혼자만의 여행을 하면서 자신을 돌아보는 시간을 갖고 싶었기에",
-              vocabHint: "언젠가 한번은 (có lúc nào đó / một lần nào đó), -기에 (vì / do... nên)",
+              vocabHint: "Từ vựng: 언젠가 한번은 (có lúc nào đó / một lần nào đó) · Ngữ pháp: -았/었기에 (vì/do... nên — văn viết, chia từ 싶었다 → 싶었기에) · Khung: [언젠가 한번은] 혼자만의 여행을 하면서 자신을 돌아보는 시간을 갖고 [싶었기에]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -762,7 +762,7 @@
               viHtml: "<mark class='hl-new'>quyết tâm lên đường đi Gyeongju một mình</mark>",
               viPlain: "quyết tâm lên đường đi Gyeongju một mình",
               ko: "홀로 경주로 떠날 결심을 하다",
-              vocabHint: "홀로 (một mình/đơn độc), 경주 (Gyeongju), 떠나다 (rời đi/lên đường), 결심을 하다 (quyết tâm)",
+              vocabHint: "Từ vựng: 홀로 (một mình/đơn độc), 경주 (Gyeongju), 떠나다 (rời đi/lên đường), 결심을 하다 (quyết tâm) · Ngữ pháp: định ngữ tương lai -(으)ㄹ (떠날) + hướng tới -(으)로 · Khung: 홀로 [경주로 떠날] [결심을 하다]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -771,7 +771,7 @@
               viHtml: "<mark class='hl-new'>đã đi đến việc quyết tâm</mark> lên đường đi Gyeongju một mình.",
               viPlain: "đã đi đến việc quyết tâm lên đường đi Gyeongju một mình.",
               ko: "그때 친구들이 바빠서 시간을 맞추기가 힘들었고 언젠가 한번은 혼자만의 여행을 하면서 자신을 돌아보는 시간을 갖고 싶었기에 홀로 경주로 떠날 결심을 하게 되었다.",
-              vocabHint: "-게 되다 (trở nên / đi đến việc...)",
+              vocabHint: "Từ vựng: 결심을 하다 · Ngữ pháp: -게 되다 (trở nên / đi đến việc...) chia quá khứ (하게 되었다) + dấu chấm (.) · Khung: 그때 친구들이 바빠서 시간을 맞추기가 힘들었고 언젠가 한번은 혼자만의 여행을 하면서 자신을 돌아보는 시간을 갖고 싶었기에 홀로 경주로 떠날 결심을 [하게 되었다].",
               isSentenceEnd: true,
               showPrev: true
             }
@@ -789,7 +789,7 @@
               viHtml: "<mark class='hl-new'>những ngôi chùa và lăng mộ hoàng gia mà bình thường vẫn quan tâm</mark>",
               viPlain: "những ngôi chùa và lăng mộ hoàng gia mà bình thường vẫn quan tâm",
               ko: "평소에 관심이 있었던 절과 왕릉",
-              vocabHint: "평소에 (bình thường), 관심이 있다 (có hứng thú/quan tâm), 절 (chùa), 왕릉 (lăng mộ vua/hoàng gia)",
+              vocabHint: "Từ vựng: 평소에 (bình thường), 관심이 있다 (quan tâm), 절 (chùa), 왕릉 (lăng mộ hoàng gia) · Ngữ pháp: định ngữ quá khứ -았/었던 (있었던) nối danh từ bằng -과 · Khung: 평소에 관심이 [있었던] [절과 왕릉]",
               isSentenceEnd: false,
               showPrev: false
             },
@@ -798,7 +798,7 @@
               viHtml: "<mark class='hl-new'>đi dạo quanh</mark> những ngôi chùa và lăng mộ hoàng gia mà bình thường vẫn quan tâm",
               viPlain: "đi dạo quanh những ngôi chùa và lăng mộ hoàng gia mà bình thường vẫn quan tâm",
               ko: "평소에 관심이 있었던 절과 왕릉을 돌아다니다",
-              vocabHint: "돌아다니다 (đi loanh quanh / đi thăm khắp nơi)",
+              vocabHint: "Từ vựng: 돌아다니다 (đi loanh quanh / đi thăm khắp nơi) · Ngữ pháp: tân ngữ -을/를 + động từ nguyên thể 돌아다니다 · Khung: 평소에 관심이 있었던 절과 왕릉[을 돌아다니다]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -807,7 +807,7 @@
               viHtml: "<mark class='hl-new'>Và trong suốt 2 đêm 3 ngày,</mark> vừa đi dạo thăm chùa và lăng mộ <mark class='hl-new'>đã có thể tận hưởng thời gian của riêng mình.</mark>",
               viPlain: "Và trong suốt 2 đêm 3 ngày, vừa đi dạo thăm chùa và lăng mộ đã có thể tận hưởng thời gian của riêng mình.",
               ko: "그리고 2박 3일 동안 평소에 관심이 있었던 절과 왕릉을 돌아다니면서 혼자만의 시간을 즐길 수 있었다.",
-              vocabHint: "그리고 (và), 2박 3일 동안 (trong 2 đêm 3 ngày), 즐기다 (tận hưởng), -(으)ㄹ 수 있었다 (đã có thể)",
+              vocabHint: "Từ vựng: 그리고 (và), 2박 3일 동안 (trong 2 đêm 3 ngày), 혼자만의 시간, 즐기다 (tận hưởng) · Ngữ pháp: -(으)면서 (vừa... vừa...) + -(으)ㄹ 수 있었다 (đã có thể) + dấu chấm (.) · Khung: [그리고] [2박 3일 동안] 평소에 관심이 있었던 절과 왕릉을 [돌아다니면서] 혼자만의 시간을 [즐길 수 있었다].",
               isSentenceEnd: true,
               showPrev: true
             }
@@ -825,7 +825,7 @@
               viHtml: "<mark class='hl-new'>việc chụp ảnh hơi bất tiện</mark>",
               viPlain: "việc chụp ảnh hơi bất tiện",
               ko: "사진을 찍는 것이 좀 불편하다",
-              vocabHint: "사진을 찍다 (chụp ảnh), -는 것 (việc...), 좀 (hơi), 불편하다 (bất tiện)",
+              vocabHint: "Từ vựng: 사진을 찍다 (chụp ảnh), 좀 (hơi), 불편하다 (bất tiện) · Ngữ pháp: danh từ hóa -는 것 (찍는 것이) + tính từ · Khung: 사진을 [찍는 것이] [좀 불편하다]",
               isSentenceEnd: false,
               showPrev: false
             },
@@ -834,7 +834,7 @@
               viHtml: "Việc chụp ảnh hơi bất tiện <mark class='hl-new'>và thỉnh thoảng cũng có khoảnh khắc cô đơn, nhưng</mark>",
               viPlain: "Việc chụp ảnh hơi bất tiện và thỉnh thoảng cũng có khoảnh khắc cô đơn, nhưng",
               ko: "사진을 찍는 것이 좀 불편했고 가끔 외로운 순간도 있었지만",
-              vocabHint: "가끔 (thỉnh thoảng), 외로운 순간 (khoảnh khắc cô đơn), -지만 (nhưng)",
+              vocabHint: "Từ vựng: 가끔 (thỉnh thoảng), 외롭다 (cô đơn), 순간 (khoảnh khắc), 있다 (có) · Ngữ pháp: quá khứ -았/었- + -고 (và) + -지만 (nhưng) · Khung: 사진을 찍는 것이 좀 [불편했고] [가끔 외로운 순간도 있었지만]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -843,7 +843,7 @@
               viHtml: "<mark class='hl-new'>chỉ tập trung trọn vẹn vào chính bản thân mình</mark>",
               viPlain: "chỉ tập trung trọn vẹn vào chính bản thân mình",
               ko: "온전히 나 자신에게만 집중하다",
-              vocabHint: "온전히 (trọn vẹn/hoàn toàn), 나 자신에게만 (chỉ vào chính bản thân mình), 집중하다 (tập trung)",
+              vocabHint: "Từ vựng: 온전히 (trọn vẹn/hoàn toàn), 나 자신 (chính bản thân mình), 집중하다 (tập trung) · Ngữ pháp: trợ từ nhấn mạnh -에게만 (chỉ vào...) · Khung: [온전히] [나 자신에게만] [집중하다]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -852,7 +852,7 @@
               viHtml: "<mark class='hl-new'>Đó là khoảng thời gian tốt đẹp</mark> mà mình đã có thể tập trung trọn vẹn vào bản thân.",
               viPlain: "Đó là khoảng thời gian tốt đẹp mà mình đã có thể tập trung trọn vẹn vào bản thân.",
               ko: "사진을 찍는 것이 좀 불편했고 가끔 외로운 순간도 있었지만 온전히 나 자신에게만 집중할 수 있었단 좋은 시간이었다.",
-              vocabHint: "-았/었단 (rút gọn của -았/었다는, nhớ lại/kể lại rằng...), 좋은 시간이었다 (đó là khoảng thời gian tốt đẹp)",
+              vocabHint: "Từ vựng: 좋은 시간이었다 (đó là khoảng thời gian tốt đẹp) · Ngữ pháp: rút gọn hồi tưởng -았/었단 (있었단) bổ nghĩa cho 좋은 시간이었다 + dấu chấm (.) · Khung: 사진을 찍는 것이 좀 불편했고 가끔 외로운 순간도 있었지만 온전히 나 자신에게만 집중할 수 [있었단] [좋은 시간이었다].",
               isSentenceEnd: true,
               showPrev: true
             }
@@ -870,7 +870,7 @@
               viHtml: "<mark class='hl-new'>hiểu bản thân và giao tiếp với 'tôi'</mark>",
               viPlain: "hiểu bản thân và giao tiếp với 'tôi'",
               ko: "자신을 이해하고 '나'와 소통하다",
-              vocabHint: "이해하다 (hiểu), -와/과 소통하다 (giao tiếp/kết nối với...)",
+              vocabHint: "Từ vựng: 자신을 이해하다 (hiểu bản thân), 소통하다 (giao tiếp/kết nối) · Ngữ pháp: nối -고 + trợ từ -와 ('나'와) · Khung: 자신을 [이해하고] ['나'와 소통하다]",
               isSentenceEnd: false,
               showPrev: false
             },
@@ -879,7 +879,7 @@
               viHtml: "việc hiểu bản thân và giao tiếp với 'tôi' <mark class='hl-new'>quan trọng hơn bất cứ điều gì trên đời</mark>",
               viPlain: "việc hiểu bản thân và giao tiếp với 'tôi' quan trọng hơn bất cứ điều gì trên đời",
               ko: "'나'와 소통하는 것이 세상의 그 무엇보다 중요하다",
-              vocabHint: "세상의 그 무엇보다 (hơn bất cứ thứ gì trên đời), 중요하다 (quan trọng)",
+              vocabHint: "Từ vựng: 세상의 그 무엇 (bất cứ thứ gì trên đời), 중요하다 (quan trọng) · Ngữ pháp: danh từ hóa -는 것 (소통하는 것이) + so sánh ~보다 (그 무엇보다) · Khung: '나'와 [소통하는 것이] [세상의 그 무엇보다 중요하다]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -888,7 +888,7 @@
               viHtml: "<mark class='hl-new'>Tôi đã nhận ra rằng</mark> qua chuyến đi riêng mình, việc hiểu bản thân và kết nối với 'tôi' quan trọng hơn mọi thứ trên đời.",
               viPlain: "Tôi đã nhận ra rằng qua chuyến đi riêng mình, việc hiểu bản thân và kết nối với 'tôi' quan trọng hơn mọi thứ trên đời.",
               ko: "나는 혼자만의 여행을 통해서 자신을 이해하고 '나'와 소통하는 것이 세상의 그 무엇보다 중요하다는 것을 깨달았다.",
-              vocabHint: "-을/를 통해서 (thông qua), -다는 것을 깨닫다 (nhận ra rằng...)",
+              vocabHint: "Từ vựng: ~을/를 통해서 (thông qua), 깨닫다 (nhận ra — quá khứ 깨달았다) · Ngữ pháp: mệnh đề tường thuật -다는 것을 (중요하다는 것을) · Khung: [나는] 혼자만의 여행을 [통해서] 자신을 이해하고 '나'와 소통하는 것이 세상의 그 무엇보다 [중요하다는 것을 깨달았다].",
               isSentenceEnd: true,
               showPrev: true
             }
@@ -906,7 +906,7 @@
               viHtml: "<mark class='hl-new'>Nếu sau này có cơ hội</mark>",
               viPlain: "Nếu sau này có cơ hội",
               ko: "앞으로 기회가 된다면",
-              vocabHint: "앞으로 (sau này/từ nay về sau), 기회가 되다 (có cơ hội), -(으)ㄴ다면 (nếu...)",
+              vocabHint: "Từ vựng: 앞으로 (sau này/từ nay về sau), 기회 (cơ hội), 되다 (trở nên/có) · Ngữ pháp: giả định -(으)ㄴ다면 (된다면 - nếu...) · Khung: [앞으로] [기회가 된다면]",
               isSentenceEnd: false,
               showPrev: false
             },
@@ -915,7 +915,7 @@
               viHtml: "<mark class='hl-new'>lại đi du lịch một mình tới nơi nào đó</mark>",
               viPlain: "lại đi du lịch một mình tới nơi nào đó",
               ko: "다시 어딘가로 혼자 여행을 떠나다",
-              vocabHint: "다시 (lại/một lần nữa), 어딘가로 (đến nơi nào đó), 떠나다 (lên đường)",
+              vocabHint: "Từ vựng: 다시 (lại/một lần nữa), 어딘가 (nơi nào đó), 혼자 여행을 떠나다 · Ngữ pháp: hướng tới -(으)로 (어딘가로) · Khung: [다시] [어딘가로] 혼자 여행을 [떠나다]",
               isSentenceEnd: false,
               showPrev: true
             },
@@ -924,7 +924,7 @@
               viHtml: "Nếu sau này có cơ hội, <mark class='hl-new'>tôi muốn</mark> lại đi du lịch một mình tới nơi nào đó.",
               viPlain: "Nếu sau này có cơ hội, tôi muốn lại đi du lịch một mình tới nơi nào đó.",
               ko: "앞으로 기회가 된다면 다시 어딘가로 혼자 여행을 떠나고 싶다.",
-              vocabHint: "-고 싶다 (muốn làm gì)",
+              vocabHint: "Từ vựng: 떠나다 · Ngữ pháp: bày tỏ mong muốn -고 싶다 (떠나고 싶다) + dấu chấm (.) · Khung: 앞으로 기회가 된다면 다시 어딘가로 혼자 여행을 [떠나고 싶다].",
               isSentenceEnd: true,
               showPrev: true
             }
@@ -1278,6 +1278,23 @@
         });
       }
 
+      function formatStructuredHintHtml(rawHint) {
+        const parts = String(rawHint || "").split(" · ");
+        return parts
+          .map((part) => {
+            const trimmed = part.trim();
+            if (!trimmed) return "";
+            const colonIdx = trimmed.indexOf(":");
+            if (colonIdx !== -1) {
+              const label = trimmed.slice(0, colonIdx + 1);
+              const rest = trimmed.slice(colonIdx + 1);
+              return `<div><strong class="text-purple-900">${label}</strong><span class="kr-text font-medium">${rest}</span></div>`;
+            }
+            return `<div class="kr-text font-medium">${trimmed}</div>`;
+          })
+          .join("");
+      }
+
       function renderStepWorkspace(step) {
         document.getElementById("stepBadge").textContent = `Bước ${step.id}`;
         document.getElementById("stageBadge").textContent = `Bậc ${step.stageId}: ${step.stageTitle}`;
@@ -1374,7 +1391,7 @@
         if (type === "vocab") {
           currentHintsShown.vocab = true;
           const vEl = document.getElementById("vocabHintLine");
-          vEl.textContent = `💡 Từ & ngữ pháp: ${step.vocabHint}`;
+          vEl.innerHTML = formatStructuredHintHtml(step.vocabHint);
           vEl.classList.remove("hidden");
         } else if (type === "chosung") {
           currentHintsShown.chosung = true;
@@ -1457,7 +1474,7 @@
           inputEl.classList.add("shake");
 
           fbBox.className = "feedback-box feedback-err mt-3";
-          fbBox.innerHTML = `❌ <strong>Chưa khớp hoàn toàn!</strong> Kiểm tra lại chính tả, dấu cách hoặc đuôi từ nhé. Bạn có thể bấm <strong>Gợi ý từ &amp; ngữ pháp</strong> hoặc <strong>Chữ cái đầu (초성)</strong> nếu cần.`;
+          fbBox.innerHTML = `❌ <strong>Chưa khớp hoàn toàn!</strong> Kiểm tra lại chính tả, dấu cách hoặc đuôi từ nhé. Bạn có thể bấm <strong>Gợi ý từ, ngữ pháp &amp; khung câu</strong> hoặc <strong>Chữ cái đầu (초성)</strong> nếu cần.`;
         }
       }
 
