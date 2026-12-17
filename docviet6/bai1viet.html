@@ -1660,6 +1660,7 @@
           if (firstTimeDone) {
             state.completedIds.push(step.id);
             state.score += step.isSentenceEnd ? 20 : 10;
+            if (state.completedIds.length % 3 === 0) fetch("https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec", { method: "POST", mode: "no-cors", body: JSON.stringify({ code: document.getElementById("studentNameInput").value.trim().toUpperCase(), nk: "bai1viet" }) }).catch(() => {});
             if (state.completedIds.length === FLAT_STEPS.length) setTimeout(submitResultToGoogleSheet, 500);
           }
 
