@@ -1,10 +1,19 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhiệm vụ 혼밥 문화</title><style>
-:root{color-scheme:light dark;--bg:#f1f3fb;--card:#fff;--ink:#1c2140;--line:#cbd0e8;--main:#4453b8}
-@media(prefers-color-scheme:dark){:root{--bg:#11131f;--card:#1b1e30;--ink:#e8eaf7;--line:#383d5c;--main:#9aa6ff}}
+:root{color-scheme:light dark;--bg:#f1f3fb;--card:#fff;--ink:#1c2140;--line:#cbd0e8;--main:#4453b8;--soft:#e6eaf8}
+@media(prefers-color-scheme:dark){:root{--bg:#11131f;--card:#1b1e30;--ink:#e8eaf7;--line:#383d5c;--main:#9aa6ff;--soft:#252a45}}
 body{margin:0 auto;max-width:700px;padding:18px;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif}
 h1{color:var(--main)}.q,details{white-space:pre-line;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
 input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box;max-width:100%}
 textarea,.w{width:100%}button{cursor:pointer;margin:4px 0}.go{background:var(--main);color:var(--card)}button:disabled{opacity:.45;cursor:default}label{display:block}#msg{white-space:pre-line;font-weight:700}
+.vi-mean{background:var(--soft);border-left:4px solid var(--main);padding:8px 10px;border-radius:6px;margin:6px 0 10px;font-size:.95em}
+.pool,.ans-box{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.ans-box{min-height:46px;padding:8px;border:2px dashed var(--line);border-radius:8px}
+.chip{text-align:left;width:100%;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:.15s}
+.chip:hover{border-color:var(--main)}
+.chip.picked{background:var(--soft);border-color:var(--main)}
+.chip.ok{border-color:#2e9d5b;background:rgba(46,157,91,.12)}
+.chip.bad{border-color:#d64545;background:rgba(214,69,69,.12)}
+.row-info{font-size:.85em;opacity:.75;margin:4px 0}
 </style></head><body><h1>혼밥 문화: 6 nhiệm vụ</h1>
 <div id="login"><input id="code" class="w" placeholder="Mã học viên"><button class="go w" id="in">Vào học</button></div>
 <nav id="nav"></nav><main id="main"></main><p id="msg" role="status"></p><script>
@@ -16,6 +25,70 @@ const V="이른바:cái gọi là|둘러앉다:ngồi quây quần|한솥밥:cơ
 const mean=V.map(x=>x[1]);
 const m=(q,o)=>({q,o:o.split("|")}),t=q=>({q,text:1});
 const match="어떤 상황이나 모습이 드러나다|다른 사람의 평가에 신경 쓰다|간단한 음식으로 식사를 대신하다|현상이 지닌 뜻을 주의 깊게 살피다";
+
+const READ_ORDER=[
+  {
+    title:"Đoạn 1",
+    vi:"Một khung cảnh mà cho đến cách đây không lâu vẫn khó thấy đang diễn ra tại Hàn Quốc. Đó chính là sự xuất hiện của cái gọi là 'văn hóa ăn cơm một mình' (honbap). 'Honbap' là từ viết tắt của 'ăn cơm một mình', chỉ việc dùng bữa một mình do hoàn cảnh bất khả kháng hoặc do lựa chọn tự nguyện. Gần đây, nó đang định hình như một hiện tượng xã hội khi tại các nhà hàng xuất hiện chỗ ngồi 1 người có vách ngăn như phòng đọc sách và nhiều thực đơn cho 1 người được phát triển.",
+    sents:[
+      "얼마 전까지만 해도 쉽게 볼 수 없었던 풍경이 한국에서 펼쳐지고 있다.",
+      "이른바 ‘혼밥 문화’의 등장이 그것이다.",
+      "‘혼밥’이란 ‘혼자 먹는 밥’의 준말로 어쩔 수 없는 상황, 혹은 자발적 선택에 의해 홀로 밥을 먹는 것을 가리킨다.",
+      "최근 식당에 독서실처럼 칸막이가 있는 1인용 좌석이 등장하고 다양한 1인용 메뉴가 개발되는 등 하나의 사회 현상으로 자리 잡고 있다."
+    ]
+  },
+  {
+    title:"Đoạn 2",
+    vi:"Thời gian qua ở Hàn Quốc, có nhiều người thà nhịn đói hoặc ăn cho qua bữa còn hơn là ăn cơm một mình. Đối với người Hàn Quốc vốn quen thuộc với văn hóa 'cơm chung một nồi' — nhiều người ngồi quây quần chia nhau cùng một món ăn — thì việc ăn cơm một mình không hề dễ dàng. Đó là vì tâm lý lo lắng không biết người khác sẽ nghĩ gì về mình khi ăn một mình, hay liệu họ có nghĩ mình là người cô độc không có lấy một người bạn hay không.",
+    sents:[
+      "그간 한국에서는 혼자 밥을 먹느니 차라리 굶거나 끼니를 대충 때우는 것을 선택하는 사람들이 많았다.",
+      "여럿이 둘러앉아 같은 음식을 나누어 먹는 ‘한솥밥’ 문화에 익숙한 한국인들에게 혼자 밥을 먹는 것은 쉽지 않은 일이었다.",
+      "홀로 식사하는 나를 다른 사람들이 어떻게 생각할지, 혹시나 친구 하나 없는 외톨이로 생각하지는 않을지 걱정하는 마음이 앞섰기 때문이다."
+    ]
+  },
+  {
+    title:"Đoạn 3",
+    vi:"Nhưng nay thời đại đã khác. Do ảnh hưởng của đô thị hóa và công nghiệp hóa, gia đình hạt nhân và hộ gia đình 1 người đang gia tăng, và thế giới quay cuồng bận rộn đến mức khó có thể dành thời gian thong thả thưởng thức một bữa ăn. Thêm vào đó, khi 'thế hệ kỹ thuật số' mang khuynh hướng cá nhân chủ nghĩa trưởng thành, honbap đang thay đổi từ văn hóa ăn uống của những cá nhân cô đơn thành một sự lựa chọn tự nguyện.",
+    sents:[
+      "하지만 이제 시대가 달라졌다.",
+      "도시화, 산업화의 영향으로 핵가족과 1인 가구가 증가하고 있고 식사 한 끼 여유롭게 즐길 시간도 내기 어려울 만큼 세상은 바쁘게 돌아가고 있다.",
+      "이에 더하여 개인주의적 성향을 지닌 ‘디지털 세대’가 성인이 되면서 혼밥은 외로운 개인들의 식사 문화에서 자발적인 선택으로 변화하고 있다."
+    ]
+  },
+  {
+    title:"Đoạn 4",
+    vi:"Quan điểm của mọi người khi nhìn nhận hiện tượng này rất đa dạng. Một vài chuyên gia định nghĩa honbap là căn bệnh của tâm hồn, biểu hiện của sự cô lập xã hội, là cuộc khủng hoảng xã hội khi các mối quan hệ biến mất và chỉ còn lại từng cá nhân. Ngược lại, cũng có những người chú ý đến ý nghĩa 'tự do' mà honbap mang lại. Họ xem honbap là khoảng thời gian chữa lành dành riêng cho bản thân, thoát khỏi những mối quan hệ xã hội không cần thiết. Thực tế, nhiều nhân viên văn phòng cũng than phiền về sự mệt mỏi trong những bữa trưa cùng sếp hay đồng nghiệp, hoặc các buổi liên hoan sau giờ làm.",
+    sents:[
+      "이러한 현상을 바라보는 사람들의 견해는 다양하다.",
+      "몇몇 전문가들은 혼밥을 마음의 병이자 사회적 고립의 표현, 인간관계는 없어지고 각각의 개인만 남는 사회적 위기로 정의한다.",
+      "반면에 혼밥이 갖는 ‘자유’의 의미에 주목하는 이들도 있다.",
+      "혼밥을 불필요한 사회적 관계에서 벗어나 나만을 위한 치유의 시간으로 보는 것이다.",
+      "실제로 많은 직장인들이 상사나 동료와 함께하는 점심이나, 퇴근 후 회식에 대해 괴로움을 호소하기도 한다."
+    ]
+  },
+  {
+    title:"Đoạn 5",
+    vi:"Như vậy, cả hai quan điểm xoay quanh sự thịnh hành của honbap đều có mặt xác đáng. Bởi lẽ có những người ăn một mình vì không có ai ăn cùng, nhưng cũng có không ít người chọn honbap để tận hưởng trọn vẹn thời gian của riêng mình. Điều quan trọng là thực tế rằng số người ăn cơm một mình sẽ không giảm trong tương lai. Sự ứng phó nhanh nhạy của các ngành liên quan nhằm nhắm đến nhóm người honbap cũng củng cố cho dự báo này. Các loại thức ăn tiện lợi đa dạng đang liên tiếp xuất hiện, và những nhà hàng chuyên phục vụ honbap bán các món trước đây khó ăn một mình như bossam, thịt ba chỉ nướng hay cá sống cũng có thể dễ dàng bắt gặp.",
+    sents:[
+      "이렇듯 혼밥의 성행을 둘러싼 두 가지 견해는 모두 타당한 면이 있다.",
+      "같이 밥 먹을 사람이 없어 홀로 밥을 먹는 사람들도 있지만 혼자만의 시간을 오롯이 즐기기 위해 혼밥을 선택하는 사람들도 적지 않기 때문이다.",
+      "중요한 것은 앞으로도 혼밥을 하는 사람들이 줄지 않을 것이라는 사실이다.",
+      "혼밥족을 겨냥한 관련 업계의 발 빠른 대응 역시 이 같은 전망을 뒷받침한다.",
+      "다양한 종류의 간편식들이 속속 등장하고 있고, 혼자서는 먹기 어려웠던 보쌈이나 삼겹살, 생선회 등을 판매하는 혼밥 전용 식당들도 흔하게 볼 수 있다."
+    ]
+  },
+  {
+    title:"Đoạn 6",
+    vi:"Tuy nhiên, đây chỉ mới là sự khởi đầu của sự thay đổi. Bởi vì trong khi số cá nhân bị cô lập về mặt xã hội gia tăng, thì những người muốn thoát khỏi các mối quan hệ mang tính bắt buộc để được tự do cũng không hề ít. Theo nghĩa đó, việc ăn cơm một mình hay ăn cùng người khác có thể không phải là vấn đề quan trọng. Vào thời điểm ngày càng nhiều người ngay cả trên bàn ăn chung cũng chỉ chăm chú nhìn điện thoại mà không trò chuyện, đây là lúc chúng ta cần suy ngẫm xem phải làm gì để không thực sự trở thành người cô độc.",
+    sents:[
+      "하지만 이는 변화의 시작에 불과하다.",
+      "사회적으로 고립되는 개인이 증가하는 반면 의무적인 인간관계에서 벗어나 자유로워지고 싶은 사람들 역시 적지 않기 때문이다.",
+      "그런 의미에서 밥을 혼자 먹느냐 다른 사람과 함께 먹느냐는 중요한 문제가 아닐 수도 있다.",
+      "함께하는 식사 자리에서조차 대화 없이 휴대폰만 들여다보는 사람들이 늘어나고 있는 이때, 정말로 혼자가 되지 않기 위해 우리가 해야 할 일이 무엇인지 고민해야 할 시점이다."
+    ]
+  }
+];
+
 const S=[
 {n:"Từ vựng",items:[...V.map(([w,v])=>m(w,[v,...mix(mean.filter(x=>x!==v)).slice(0,3)].join("|"))),
 m("요즘 젊은 층을 (   ) 1인용 상품이 많다.","겨냥한|호소한|둘러앉은"),m("새 식당들이 (   ) 문을 열고 있다.","속속|오롯이|이른바"),
@@ -25,29 +98,83 @@ items:[m("맛없는 음식을 먹(   ) 차라리 굶겠다.","느니|는 만큼|
 t("‘-느니 차라리’로 문장을 만드십시오."),t("‘-(으)ㄹ 만큼’으로 문장을 만드십시오."),t("‘-에 불과하다’로 문장을 만드십시오.")]},
 {n:"Ghép câu",items:["풍경이 펼쳐지다","시선을 의식하다","끼니를 때우다","의미에 주목하다"].map(q=>m(q,match))},
 {n:"Dịch câu",items:["예전에는 볼 수 없었던 풍경이 곳곳에서 펼쳐지고 있다.","남의 시선을 의식해서 끼니를 대충 때우는 사람도 있었다.","1인 가구가 늘면서 혼밥은 스스로 고르는 생활 방식이 되었다.","어떤 사람은 혼밥을 고립으로 보는 반면 어떤 사람은 휴식으로 본다.","식당들은 혼자 오는 손님을 겨냥한 메뉴를 속속 내놓고 있다.","함께 밥을 먹느냐보다 서로 대화하느냐가 더 중요할지도 모른다."].map(q=>t("Dịch sang tiếng Việt: "+q))},
-{n:"Đọc hiểu",note:"Dịch từng đoạn của bài 혼밥의 사회학, sau đó trả lời câu hỏi.",items:[
+{n:"Đọc hiểu",note:"Đọc nghĩa tiếng Việt của từng đoạn, sau đó bấm sắp xếp các câu tiếng Hàn theo đúng thứ tự trước - sau, rồi trả lời câu hỏi trắc nghiệm bên dưới.",items:[
+...READ_ORDER.map(o=>({q:o.title,order:o})),
 m("이 글을 쓴 목적은?","혼밥 현상을 살펴보고 생각할 점을 제시하려고|혼밥 식당을 광고하려고|혼밥을 금지하자고 주장하려고"),
 m("글의 내용과 같은 것은?","한국에서는 남의 눈 때문에 혼밥을 꺼리기도 했다|혼밥은 아주 오래전부터 주목받았다|업계는 혼밥 증가에 느리게 대응한다"),
 m("혼밥 문화의 등장 이유가 아닌 것은?","한솥밥 문화가 사라졌다|1인 가구가 늘었다|바빠서 여유 있게 먹기 어렵다|디지털 세대가 성인이 되었다"),
 m("혼밥에 대한 긍정적 견해는?","나를 위한 치유의 시간|마음의 병|사회적 위기"),m("혼밥에 대한 부정적 견해는?","사회적 고립의 표현|자유로운 시간|불필요한 관계에서 벗어남")]},
 {n:"Viết",note:"Viết khoảng 300자 (ít nhất 250) về một việc em đã làm một mình. Trả lời: đó là việc gì, vì sao làm, đã làm gì, cảm thấy thế nào.",items:[{q:"나의 글",text:1,min:250}]}];
+
 const VI={"어떤 상황이나 모습이 드러나다":"một cảnh tượng, tình huống hiện ra","다른 사람의 평가에 신경 쓰다":"bận tâm người khác đánh giá mình","간단한 음식으로 식사를 대신하다":"ăn món đơn giản thay cho bữa ăn","현상이 지닌 뜻을 주의 깊게 살피다":"xem xét kỹ ý nghĩa của hiện tượng"};
 let me,done=[],fb={};
 async function api(d){if(!URL_GAS)throw 0;const r=await(await fetch(URL_GAS,{method:"POST",body:JSON.stringify(d)})).json();if(r.error)throw r.error;return r}
 const say=x=>$("#msg").textContent=x;
 const fail=e=>say(typeof e=="string"?e:"Chưa kết nối được. Kiểm tra mạng hoặc báo giáo viên.");
 function nav(){const n=$("#nav");n.textContent="";S.forEach((s,i)=>{const open=S.slice(0,i).every((_,j)=>done[j]);const b=add(n,"button",(done[i]?"✅ ":open?"▶ ":"🔒 ")+(i+1)+". "+s.n);b.disabled=!open;b.onclick=()=>show(i)})}
+
+function makeOrderWidget(parent, cfg){
+  add(parent,"div",cfg.vi,"vi-mean");
+  add(parent,"div","Câu đã xếp (bấm vào câu để bỏ ra):","row-info");
+  const ansBox=add(parent,"div","","ans-box");
+  add(parent,"div","Các câu tiếng Hàn (bấm để chọn theo thứ tự):","row-info");
+  const pool=add(parent,"div","","pool");
+  const state={picked:[],correct:cfg.sents,chips:[]};
+
+  function render(){
+    ansBox.textContent="";
+    pool.textContent="";
+    state.picked.forEach((s,idx)=>{
+      const b=add(ansBox,"button",(idx+1)+". "+s,"chip picked");
+      b.type="button";
+      b.onclick=()=>{state.picked.splice(idx,1);render()};
+    });
+    state.shuffled.forEach(s=>{
+      if(state.picked.includes(s))return;
+      const b=add(pool,"button",s,"chip");
+      b.type="button";
+      b.onclick=()=>{state.picked.push(s);render()};
+    });
+  }
+  state.shuffled=mix(cfg.sents);
+  render();
+
+  const ctrl={
+    isOrder:true,
+    get value(){return state.picked.length===cfg.sents.length?state.picked.join(" "):""},
+    mark(){
+      [...ansBox.children].forEach((el,idx)=>{
+        el.classList.remove("ok","bad");
+        el.classList.add(state.picked[idx]===cfg.sents[idx]?"ok":"bad");
+      });
+    },
+    isCorrect(){return state.picked.every((s,idx)=>s===cfg.sents[idx])},
+    parentNode:parent
+  };
+  return ctrl;
+}
+
 function show(i){const s=S[i],box=$("#main");box.textContent="";say(fb[i]?"Giáo viên nhận xét: "+fb[i]:"");add(box,"h2",s.n);
 if(s.note)add(box,"p",s.note).style.whiteSpace="pre-line";
 if(i==0){const d=add(box,"details");add(d,"summary","Học 16 từ trước (bấm để mở)");V.forEach(([w,v])=>add(d,"div",w+": "+v))}
 if(i==4&&!s.ready)return say("Giáo viên chưa đăng bài đọc.");
 const fields=s.items.map(it=>{const d=add(box,"div","","q");add(d,"div",it.q);if(it.h)add(d,"small","Từ gợi ý: "+it.h);let f;
-if(it.text){f=add(d,"textarea");f.rows=it.min?10:2;f.onpaste=e=>e.preventDefault();if(it.min){const c=add(d,"small","0자");f.oninput=()=>c.textContent=f.value.length+"자"}}
+if(it.order){f=makeOrderWidget(d,it.order)}
+else if(it.text){f=add(d,"textarea");f.rows=it.min?10:2;f.onpaste=e=>e.preventDefault();if(it.min){const c=add(d,"small","0자");f.oninput=()=>c.textContent=f.value.length+"자"}}
 else{f=add(d,"select","","w");add(f,"option","Chọn đáp án").value="";mix(it.o).forEach(o=>add(f,"option",VI[o]?o+" ("+VI[o]+")":o).value=o)}return f});
 const b=add(box,"button","Nộp nhiệm vụ","go w");b.onclick=async()=>{
-if(fields.some((f,k)=>!f.value.trim()||f.value.length<(s.items[k].min||0)))return say("Em làm đủ tất cả câu (bài viết từ 250자) rồi nộp nhé.");
+if(fields.some((f,k)=>!f.value.trim()||f.value.length<(s.items[k].min||0)))return say(i==4?"Em xếp đủ tất cả câu trong mỗi đoạn và chọn đủ đáp án trắc nghiệm rồi nộp nhé.":"Em làm đủ tất cả câu (bài viết từ 250자) rồi nộp nhé.");
+if(i==4){
+  fields.filter(f=>f.isOrder).forEach(f=>f.mark());
+  const wrongCount=fields.filter(f=>f.isOrder&&!f.isCorrect()).length;
+  if(wrongCount>0)return say("Còn "+wrongCount+" đoạn xếp chưa đúng thứ tự (màu đỏ). Em sửa lại rồi nộp nhé!");
+}
 b.disabled=true;say("Đang gửi…");
-try{const r=await api({code:me,station:i,picks:fields.filter((_,k)=>!s.items[k].text).map(f=>f.value),texts:fields.filter((_,k)=>s.items[k].text).map(f=>f.value.trim())});
-done=r.done;nav();say(r.message);if(r.model)r.model.forEach((x,k)=>add(fields[k].parentNode,"div","Bản dịch tham khảo: "+x))}catch(e){fail(e)}b.disabled=false}}
-$("#in").onclick=async()=>{me=$("#code").value.trim();say("Đang vào…");try{const r=await api({code:me});done=r.done;fb=r.feedback;if(S[4].base===undefined)S[4].base=S[4].items;S[4].items=[...r.passages.map(([p,w],k)=>({q:"Đoạn "+(k+1)+": "+p+"\n→ Dịch sang tiếng Việt",h:w,text:1})),...S[4].base];S[4].ready=r.passages.length>0;$("#login").hidden=true;nav();say("Chào "+r.name+"!")}catch(e){fail(e)}};
+try{
+  const picks=fields.filter((_,k)=>!s.items[k].text&&!s.items[k].order).map(f=>f.value);
+  const texts=fields.filter((_,k)=>s.items[k].text||s.items[k].order).map(f=>f.value.trim());
+  const r=await api({code:me,station:i,picks,texts});
+  done=r.done;nav();say(r.message);if(r.model)r.model.forEach((x,k)=>add(fields[k].parentNode,"div","Bản dịch tham khảo: "+x))
+}catch(e){fail(e)}b.disabled=false}}
+$("#in").onclick=async()=>{me=$("#code").value.trim();say("Đang vào…");try{const r=await api({code:me});done=r.done;fb=r.feedback;S[4].ready=true;$("#login").hidden=true;nav();say("Chào "+r.name+"!")}catch(e){fail(e)}};
 </script></body></html>
