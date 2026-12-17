@@ -16,7 +16,10 @@ textarea,.w{width:100%}button{cursor:pointer;margin:4px 0}.go{background:var(--m
 .chip.ok{border-color:#2e9d5b;background:rgba(46,157,91,.12)}
 .chip.bad{border-color:#d64545;background:rgba(214,69,69,.12)}
 .row-info{font-size:.85em;opacity:.75;margin:4px 0}
-</style></head><body><h1>혼밥 문화: 6 nhiệm vụ</h1>
+.mcq-res{margin-top:6px;padding:6px 10px;border-radius:6px;font-size:.92em;font-weight:600}
+.mcq-res.ok{color:#1e7e46;background:rgba(46,157,91,.14)}
+.mcq-res.bad{color:#b82d2d;background:rgba(214,69,69,.14)}
+</style></head><body><h1>혼밥 문화: 5 nhiệm vụ</h1>
 <div id="login"><input id="code" class="w" placeholder="Mã học viên"><button class="go w" id="in">Vào học</button></div>
 <nav id="nav"></nav><main id="main"></main><p id="msg" role="status"></p><script>
 const URL_GAS="https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec";
@@ -102,13 +105,34 @@ t("‘-느니 차라리’로 문장을 만드십시오."),t("‘-(으)ㄹ 만�
 {n:"Dịch câu",items:["예전에는 볼 수 없었던 풍경이 곳곳에서 펼쳐지고 있다.","남의 시선을 의식해서 끼니를 대충 때우는 사람도 있었다.","1인 가구가 늘면서 혼밥은 스스로 고르는 생활 방식이 되었다.","어떤 사람은 혼밥을 고립으로 보는 반면 어떤 사람은 휴식으로 본다.","식당들은 혼자 오는 손님을 겨냥한 메뉴를 속속 내놓고 있다.","함께 밥을 먹느냐보다 서로 대화하느냐가 더 중요할지도 모른다."].map(q=>t("Dịch sang tiếng Việt: "+q))},
 {n:"Đọc hiểu",note:"Đọc nghĩa tiếng Việt của từng đoạn, sau đó bấm sắp xếp các câu tiếng Hàn theo đúng thứ tự trước - sau, rồi trả lời câu hỏi trắc nghiệm bên dưới.",items:[
 ...READ_ORDER.map(o=>({q:o.title,order:o})),
-m("이 글을 쓴 목적은?","혼밥 현상을 살펴보고 생각할 점을 제시하려고|혼밥 식당을 광고하려고|혼밥을 금지하자고 주장하려고"),
-m("글의 내용과 같은 것은?","한국에서는 남의 눈 때문에 혼밥을 꺼리기도 했다|혼밥은 아주 오래전부터 주목받았다|업계는 혼밥 증가에 느리게 대응한다"),
-m("혼밥 문화의 등장 이유가 아닌 것은?","한솥밥 문화가 사라졌다|1인 가구가 늘었다|바빠서 여유 있게 먹기 어렵다|디지털 세대가 성인이 되었다"),
-m("혼밥에 대한 긍정적 견해는?","나를 위한 치유의 시간|마음의 병|사회적 위기"),m("혼밥에 대한 부정적 견해는?","사회적 고립의 표현|자유로운 시간|불필요한 관계에서 벗어남")]},
-{n:"Viết",note:"Viết khoảng 300자 (ít nhất 250) về một việc em đã làm một mình. Trả lời: đó là việc gì, vì sao làm, đã làm gì, cảm thấy thế nào.",items:[{q:"나의 글",text:1,min:250}]}];
+{...m("이 글을 쓴 목적은?","혼밥 현상을 살펴보고 생각할 점을 제시하려고|혼밥 식당을 광고하려고|혼밥을 금지하자고 주장하려고"),ans:"혼밥 현상을 살펴보고 생각할 점을 제시하려고"},
+{...m("글의 내용과 같은 것은?","한국에서는 남의 눈 때문에 혼밥을 꺼리기도 했다|혼밥은 아주 오래전부터 주목받았다|업계는 혼밥 증가에 느리게 대응한다"),ans:"한국에서는 남의 눈 때문에 혼밥을 꺼리기도 했다"},
+{...m("혼밥 문화의 등장 이유가 아닌 것은?","한솥밥 문화가 사라졌다|1인 가구가 늘었다|바빠서 여유 있게 먹기 어렵다|디지털 세대가 성인이 되었다"),ans:"한솥밥 문화가 사라졌다"},
+{...m("혼밥에 대한 긍정적 견해는?","나를 위한 치유의 시간|마음의 병|사회적 위기"),ans:"나를 위한 치유의 시간"},
+{...m("혼밥에 대한 부정적 견해는?","사회적 고립의 표현|자유로운 시간|불필요한 관계에서 벗어남"),ans:"사회적 고립의 표현"}]}];
 
-const VI={"어떤 상황이나 모습이 드러나다":"một cảnh tượng, tình huống hiện ra","다른 사람의 평가에 신경 쓰다":"bận tâm người khác đánh giá mình","간단한 음식으로 식사를 대신하다":"ăn món đơn giản thay cho bữa ăn","현상이 지닌 뜻을 주의 깊게 살피다":"xem xét kỹ ý nghĩa của hiện tượng"};
+const VI={
+"어떤 상황이나 모습이 드러나다":"một cảnh tượng, tình huống hiện ra",
+"다른 사람의 평가에 신경 쓰다":"bận tâm người khác đánh giá mình",
+"간단한 음식으로 식사를 대신하다":"ăn món đơn giản thay cho bữa ăn",
+"현상이 지닌 뜻을 주의 깊게 살피다":"xem xét kỹ ý nghĩa của hiện tượng",
+"혼밥 현상을 살펴보고 생각할 점을 제시하려고":"nhằm xem xét hiện tượng ăn một mình và gợi mở những điều cần suy ngẫm",
+"혼밥 식당을 광고하려고":"nhằm quảng cáo quán ăn cho người ăn một mình",
+"혼밥을 금지하자고 주장하려고":"nhằm chủ trương cấm ăn một mình",
+"한국에서는 남의 눈 때문에 혼밥을 꺼리기도 했다":"ở Hàn Quốc từng có người ngại ăn một mình vì ánh mắt người khác",
+"혼밥은 아주 오래전부터 주목받았다":"ăn một mình đã được chú ý từ rất lâu trước đây",
+"업계는 혼밥 증가에 느리게 대응한다":"các doanh nghiệp/ngành liên quan phản ứng chậm trước sự gia tăng ăn một mình",
+"한솥밥 문화가 사라졌다":"văn hóa ăn chung một nồi đã biến mất",
+"1인 가구가 늘었다":"số hộ gia đình 1 người tăng lên",
+"바빠서 여유 있게 먹기 어렵다":"bận rộn đến mức khó ăn thong thả",
+"디지털 세대가 성인이 되었다":"thế hệ kỹ thuật số đã trưởng thành",
+"나를 위한 치유의 시간":"khoảng thời gian chữa lành cho bản thân",
+"마음의 병":"căn bệnh của tâm hồn",
+"사회적 위기":"cuộc khủng hoảng xã hội",
+"사회적 고립의 표현":"biểu hiện của sự cô lập xã hội",
+"자유로운 시간":"khoảng thời gian tự do",
+"불필요한 관계에서 벗어남":"thoát khỏi các mối quan hệ không cần thiết"
+};
 let me,done=[],fb={};
 async function api(d){if(!URL_GAS)throw 0;const r=await(await fetch(URL_GAS,{method:"POST",body:JSON.stringify(d)})).json();if(r.error)throw r.error;return r}
 const say=x=>$("#msg").textContent=x;
@@ -174,6 +198,21 @@ if(i==4){
   fields.filter(f=>f.isOrder).forEach(f=>f.mark());
   const wrongCount=fields.filter(f=>f.isOrder&&!f.isCorrect()).length;
   if(wrongCount>0)return say("Còn "+wrongCount+" đoạn xếp chưa đúng thứ tự (màu đỏ). Em sửa lại rồi nộp nhé!");
+  fields.forEach((f,k)=>{
+    const it=s.items[k];
+    if(!it.ans)return;
+    let badge=f.parentNode.querySelector(".mcq-res");
+    if(!badge)badge=add(f.parentNode,"div","","mcq-res");
+    badge.classList.remove("ok","bad");
+    const rightText=VI[it.ans]?it.ans+" ("+VI[it.ans]+")":it.ans;
+    if(f.value===it.ans){
+      badge.classList.add("ok");
+      badge.textContent="✅ Đúng!";
+    }else{
+      badge.classList.add("bad");
+      badge.textContent="❌ Chưa đúng — Đáp án đúng: "+rightText;
+    }
+  });
 }
 b.disabled=true;say("Đang gửi…");
 try{
