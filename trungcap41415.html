@@ -29,4 +29,29 @@ all.forEach(({it,d})=>{if(it.o){const c=d.querySelector("input:checked"),ls=d.qu
 else{written.push(it.t.value.trim());it.t.readOnly=true;el("div","ok","Đáp án mẫu: "+it.s,d)}});
 $("#btn").hidden=true;out.textContent=name+": "+score+"/8 điểm phần trắc nghiệm.\nPhần 4 (2 điểm) giáo viên sẽ chấm.";
 if(SHEET_URL)fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({name,score,written})}).catch(()=>{out.textContent+="\nChưa gửi được điểm, hãy chụp màn hình gửi giáo viên."})};
+const MINUTES = 30;
+const clock = el("div", "", "", document.body);
+clock.style.cssText = "position:fixed;top:8px;right:8px;padding:6px 14px;border-radius:6px;background:var(--main);color:var(--card);font-weight:700";
+const end = Date.now() + MINUTES * 60000;
+
+function tick() {
+  if ($("#btn").hidden) return clearInterval(timer); // đã nộp bài
+  const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+  clock.textContent = "⏰ " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+  if (left > 0) return;
+  clearInterval(timer);
+  if (!$("#name").value.trim()) $("#name").value = "(chưa nhập tên)";
+  all.forEach(({it, d}) => {
+    if (it.t) {
+      if (!it.t.value.trim()) it.t.value = "(chưa làm)";
+    } else if (!d.querySelector("input:checked")) {
+      const s = el("span", "", "", d);
+      s.hidden = true;
+      s.innerHTML = '<input type="radio" value="-1" checked>';
+    }
+  });
+  $("#btn").click(); // hết giờ, tự nộp
+}
+const timer = setInterval(tick, 1000);
+tick();
 </script></body></html>
