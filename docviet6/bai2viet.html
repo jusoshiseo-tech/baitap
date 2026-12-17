@@ -1,747 +1,1766 @@
-
 <!DOCTYPE html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luyện Viết Câu Tiếng Hàn - Bài 2</title>
-  <style>
-    :root {
-      --bg-grad-1: #fdf6ff;
-      --bg-grad-2: #f3f8ff;
-      --card-bg: #ffffff;
-      --primary: #7c3aed;
-      --primary-dark: #5b21b6;
-      --pink: #ec4899;
-      --pink-2: #a855f7;
-      --mint: #34d399;
-      --mint-dark: #059669;
-      --border-soft: #e9d5ff;
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
-      --err-bg: #fff1f2;
-      --err-border: #fda4af;
-      --err-text: #9f1239;
-      --ok-bg: #ecfdf5;
-      --ok-border: #6ee7b7;
-      --ok-text: #065f46;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bậc Thang Viết Văn Hàn - Việt (혼자 여행 챌린지)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-cream: #fff7fa;
+        --bg-lav: #f7f1ff;
+        --ink-main: #311b4d;
+        --ink-sub: #745d8f;
+        --pink-candy: #ff77a9;
+        --pink-deep: #db2777;
+        --purple-candy: #a777ff;
+        --mint-candy: #34d399;
+        --sun-candy: #fbbf24;
+      }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+      * {
+        box-sizing: border-box;
+      }
 
-    body {
-      font-family: "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 28px 16px;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 2px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: 0 12px 30px rgba(124, 58, 237, 0.08);
-      margin-bottom: 18px;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      background: #f3e8ff;
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 13px;
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-
-    .progress-text {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .prompt-vi {
-      font-size: 20px;
-      font-weight: 700;
-      color: #111827;
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-
-    .helper-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .chip-btn {
-      border: 1.5px solid #d8b4fe;
-      background: #faf5ff;
-      color: var(--primary-dark);
-      font-weight: 600;
-      font-size: 13.5px;
-      padding: 8px 14px;
-      border-radius: 14px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip-btn:hover {
-      background: #f3e8ff;
-      transform: translateY(-1px);
-    }
-
-    .chip-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .info-box {
-      display: none;
-      background: #f5f3ff;
-      border: 1.5px solid #ddd6fe;
-      border-radius: 18px;
-      padding: 14px 18px;
-      margin-bottom: 16px;
-      line-height: 1.7;
-      font-size: 15px;
-    }
-
-    .info-box.show {
-      display: block;
-    }
-
-    .info-box p + p {
-      margin-top: 8px;
-    }
-
-    .input-wrap {
-      margin-bottom: 16px;
-    }
-
-    textarea#answerInput {
-      width: 100%;
-      min-height: 76px;
-      border: 2.5px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 16px 18px;
-      font-size: 20px;
-      font-family: "Noto Sans KR", "Segoe UI", sans-serif;
-      color: #111827;
-      resize: vertical;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    textarea#answerInput:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-check {
-      background: linear-gradient(90deg, var(--pink), var(--pink-2));
-      color: #fff;
-      border: none;
-      border-radius: 16px;
-      padding: 13px 22px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #9d174d;
-      transition: transform 0.1s ease;
-    }
-
-    .btn-check:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #9d174d;
-    }
-
-    .btn-next {
-      background: var(--mint);
-      color: #064e3b;
-      border: none;
-      border-radius: 16px;
-      padding: 13px 20px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 5px 0 var(--mint-dark);
-    }
-
-    .btn-next:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    .btn-clear {
-      background: #fff;
-      color: var(--primary-dark);
-      border: 2px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 12px 18px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-clear:hover {
-      background: #faf5ff;
-    }
-
-    .feedback {
-      display: none;
-      margin-top: 18px;
-      border-radius: 18px;
-      padding: 16px 18px;
-      line-height: 1.7;
-      font-size: 15px;
-    }
-
-    .feedback.show {
-      display: block;
-    }
-
-    .feedback.error {
-      background: var(--err-bg);
-      border: 1.5px solid var(--err-border);
-      color: var(--err-text);
-    }
-
-    .feedback.success {
-      background: var(--ok-bg);
-      border: 1.5px solid var(--ok-border);
-      color: var(--ok-text);
-    }
-
-    .feedback-title {
-      font-weight: 800;
-      font-size: 16px;
-      margin-bottom: 8px;
-    }
-
-    .diag-list {
-      margin-top: 8px;
-      padding-left: 20px;
-    }
-
-    .diag-list li {
-      margin-bottom: 8px;
-    }
-
-    .kr-inline {
-      font-family: "Noto Sans KR", sans-serif;
-      font-weight: 700;
-    }
-
-    @media (max-width: 600px) {
       body {
-        padding: 14px 10px;
+        margin: 0;
+        font-family: "Inter", "Noto Sans KR", sans-serif;
+        color: var(--ink-main);
+        background:
+          radial-gradient(circle at 10% 10%, rgba(255, 182, 213, 0.52), transparent 36%),
+          radial-gradient(circle at 90% 12%, rgba(216, 180, 254, 0.48), transparent 38%),
+          radial-gradient(circle at 50% 94%, rgba(167, 243, 208, 0.36), transparent 42%),
+          linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-lav) 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
       }
 
-      .card {
-        padding: 18px;
+      .font-candy {
+        font-family: "Fredoka", "Inter", sans-serif;
       }
 
-      .prompt-vi {
-        font-size: 18px;
+      .kr-text {
+        font-family: "Noto Sans KR", "Inter", sans-serif;
       }
 
-      textarea#answerInput {
-        font-size: 18px;
+      .candy-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        border: 2px solid #fbcfe8;
+        border-radius: 26px;
+        box-shadow: 0 10px 26px rgba(236, 72, 153, 0.1), 0 4px 12px rgba(167, 119, 255, 0.08);
       }
 
-      .actions button {
-        width: 100%;
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border-radius: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
       }
-    }
-  </style>
-</head>
 
-<body>
-  <div class="container">
-    <div class="card">
-      <div class="top-bar">
-        <span class="badge">BÀI 2 • LUYỆN VIẾT CÂU TIẾNG HÀN</span>
-        <span class="progress-text" id="progressText">Câu 1 / 3</span>
-      </div>
-
-      <div class="prompt-vi" id="promptVi"></div>
-
-      <div class="helper-row">
-        <button
-          type="button"
-          class="chip-btn"
-          id="toggleVocabGrammarBtn"
-          onclick="toggleBox('vocabGrammarBox', 'toggleVocabGrammarBtn')">
-          Gợi ý từ vựng &amp; ngữ pháp
-        </button>
-      </div>
-
-      <div class="info-box" id="vocabGrammarBox"></div>
-
-      <div class="input-wrap">
-        <textarea
-          id="answerInput"
-          placeholder="Hãy tự viết câu tiếng Hàn của bạn tại đây...">
-        </textarea>
-      </div>
-
-      <div class="actions">
-        <button
-          type="button"
-          class="btn-check"
-          onclick="checkAnswer()">
-          ✨ Kiểm tra &amp; Mở khóa
-        </button>
-
-        <button
-          type="button"
-          class="btn-next"
-          id="nextBtn"
-          onclick="nextQuestion()"
-          disabled>
-          Bước tiếp theo →
-        </button>
-
-        <button
-          type="button"
-          class="btn-clear"
-          onclick="clearInput()">
-          Xóa ô gõ
-        </button>
-      </div>
-
-      <div class="feedback" id="feedbackBox"></div>
-    </div>
-  </div>
-
-  <script>
-    const QUESTIONS = [
-      {
-        vi: "Tôi đã từng đi du lịch một mình cách đây 2 năm.",
-
-        target: "나는 2년 전에 혼자 여행을 해 본 적이 있다.",
-
-        vocab: [
-          ["나", "tôi"],
-          ["2년 전", "2 năm trước"],
-          ["혼자", "một mình"],
-          ["여행을 하다", "đi du lịch"]
-        ],
-
-        grammar: [
-          {
-            title: "-(으)ㄴ 적이 있다",
-            desc: "Diễn tả một trải nghiệm hoặc kinh nghiệm đã từng xảy ra trong quá khứ. Thường dịch là “đã từng làm gì”.",
-            detail: "Cách kết hợp: động từ có batchim (trừ ㄹ) dùng -은 적이 있다; động từ không có batchim hoặc kết thúc bằng ㄹ dùng -ㄴ 적이 있다."
-          },
-          {
-            title: "에 (tiểu từ chỉ thời gian)",
-            desc: "Gắn sau danh từ hoặc cụm danh từ chỉ thời gian để diễn tả thời điểm hành động xảy ra.",
-            detail: "Ví dụ: 월요일에 (vào thứ Hai), 작년에 (vào năm ngoái), 두 시간 전에 (hai tiếng trước)."
-          },
-          {
-            title: "Phân biệt động từ và cụm động từ",
-            desc: "Khi kết hợp ngữ pháp, cần xác định đúng thân động từ trước khi thêm cấu trúc.",
-            detail: "Chú ý không giữ nguyên đuôi -다 của dạng từ điển khi gắn ngữ pháp."
-          },
-          {
-            title: "Dấu câu",
-            desc: "Câu trần thuật thông thường kết thúc bằng dấu chấm (.)."
-          }
-        ]
-      },
-
-      {
-        vi: "Cuối tuần trước tôi đã gặp bạn ở quán cà phê.",
-
-        target: "지난 주말에 카페에서 친구를 만났다.",
-
-        vocab: [
-          ["지난 주말", "cuối tuần trước"],
-          ["카페", "quán cà phê"],
-          ["친구", "bạn"],
-          ["만나다", "gặp"]
-        ],
-
-        grammar: [
-          {
-            title: "에 (tiểu từ chỉ thời gian)",
-            desc: "Gắn sau danh từ chỉ thời gian để diễn tả thời điểm một hành động xảy ra.",
-            detail: "Ví dụ: 어제 (hôm qua), 지난주에 (vào tuần trước), 주말에 (vào cuối tuần). Một số trạng từ thời gian như 어제, 오늘, 내일 thường không cần 에."
-          },
-          {
-            title: "에서 (tiểu từ chỉ địa điểm)",
-            desc: "Gắn sau danh từ chỉ địa điểm nơi một hành động diễn ra.",
-            detail: "Phân biệt: 에 thường chỉ thời điểm hoặc đích đến; 에서 chỉ địa điểm nơi hành động được thực hiện. Ví dụ: 학교에서 공부하다 (học ở trường)."
-          },
-          {
-            title: "-았/었- (thì quá khứ)",
-            desc: "Diễn tả hành động hoặc trạng thái đã xảy ra trong quá khứ.",
-            detail: "Thân động từ có nguyên âm cuối ㅏ hoặc ㅗ thường kết hợp -았-. Các nguyên âm còn lại thường kết hợp -었-. Động từ 하다 chuyển thành 했다. Sau khi kết hợp, cần chú ý dạng rút gọn và cách viết chính tả."
-          },
-          {
-            title: "을/를 (tiểu từ chỉ tân ngữ)",
-            desc: "Gắn sau danh từ làm đối tượng chịu tác động của hành động.",
-            detail: "Danh từ có batchim dùng 을; danh từ không có batchim dùng 를."
-          }
-        ]
-      },
-
-      {
-        vi: "Tôi thích đọc sách tiếng Hàn mỗi buổi tối.",
-
-        target: "나는 매일 저녁에 한국어 책을 읽는 것을 좋아한다.",
-
-        vocab: [
-          ["나", "tôi"],
-          ["매일 저녁", "mỗi buổi tối"],
-          ["한국어 책", "sách tiếng Hàn"],
-          ["읽다", "đọc"],
-          ["좋아하다", "thích"]
-        ],
-
-        grammar: [
-          {
-            title: "Động từ + 는 것",
-            desc: "Biến động từ hoặc hành động thành một cụm danh từ, mang nghĩa “việc làm gì đó” hoặc “hành động làm gì”.",
-            detail: "Gắn 는 vào thân động từ để tạo cụm danh từ. Cấu trúc này thường được dùng khi muốn nói về sở thích, thói quen hoặc một hành động như một đối tượng."
-          },
-          {
-            title: "을/를 (tiểu từ chỉ tân ngữ)",
-            desc: "Đánh dấu đối tượng của hành động hoặc đối tượng được yêu thích.",
-            detail: "Danh từ có batchim dùng 을; danh từ không có batchim dùng 를. Cần xác định danh từ hoặc cụm danh từ đóng vai trò tân ngữ."
-          },
-          {
-            title: "좋아하다",
-            desc: "Động từ mang nghĩa thích hoặc yêu thích một đối tượng, hoạt động.",
-            detail: "Khi diễn tả thích một đối tượng, thường dùng tiểu từ chỉ tân ngữ 을/를. Phân biệt 좋아하다 (động từ) với 좋다 (tính từ), vì cách kết hợp tiểu từ có thể khác nhau."
-          },
-          {
-            title: "에 (tiểu từ chỉ thời gian)",
-            desc: "Gắn sau cụm thời gian để diễn tả thời điểm hoặc khoảng thời gian thực hiện hành động.",
-            detail: "Ví dụ: 아침에 (vào buổi sáng), 저녁에 (vào buổi tối), 월요일에 (vào thứ Hai)."
-          }
-        ]
+      .btn:active:not(:disabled) {
+        transform: translateY(3px);
       }
-    ];
 
-    let currentIndex = 0;
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
 
-    function escapeHTML(value) {
-      return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[char]);
-    }
+      .btn-candy {
+        color: #ffffff;
+        background: linear-gradient(135deg, #ff85b3 0%, #ff5c93 55%, #b374ff 100%);
+        border: 2px solid rgba(255, 255, 255, 0.78);
+        box-shadow: 0 5px 0 #c02668, 0 10px 18px rgba(255, 92, 147, 0.28);
+      }
 
-    function renderQuestion() {
-      const q = QUESTIONS[currentIndex];
+      .btn-candy:active:not(:disabled) {
+        box-shadow: 0 2px 0 #c02668, 0 4px 10px rgba(255, 92, 147, 0.2);
+      }
 
-      document.getElementById("progressText").textContent =
-        `Câu ${currentIndex + 1} / ${QUESTIONS.length}`;
+      .btn-mint {
+        color: #ffffff;
+        background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+        border: 2px solid rgba(255, 255, 255, 0.78);
+        box-shadow: 0 5px 0 #047857, 0 8px 16px rgba(16, 185, 129, 0.25);
+      }
 
-      document.getElementById("promptVi").textContent = q.vi;
+      .btn-soft {
+        color: var(--ink-main);
+        background: #fff9fc;
+        border: 2px solid #f5d0fe;
+        box-shadow: 0 4px 0 #f3e8ff;
+      }
 
-      const vocabHTML = q.vocab.map(item =>
-        `<span class="kr-inline">${escapeHTML(item[0])}</span> (${escapeHTML(item[1])})`
-      ).join(", ");
+      .btn-soft:hover:not(:disabled) {
+        background: #fdf2f8;
+      }
 
-      const grammarHTML = q.grammar.map((item, index) => `
-        <p>
-          <strong>${index + 1}. ${escapeHTML(item.title)}</strong><br>
-          ${escapeHTML(item.desc)}
-          ${item.detail ? `<br><span>${escapeHTML(item.detail)}</span>` : ""}
-        </p>
-      `).join("");
+      .stage-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+        border: 2px solid #f5d0fe;
+        background: #ffffff;
+        color: var(--ink-sub);
+        box-shadow: 0 3px 0 #f3e8ff;
+        transition: all 0.15s ease;
+      }
 
-      document.getElementById("vocabGrammarBox").innerHTML = `
-        <p><strong>Từ vựng:</strong> ${vocabHTML}</p>
-        <p><strong>Ngữ pháp gợi ý:</strong></p>
-        ${grammarHTML}
-      `;
+      .stage-pill.active {
+        color: #ffffff;
+        background: linear-gradient(135deg, #ff7eb3, #a777ff);
+        border-color: #ffffff;
+        box-shadow: 0 4px 0 #9d174d;
+        transform: translateY(-1px);
+      }
 
-      document.getElementById("answerInput").value = "";
-      document.getElementById("nextBtn").disabled = true;
+      .saga-path-wrap {
+        position: relative;
+        background: linear-gradient(180deg, #fff3f8 0%, #f8f0ff 55%, #ecfdf5 100%);
+        border: 2px solid #fbcfe8;
+        border-radius: 24px;
+        padding: 18px 14px;
+        overflow: hidden;
+      }
 
-      const fb = document.getElementById("feedbackBox");
-      fb.className = "feedback";
-      fb.innerHTML = "";
+      .saga-node-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 8px 0;
+        position: relative;
+        z-index: 2;
+      }
 
-      document.getElementById("vocabGrammarBox").classList.remove("show");
-      document.getElementById("toggleVocabGrammarBtn").classList.remove("active");
-    }
+      .saga-node-row.zig-left {
+        transform: translateX(-34px);
+      }
 
-    function toggleBox(boxId, btnId) {
-      const box = document.getElementById(boxId);
-      const btn = document.getElementById(btnId);
+      .saga-node-row.zig-right {
+        transform: translateX(34px);
+      }
 
-      const isOpen = box.classList.toggle("show");
-      btn.classList.toggle("active", isOpen);
-    }
+      .saga-node-row.zig-center {
+        transform: translateX(0);
+      }
 
-    function clearInput() {
-      document.getElementById("answerInput").value = "";
-      document.getElementById("answerInput").focus();
+      .candy-node {
+        width: 54px;
+        height: 54px;
+        border-radius: 999px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 12px;
+        border: 3px solid #ffffff;
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+        position: relative;
+      }
 
-      const fb = document.getElementById("feedbackBox");
-      fb.className = "feedback";
-      fb.innerHTML = "";
+      .candy-node.done {
+        background: linear-gradient(135deg, #34d399, #10b981);
+        color: #ffffff;
+        box-shadow: 0 5px 0 #047857;
+      }
 
-      document.getElementById("nextBtn").disabled = true;
-    }
+      .candy-node.current {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, #ff85b3, #ff4d8d);
+        color: #ffffff;
+        box-shadow: 0 6px 0 #be185d, 0 0 0 5px rgba(255, 133, 179, 0.35);
+        animation: bounceNode 1.6s infinite ease-in-out;
+      }
 
-    function tokenizeWithSpaces(str) {
-      return str.trim().split(/\s+/).filter(Boolean);
-    }
+      .candy-node.unlocked {
+        background: linear-gradient(135deg, #f472b6, #a855f7);
+        color: #ffffff;
+        box-shadow: 0 5px 0 #7e22ce;
+      }
 
-    function stripPunctuation(token) {
-      return token.replace(/[.,!?~…"'“”‘’()[\]{}]/g, "");
-    }
+      .candy-node.locked {
+        background: #ede9fe;
+        color: #9ca3af;
+        border-color: #f5f3ff;
+        box-shadow: 0 4px 0 #ddd6fe;
+        cursor: not-allowed;
+      }
 
-    function levenshteinAlignment(userWords, targetWords) {
-      const m = userWords.length;
-      const n = targetWords.length;
-
-      const dp = Array.from(
-        { length: m + 1 },
-        () => Array(n + 1).fill(0)
-      );
-
-      for (let i = 0; i <= m; i++) dp[i][0] = i;
-      for (let j = 0; j <= n; j++) dp[0][j] = j;
-
-      for (let i = 1; i <= m; i++) {
-        for (let j = 1; j <= n; j++) {
-          const a = stripPunctuation(userWords[i - 1]);
-          const b = stripPunctuation(targetWords[j - 1]);
-
-          const cost = a === b ? 0 : 1;
-
-          dp[i][j] = Math.min(
-            dp[i - 1][j] + 1,
-            dp[i][j - 1] + 1,
-            dp[i - 1][j - 1] + cost
-          );
+      @keyframes bounceNode {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-4px) scale(1.04);
         }
       }
 
-      const errors = [];
-      let i = m;
-      let j = n;
-
-      while (i > 0 || j > 0) {
-        const a = i > 0 ? stripPunctuation(userWords[i - 1]) : null;
-        const b = j > 0 ? stripPunctuation(targetWords[j - 1]) : null;
-
-        if (
-          i > 0 &&
-          j > 0 &&
-          a === b &&
-          dp[i][j] === dp[i - 1][j - 1]
-        ) {
-          i--;
-          j--;
-          continue;
-        }
-
-        if (
-          i > 0 &&
-          j > 0 &&
-          dp[i][j] === dp[i - 1][j - 1] + 1
-        ) {
-          errors.push({
-            type: "wrong",
-            user: userWords[i - 1],
-            expected: targetWords[j - 1]
-          });
-          i--;
-          j--;
-          continue;
-        }
-
-        if (
-          i > 0 &&
-          dp[i][j] === dp[i - 1][j] + 1
-        ) {
-          errors.push({
-            type: "extra",
-            user: userWords[i - 1]
-          });
-          i--;
-          continue;
-        }
-
-        if (j > 0) {
-          errors.push({
-            type: "missing",
-            expected: targetWords[j - 1]
-          });
-          j--;
-          continue;
-        }
-      }
-
-      return errors.reverse();
-    }
-
-    function analyzeDiagnostics(userRaw, targetRaw) {
-      const issues = [];
-      const userTrim = userRaw.trim();
-      const targetTrim = targetRaw.trim();
-
-      if (!userTrim) {
-        return ["Bạn chưa nhập câu trả lời. Hãy tự viết câu tiếng Hàn vào ô phía trên nhé."];
-      }
-
-      // Kiểm tra dấu câu cuối câu.
-      const expectedEnd = targetTrim.slice(-1);
-      const actualEnd = userTrim.slice(-1);
-
-      if (expectedEnd === "." && actualEnd !== ".") {
-        issues.push("Bạn thiếu dấu chấm (.) ở cuối câu.");
-      } else if (actualEnd === "." && expectedEnd !== ".") {
-        issues.push("Bạn đang dùng thừa dấu chấm (.) ở cuối câu.");
-      }
-
-      // Kiểm tra dấu phẩy.
-      const expectedCommas = (targetTrim.match(/,/g) || []).length;
-      const actualCommas = (userTrim.match(/,/g) || []).length;
-
-      if (actualCommas < expectedCommas) {
-        issues.push("Bạn còn thiếu dấu phẩy (,).");
-      } else if (actualCommas > expectedCommas) {
-        issues.push("Bạn đang dùng thừa dấu phẩy (,).");
-      }
-
-      // Nếu các ký tự giống nhau nhưng khoảng trắng khác nhau.
-      const compactUser = userTrim.replace(/\s+/g, "");
-      const compactTarget = targetTrim.replace(/\s+/g, "");
-
-      if (compactUser === compactTarget && userTrim !== targetTrim) {
-        issues.push(
-          "Các chữ bạn gõ đều đúng nhưng vị trí khoảng trắng chưa chính xác. Hãy kiểm tra lại cách tách từ và cụm từ tiếng Hàn."
+      .node-connector {
+        width: 4px;
+        height: 16px;
+        margin: -4px auto;
+        border-radius: 999px;
+        background: repeating-linear-gradient(
+          to bottom,
+          #f472b6 0px,
+          #f472b6 5px,
+          transparent 5px,
+          transparent 9px
         );
-        return issues;
+        opacity: 0.72;
       }
 
-      const userWords = tokenizeWithSpaces(userTrim);
-      const targetWords = tokenizeWithSpaces(targetTrim);
+      mark.hl-new {
+        background: linear-gradient(120deg, #fde68a 0%, #fbcfe8 100%);
+        color: #831843;
+        font-weight: 800;
+        padding: 1px 6px;
+        border-radius: 8px;
+      }
 
-      const errors = levenshteinAlignment(userWords, targetWords);
+      .prev-box {
+        background: #fdf2f8;
+        border: 1.5px dashed #f9a8d4;
+        border-radius: 16px;
+        padding: 10px 14px;
+      }
 
-      errors.forEach(error => {
-        if (error.type === "wrong") {
-          issues.push(
-            `Bạn gõ <span class="kr-inline">${escapeHTML(error.user)}</span>, nhưng từ/cụm từ đúng ở vị trí này là <span class="kr-inline">${escapeHTML(error.expected)}</span>. Hãy kiểm tra chính tả, tiểu từ hoặc cách chia đuôi từ.`
-          );
+      .hint-box {
+        background: #fdf4ff;
+        border: 1.5px solid #f0abfc;
+        border-radius: 16px;
+        padding: 10px 14px;
+      }
+
+      .feedback-box {
+        border-radius: 16px;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+
+      .feedback-ok {
+        background: #ecfdf5;
+        border: 1.5px solid #6ee7b7;
+        color: #065f46;
+      }
+
+      .feedback-err {
+        background: #fff1f2;
+        border: 1.5px solid #fda4af;
+        color: #9f1239;
+      }
+
+      .diag-list {
+        margin-top: 6px;
+        padding-left: 18px;
+        list-style-type: disc;
+      }
+
+      .diag-list li {
+        margin-bottom: 4px;
+      }
+
+      .shake {
+        animation: shakeX 0.34s ease;
+      }
+
+      @keyframes shakeX {
+        0%,
+        100% {
+          transform: translateX(0);
         }
-
-        if (error.type === "extra") {
-          issues.push(
-            `Bạn đang thừa từ <span class="kr-inline">${escapeHTML(error.user)}</span>. Hãy kiểm tra xem từ này có cần thiết trong câu không.`
-          );
+        25% {
+          transform: translateX(-6px);
         }
-
-        if (error.type === "missing") {
-          issues.push(
-            `Bạn còn thiếu từ/cụm từ <span class="kr-inline">${escapeHTML(error.expected)}</span> ở vị trí tương ứng.`
-          );
+        50% {
+          transform: translateX(6px);
         }
+        75% {
+          transform: translateX(-4px);
+        }
+      }
+
+      .kr-input {
+        width: 100%;
+        border: 2.5px solid #f5d0fe;
+        border-radius: 18px;
+        padding: 13px 16px;
+        font-family: "Noto Sans KR", "Inter", sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        color: #2d1448;
+        background: #ffffff;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .kr-input:focus {
+        outline: none;
+        border-color: #ff77a9;
+        box-shadow: 0 0 0 4px rgba(255, 119, 169, 0.2);
+      }
+
+      .toast-pop {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%) translateY(16px);
+        background: #311b4d;
+        color: #ffffff;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 90;
+        box-shadow: 0 10px 24px rgba(49, 27, 77, 0.28);
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        max-width: 92vw;
+        text-align: center;
+      }
+
+      .toast-pop.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(49, 27, 77, 0.45);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 80;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
+      <header class="candy-card p-4 sm:p-5 mb-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold mb-1.5">
+              <span>🌸 CANDY LADDER WRITING</span>
+              <span>·</span>
+              <span id="activityBadgeText">Bài 2: 혼자 여행 (문장 확장)</span>
+            </div>
+            <h1 class="font-candy text-xl sm:text-2xl font-bold text-[#311b4d] leading-tight">
+              Bậc Thang Viết Văn Hàn - Việt <span class="kr-text text-pink-600">(혼자 여행 챌린지)</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-[#745d8f] mt-0.5">
+              Leo từng nấc từ vựng → cụm từ → câu hoàn chỉnh. Gõ đúng mới mở khóa bước tiếp theo!
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="px-3 py-2 rounded-2xl bg-pink-50 border border-pink-200 text-xs font-extrabold text-pink-800">
+              ⭐ Điểm: <span id="scoreValue">0</span>
+            </div>
+            <div class="px-3 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800">
+              🪜 Tiến độ: <span id="progressValue">0/27</span>
+            </div>
+
+            <button
+              type="button"
+              id="audioToggleBtn"
+              class="btn btn-soft text-xs px-3 py-2"
+              onclick="toggleAudioSystem()"
+            >
+              <span id="audioToggleText">🔇 Nhạc &amp; Âm: Tắt</span>
+            </button>
+
+            <button
+              type="button"
+              id="teacherModeBtn"
+              class="btn btn-soft text-xs px-3 py-2"
+              onclick="toggleTeacherMode()"
+              title="Giáo viên có thể bật chế độ mở tự do để nhảy nấc khi dạy trên lớp"
+            >
+              <span id="teacherModeText">🔒 Khóa nấc: Bật</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-soft text-xs px-3 py-2 text-rose-600"
+              onclick="openResetModal()"
+            >
+              ↺ Làm lại
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3.5 pt-3.5 border-t border-pink-100 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
+          <div class="md:col-span-5">
+            <label for="studentNameInput" class="block text-[11px] font-extrabold text-[#745d8f] mb-1">
+              👤 Họ tên / Mã học viên
+            </label>
+            <input
+              id="studentNameInput"
+              type="text"
+              class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 bg-white text-xs sm:text-sm font-semibold text-[#311b4d] focus:outline-none focus:border-pink-400"
+              placeholder="Ví dụ: Nguyễn Minh Anh - K01"
+              oninput="saveStudentMeta()"
+            />
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="studentClassInput" class="block text-[11px] font-extrabold text-[#745d8f] mb-1">
+              🏫 Lớp / Nhóm
+            </label>
+            <input
+              id="studentClassInput"
+              type="text"
+              class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 bg-white text-xs sm:text-sm font-semibold text-[#311b4d] focus:outline-none focus:border-pink-400"
+              placeholder="Ví dụ: Trung cấp 1 - Nhóm A"
+              oninput="saveStudentMeta()"
+            />
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="activityNameInput" class="block text-[11px] font-extrabold text-[#745d8f] mb-1">
+              📌 Tên bài tập
+            </label>
+            <input
+              id="activityNameInput"
+              type="text"
+              class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 bg-white text-xs sm:text-sm font-semibold text-[#311b4d] focus:outline-none focus:border-pink-400"
+              placeholder="Bài 2: 혼자 여행"
+              oninput="saveStudentMeta()"
+            />
+          </div>
+        </div>
+
+        <div class="mt-3.5">
+          <div class="w-full h-3 rounded-full bg-pink-100 overflow-hidden border border-pink-200">
+            <div
+              id="globalProgressBar"
+              class="h-full rounded-full transition-all duration-300"
+              style="width: 0%; background: linear-gradient(90deg, #ff85b3, #c084fc, #34d399);"
+            ></div>
+          </div>
+        </div>
+
+        <div id="stageTabs" class="flex items-center gap-2 overflow-x-auto pb-1 pt-3"></div>
+      </header>
+
+      <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+        <section class="lg:col-span-5 candy-card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <div id="mapStageLabel" class="text-xs font-extrabold uppercase tracking-wide text-pink-600">
+                Bậc 1
+              </div>
+              <h2 id="mapStageTitle" class="text-base sm:text-lg font-extrabold text-[#311b4d]">
+                Kinh nghiệm đi du lịch một mình (Câu 1)
+              </h2>
+            </div>
+            <span id="mapStageBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-700">
+              0/3 nấc
+            </span>
+          </div>
+
+          <p class="text-xs text-[#745d8f] mb-3">
+            Chạm vào từng viên kẹo trên đường đi để xem trạng thái hoặc quay lại nấc đã mở khóa.
+          </p>
+
+          <div id="sagaPathContainer" class="saga-path-wrap"></div>
+        </section>
+
+        <section class="lg:col-span-7 candy-card p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="stepBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-800">
+                Bước 1.1
+              </span>
+              <span id="stageBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-purple-50 text-purple-700">
+                Bậc 1: Kinh nghiệm đi du lịch một mình (Câu 1)
+              </span>
+            </div>
+            <span id="stepStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-700">
+              💗 Đang làm
+            </span>
+          </div>
+
+          <div id="prevStepBox" class="prev-box mb-3 hidden">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wide text-pink-700">
+                🧱 Nấc trước bạn vừa hoàn thành
+              </span>
+              <button
+                type="button"
+                id="togglePrevBtn"
+                class="text-xs font-bold text-pink-700 underline cursor-pointer"
+                onclick="toggleHidePrev()"
+              >
+                Ẩn để tự nhớ
+              </button>
+            </div>
+            <div id="prevStepKo" class="kr-text text-sm sm:text-base font-bold text-[#311b4d]"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-pink-50 via-white to-purple-50 border-2 border-pink-200 mb-3">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-pink-600 uppercase tracking-wide">
+                🇻🇳 Nghĩa tiếng Việt cần viết (phần tô màu là ý mới)
+              </span>
+              <span id="sentenceEndTag" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700">
+                ✓ Chốt câu hoàn chỉnh
+              </span>
+            </div>
+            <div id="viPromptBox" class="text-base sm:text-lg font-bold text-[#311b4d] leading-relaxed"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <button
+              type="button"
+              class="btn btn-soft text-xs px-3 py-2"
+              onclick="revealHint('vocab')"
+            >
+              💡 Gợi ý từ &amp; ngữ pháp
+            </button>
+            <button
+              type="button"
+              class="btn btn-soft text-xs px-3 py-2"
+              onclick="revealHint('chosung')"
+            >
+              🔤 Gợi ý chữ cái đầu (초성)
+            </button>
+          </div>
+
+          <div id="hintDisplayBox" class="hint-box mb-3 hidden">
+            <div id="vocabHintLine" class="text-xs sm:text-sm font-semibold text-purple-900 hidden"></div>
+            <div id="chosungHintLine" class="kr-text text-xs sm:text-sm font-extrabold text-pink-700 mt-1 hidden"></div>
+          </div>
+
+          <form id="answerForm" onsubmit="handleCheckAnswer(event)" class="space-y-3">
+            <div>
+              <label for="krAnswerInput" class="block text-xs font-extrabold text-[#745d8f] mb-1.5">
+                ⌨️ Nhập câu / cụm từ tiếng Hàn của bạn (nhấn Enter hoặc bấm Kiểm tra):
+              </label>
+              <input
+                id="krAnswerInput"
+                type="text"
+                class="kr-input"
+                placeholder="Gõ tiếng Hàn vào đây..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="submit" class="btn btn-candy px-5 py-3 text-sm flex-1 sm:flex-initial">
+                ✨ Kiểm tra &amp; Mở khóa
+              </button>
+              <button
+                type="button"
+                id="nextStepBtn"
+                class="btn btn-mint px-4 py-3 text-sm"
+                onclick="goNextStep()"
+                disabled
+              >
+                Bước tiếp theo →
+              </button>
+              <button
+                type="button"
+                class="btn btn-soft px-3.5 py-3 text-xs"
+                onclick="clearCurrentInput()"
+              >
+                Xóa ô gõ
+              </button>
+            </div>
+          </form>
+
+          <div id="feedbackBox" class="feedback-box hidden mt-3"></div>
+        </section>
+      </main>
+
+      <section class="candy-card p-4 sm:p-6 mt-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#311b4d]">
+              📝 Đoạn Văn Hoàn Chỉnh Của Bạn (Tự Động Ghép Khi Chốt Câu)
+            </h2>
+            <p class="text-xs text-[#745d8f]">
+              Mỗi khi hoàn thành các bước chốt câu, đoạn văn tiếng Hàn sẽ hiện tại đây để bạn gửi chung 1 Google Sheet với bài tập khác.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-soft text-xs px-3.5 py-2"
+            onclick="copyAssembledEssay()"
+          >
+            📋 Sao chép bài viết
+          </button>
+          <button
+            type="button"
+            id="submitSheetBtn"
+            class="btn btn-mint text-xs px-4 py-2"
+            onclick="submitResultToGoogleSheet()"
+          >
+            📤 Gửi kết quả về Google Sheet
+          </button>
+        </div>
+
+        <div id="assembledEssayBox" class="p-4 rounded-2xl bg-pink-50/70 border border-pink-200 kr-text text-sm sm:text-base leading-loose text-[#311b4d] min-h-[72px]">
+          <span class="text-xs text-[#745d8f] italic">
+            Chưa có câu chốt nào được hoàn thành. Hãy chinh phục các nấc thang để ghép thành đoạn văn hoàn chỉnh nhé!
+          </span>
+        </div>
+
+        <div id="sheetStatusBox" class="mt-2.5 text-xs font-semibold text-[#745d8f]">
+          Chưa gửi kết quả lên Google Sheet. Cả 2 bài tập có thể dùng chung 1 link Web App nhờ trường <strong>Tên bài tập</strong>.
+        </div>
+      </section>
+    </div>
+
+    <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+      <div class="candy-card max-w-sm w-full p-5 text-center">
+        <div class="text-3xl mb-2">🌸</div>
+        <h3 id="resetModalTitle" class="text-base font-extrabold text-[#311b4d]">Bắt đầu lại từ Bước 1.1?</h3>
+        <p class="text-xs sm:text-sm text-[#745d8f] mt-1 mb-4">
+          Điểm số và tiến độ các nấc thang đã mở khóa sẽ được đặt lại về ban đầu.
+        </p>
+        <div class="flex items-center justify-center gap-2.5">
+          <button type="button" class="btn btn-soft px-4 py-2 text-xs" onclick="closeResetModal()">
+            Hủy bỏ
+          </button>
+          <button type="button" class="btn btn-candy px-4 py-2 text-xs" onclick="confirmResetGame()">
+            Đồng ý làm lại
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastPop" class="toast-pop"></div>
+
+    <script>
+      const ACTIVITY_CONFIG = {
+        activityId: "bai_2_honja_yeohaeng_ladder",
+        defaultActivityName: "Bài 2: 혼자 여행 (문장 확장)",
+        storageKey: "topik_bai2_honja_yeohaeng_ladder_v1",
+        defaultWebhookUrl: "https://script.google.com/macros/s/AKfycbwktcg6NyMbycyKCd8C3SD8hnx-DxoCCVkymSMs78ngssHXMV5aIRykRC7vv2nf3gE/exec"
+      };
+
+      const STAGES = [
+        {
+          id: 1,
+          title: "Kinh nghiệm đi du lịch một mình (Câu 1)",
+          shortTitle: "Kinh nghiệm đi một mình",
+          targetKo: "나는 2년 전에 혼자 여행을 해 본 적이 있다.",
+          emoji: "🎒",
+          steps: [
+            {
+              id: "1.1",
+              viHtml: "<mark class='hl-new'>đi du lịch một mình</mark>",
+              viPlain: "đi du lịch một mình",
+              ko: "혼자 여행을 하다",
+              vocabHint: "혼자 (một mình), 여행을 하다 (đi du lịch)",
+              isSentenceEnd: false,
+              showPrev: false
+            },
+            {
+              id: "1.2",
+              viHtml: "<mark class='hl-new'>đã từng trải nghiệm</mark> đi du lịch một mình",
+              viPlain: "đã từng trải nghiệm đi du lịch một mình",
+              ko: "혼자 여행을 해 본 적이 있다",
+              vocabHint: "-아/어 보다 (thử/trải nghiệm) + -(으)ㄴ 적이 있다 (đã từng có kinh nghiệm)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "1.3",
+              viHtml: "<mark class='hl-new'>Tôi</mark> đã từng đi du lịch một mình <mark class='hl-new'>2 năm trước.</mark>",
+              viPlain: "Tôi đã từng đi du lịch một mình 2 năm trước.",
+              ko: "나는 2년 전에 혼자 여행을 해 본 적이 있다.",
+              vocabHint: "나는 (tôi), 2년 전에 (2 năm trước)",
+              isSentenceEnd: true,
+              showPrev: true
+            }
+          ]
+        },
+        {
+          id: 2,
+          title: "Lý do & quyết tâm lên đường tới Gyeongju (Câu 2)",
+          shortTitle: "Quyết tâm tới Gyeongju",
+          targetKo: "그때 친구들이 바빠서 시간을 맞추기가 힘들었고 언젠가 한번은 혼자만의 여행을 하면서 자신을 돌아보는 시간을 갖고 싶었기에 홀로 경주로 떠날 결심을 하게 되었다.",
+          emoji: "🚄",
+          steps: [
+            {
+              id: "2.1",
+              viHtml: "<mark class='hl-new'>khó sắp xếp/khớp thời gian</mark>",
+              viPlain: "khó sắp xếp/khớp thời gian",
+              ko: "시간을 맞추기가 힘들다",
+              vocabHint: "시간을 맞추다 (khớp thời gian/sắp lịch), -기 힘들다 (khó mà...)",
+              isSentenceEnd: false,
+              showPrev: false
+            },
+            {
+              id: "2.2",
+              viHtml: "<mark class='hl-new'>Khi đó, vì các bạn bận nên</mark> khó khớp thời gian <mark class='hl-new'>và</mark>",
+              viPlain: "Khi đó, vì các bạn bận nên khó khớp thời gian và",
+              ko: "그때 친구들이 바빠서 시간을 맞추기가 힘들었고",
+              vocabHint: "그때 (khi đó), 바빠서 (vì bận), -고 (và/nối vế câu)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "2.3",
+              viHtml: "<mark class='hl-new'>thời gian nhìn lại bản thân</mark>",
+              viPlain: "thời gian nhìn lại bản thân",
+              ko: "자신을 돌아보는 시간",
+              vocabHint: "자신 (bản thân), 돌아보다 (nhìn lại/tự nhìn nhận)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "2.4",
+              viHtml: "<mark class='hl-new'>muốn có</mark> thời gian nhìn lại bản thân <mark class='hl-new'>trong khi đi du lịch một mình</mark>",
+              viPlain: "muốn có thời gian nhìn lại bản thân trong khi đi du lịch một mình",
+              ko: "혼자만의 여행을 하면서 자신을 돌아보는 시간을 갖고 싶었다",
+              vocabHint: "혼자만의 여행 (chuyến đi chỉ của riêng mình), -(으)면서 (vừa... vừa... / trong khi...), 갖고 싶다 (muốn có)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "2.5",
+              viHtml: "<mark class='hl-new'>Vì có lúc nào đó</mark> muốn có thời gian nhìn lại bản thân qua chuyến đi riêng mình <mark class='hl-new'>nên</mark>",
+              viPlain: "Vì có lúc nào đó muốn có thời gian nhìn lại bản thân qua chuyến đi riêng mình nên",
+              ko: "언젠가 한번은 혼자만의 여행을 하면서 자신을 돌아보는 시간을 갖고 싶었기에",
+              vocabHint: "언젠가 한번은 (có lúc nào đó / một lần nào đó), -기에 (vì / do... nên)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "2.6",
+              viHtml: "<mark class='hl-new'>quyết tâm lên đường đi Gyeongju một mình</mark>",
+              viPlain: "quyết tâm lên đường đi Gyeongju một mình",
+              ko: "홀로 경주로 떠날 결심을 하다",
+              vocabHint: "홀로 (một mình/đơn độc), 경주 (Gyeongju), 떠나다 (rời đi/lên đường), 결심을 하다 (quyết tâm)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "2.7",
+              viHtml: "<mark class='hl-new'>đã đi đến việc quyết tâm</mark> lên đường đi Gyeongju một mình.",
+              viPlain: "đã đi đến việc quyết tâm lên đường đi Gyeongju một mình.",
+              ko: "그때 친구들이 바빠서 시간을 맞추기가 힘들었고 언젠가 한번은 혼자만의 여행을 하면서 자신을 돌아보는 시간을 갖고 싶었기에 홀로 경주로 떠날 결심을 하게 되었다.",
+              vocabHint: "-게 되다 (trở nên / đi đến việc...)",
+              isSentenceEnd: true,
+              showPrev: true
+            }
+          ]
+        },
+        {
+          id: 3,
+          title: "Hành trình 2 đêm 3 ngày ở Gyeongju (Câu 3)",
+          shortTitle: "Hành trình 2 đêm 3 ngày",
+          targetKo: "그리고 2박 3일 동안 평소에 관심이 있었던 절과 왕릉을 돌아다니면서 혼자만의 시간을 즐길 수 있었다.",
+          emoji: "🏯",
+          steps: [
+            {
+              id: "3.1",
+              viHtml: "<mark class='hl-new'>những ngôi chùa và lăng mộ hoàng gia mà bình thường vẫn quan tâm</mark>",
+              viPlain: "những ngôi chùa và lăng mộ hoàng gia mà bình thường vẫn quan tâm",
+              ko: "평소에 관심이 있었던 절과 왕릉",
+              vocabHint: "평소에 (bình thường), 관심이 있다 (có hứng thú/quan tâm), 절 (chùa), 왕릉 (lăng mộ vua/hoàng gia)",
+              isSentenceEnd: false,
+              showPrev: false
+            },
+            {
+              id: "3.2",
+              viHtml: "<mark class='hl-new'>đi dạo quanh</mark> những ngôi chùa và lăng mộ hoàng gia mà bình thường vẫn quan tâm",
+              viPlain: "đi dạo quanh những ngôi chùa và lăng mộ hoàng gia mà bình thường vẫn quan tâm",
+              ko: "평소에 관심이 있었던 절과 왕릉을 돌아다니다",
+              vocabHint: "돌아다니다 (đi loanh quanh / đi thăm khắp nơi)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "3.3",
+              viHtml: "<mark class='hl-new'>Và trong suốt 2 đêm 3 ngày,</mark> vừa đi dạo thăm chùa và lăng mộ <mark class='hl-new'>đã có thể tận hưởng thời gian của riêng mình.</mark>",
+              viPlain: "Và trong suốt 2 đêm 3 ngày, vừa đi dạo thăm chùa và lăng mộ đã có thể tận hưởng thời gian của riêng mình.",
+              ko: "그리고 2박 3일 동안 평소에 관심이 있었던 절과 왕릉을 돌아다니면서 혼자만의 시간을 즐길 수 있었다.",
+              vocabHint: "그리고 (và), 2박 3일 동안 (trong 2 đêm 3 ngày), 즐기다 (tận hưởng), -(으)ㄹ 수 있었다 (đã có thể)",
+              isSentenceEnd: true,
+              showPrev: true
+            }
+          ]
+        },
+        {
+          id: 4,
+          title: "Cảm xúc vừa hơi bất tiện/cô đơn vừa tập trung vào bản thân (Câu 4)",
+          shortTitle: "Tập trung vào bản thân",
+          targetKo: "사진을 찍는 것이 좀 불편했고 가끔 외로운 순간도 있었지만 온전히 나 자신에게만 집중할 수 있었단 좋은 시간이었다.",
+          emoji: "📷",
+          steps: [
+            {
+              id: "4.1",
+              viHtml: "<mark class='hl-new'>việc chụp ảnh hơi bất tiện</mark>",
+              viPlain: "việc chụp ảnh hơi bất tiện",
+              ko: "사진을 찍는 것이 좀 불편하다",
+              vocabHint: "사진을 찍다 (chụp ảnh), -는 것 (việc...), 좀 (hơi), 불편하다 (bất tiện)",
+              isSentenceEnd: false,
+              showPrev: false
+            },
+            {
+              id: "4.2",
+              viHtml: "Việc chụp ảnh hơi bất tiện <mark class='hl-new'>và thỉnh thoảng cũng có khoảnh khắc cô đơn, nhưng</mark>",
+              viPlain: "Việc chụp ảnh hơi bất tiện và thỉnh thoảng cũng có khoảnh khắc cô đơn, nhưng",
+              ko: "사진을 찍는 것이 좀 불편했고 가끔 외로운 순간도 있었지만",
+              vocabHint: "가끔 (thỉnh thoảng), 외로운 순간 (khoảnh khắc cô đơn), -지만 (nhưng)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "4.3",
+              viHtml: "<mark class='hl-new'>chỉ tập trung trọn vẹn vào chính bản thân mình</mark>",
+              viPlain: "chỉ tập trung trọn vẹn vào chính bản thân mình",
+              ko: "온전히 나 자신에게만 집중하다",
+              vocabHint: "온전히 (trọn vẹn/hoàn toàn), 나 자신에게만 (chỉ vào chính bản thân mình), 집중하다 (tập trung)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "4.4",
+              viHtml: "<mark class='hl-new'>Đó là khoảng thời gian tốt đẹp</mark> mà mình đã có thể tập trung trọn vẹn vào bản thân.",
+              viPlain: "Đó là khoảng thời gian tốt đẹp mà mình đã có thể tập trung trọn vẹn vào bản thân.",
+              ko: "사진을 찍는 것이 좀 불편했고 가끔 외로운 순간도 있었지만 온전히 나 자신에게만 집중할 수 있었단 좋은 시간이었다.",
+              vocabHint: "-았/었단 (rút gọn của -았/었다는, nhớ lại/kể lại rằng...), 좋은 시간이었다 (đó là khoảng thời gian tốt đẹp)",
+              isSentenceEnd: true,
+              showPrev: true
+            }
+          ]
+        },
+        {
+          id: 5,
+          title: "Sự nhận ra qua chuyến đi một mình (Câu 5)",
+          shortTitle: "Điều nhận ra",
+          targetKo: "나는 혼자만의 여행을 통해서 자신을 이해하고 '나'와 소통하는 것이 세상의 그 무엇보다 중요하다는 것을 깨달았다.",
+          emoji: "💡",
+          steps: [
+            {
+              id: "5.1",
+              viHtml: "<mark class='hl-new'>hiểu bản thân và giao tiếp với 'tôi'</mark>",
+              viPlain: "hiểu bản thân và giao tiếp với 'tôi'",
+              ko: "자신을 이해하고 '나'와 소통하다",
+              vocabHint: "이해하다 (hiểu), -와/과 소통하다 (giao tiếp/kết nối với...)",
+              isSentenceEnd: false,
+              showPrev: false
+            },
+            {
+              id: "5.2",
+              viHtml: "việc hiểu bản thân và giao tiếp với 'tôi' <mark class='hl-new'>quan trọng hơn bất cứ điều gì trên đời</mark>",
+              viPlain: "việc hiểu bản thân và giao tiếp với 'tôi' quan trọng hơn bất cứ điều gì trên đời",
+              ko: "'나'와 소통하는 것이 세상의 그 무엇보다 중요하다",
+              vocabHint: "세상의 그 무엇보다 (hơn bất cứ thứ gì trên đời), 중요하다 (quan trọng)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "5.3",
+              viHtml: "<mark class='hl-new'>Tôi đã nhận ra rằng</mark> qua chuyến đi riêng mình, việc hiểu bản thân và kết nối với 'tôi' quan trọng hơn mọi thứ trên đời.",
+              viPlain: "Tôi đã nhận ra rằng qua chuyến đi riêng mình, việc hiểu bản thân và kết nối với 'tôi' quan trọng hơn mọi thứ trên đời.",
+              ko: "나는 혼자만의 여행을 통해서 자신을 이해하고 '나'와 소통하는 것이 세상의 그 무엇보다 중요하다는 것을 깨달았다.",
+              vocabHint: "-을/를 통해서 (thông qua), -다는 것을 깨닫다 (nhận ra rằng...)",
+              isSentenceEnd: true,
+              showPrev: true
+            }
+          ]
+        },
+        {
+          id: 6,
+          title: "Mong muốn trong tương lai (Câu 6)",
+          shortTitle: "Mong muốn tương lai",
+          targetKo: "앞으로 기회가 된다면 다시 어딘가로 혼자 여행을 떠나고 싶다.",
+          emoji: "✨",
+          steps: [
+            {
+              id: "6.1",
+              viHtml: "<mark class='hl-new'>Nếu sau này có cơ hội</mark>",
+              viPlain: "Nếu sau này có cơ hội",
+              ko: "앞으로 기회가 된다면",
+              vocabHint: "앞으로 (sau này/từ nay về sau), 기회가 되다 (có cơ hội), -(으)ㄴ다면 (nếu...)",
+              isSentenceEnd: false,
+              showPrev: false
+            },
+            {
+              id: "6.2",
+              viHtml: "<mark class='hl-new'>lại đi du lịch một mình tới nơi nào đó</mark>",
+              viPlain: "lại đi du lịch một mình tới nơi nào đó",
+              ko: "다시 어딘가로 혼자 여행을 떠나다",
+              vocabHint: "다시 (lại/một lần nữa), 어딘가로 (đến nơi nào đó), 떠나다 (lên đường)",
+              isSentenceEnd: false,
+              showPrev: true
+            },
+            {
+              id: "6.3",
+              viHtml: "Nếu sau này có cơ hội, <mark class='hl-new'>tôi muốn</mark> lại đi du lịch một mình tới nơi nào đó.",
+              viPlain: "Nếu sau này có cơ hội, tôi muốn lại đi du lịch một mình tới nơi nào đó.",
+              ko: "앞으로 기회가 된다면 다시 어딘가로 혼자 여행을 떠나고 싶다.",
+              vocabHint: "-고 싶다 (muốn làm gì)",
+              isSentenceEnd: true,
+              showPrev: true
+            }
+          ]
+        }
+      ];
+
+      const CHOSUNG_LIST = [
+        "ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ",
+        "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"
+      ];
+
+      function buildChosungHint(koStr) {
+        return Array.from(koStr)
+          .map((ch) => {
+            if (ch === " ") return " ";
+            const code = ch.charCodeAt(0);
+            if (code >= 0xac00 && code <= 0xd7a3) {
+              const idx = Math.floor((code - 0xac00) / (21 * 28));
+              return CHOSUNG_LIST[idx] || ch;
+            }
+            return ch;
+          })
+          .join("");
+      }
+
+      STAGES.forEach((stage) => {
+        stage.steps.forEach((step) => {
+          if (!step.chosungHint) {
+            step.chosungHint = buildChosungHint(step.ko);
+          }
+        });
       });
 
-      if (issues.length === 0) {
-        issues.push(
-          "Câu chưa khớp hoàn toàn. Hãy kiểm tra lại cách viết, khoảng trắng, tiểu từ (은/는, 이/가, 을/를, 에/에서) và đuôi câu."
+      const ALL_STEPS = [];
+      STAGES.forEach((stage, stageIdx) => {
+        stage.steps.forEach((step, stepIdx) => {
+          ALL_STEPS.push({
+            ...step,
+            stageId: stage.id,
+            stageTitle: stage.title,
+            stageShortTitle: stage.shortTitle,
+            stageEmoji: stage.emoji,
+            stageTargetKo: stage.targetKo,
+            stageIdx,
+            stepIdx,
+            globalIdx: ALL_STEPS.length
+          });
+        });
+      });
+
+      const TOTAL_STEPS = ALL_STEPS.length;
+
+      function createDefaultState() {
+        return {
+          currentGlobalIdx: 0,
+          completedIds: [],
+          score: 0,
+          streak: 0,
+          hidePrev: false,
+          teacherMode: false,
+          studentName: "",
+          studentClass: "",
+          activityName: ACTIVITY_CONFIG.defaultActivityName,
+          webhookUrl: ACTIVITY_CONFIG.defaultWebhookUrl,
+          lastSubmittedAt: ""
+        };
+      }
+
+      function loadState() {
+        const fallback = createDefaultState();
+        try {
+          const raw = localStorage.getItem(ACTIVITY_CONFIG.storageKey);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return {
+            ...fallback,
+            ...parsed,
+            completedIds: Array.isArray(parsed.completedIds) ? parsed.completedIds : [],
+            activityName:
+              typeof parsed.activityName === "string" && parsed.activityName.trim()
+                ? parsed.activityName
+                : ACTIVITY_CONFIG.defaultActivityName,
+            webhookUrl:
+              typeof parsed.webhookUrl === "string" && parsed.webhookUrl.trim()
+                ? parsed.webhookUrl
+                : ACTIVITY_CONFIG.defaultWebhookUrl
+          };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      let state = loadState();
+      let currentHintsShown = { vocab: false, chosung: false };
+
+      function saveState() {
+        try {
+          localStorage.setItem(ACTIVITY_CONFIG.storageKey, JSON.stringify(state));
+        } catch (err) {}
+      }
+
+      const audioCtxHolder = { ctx: null, enabled: false, bgmTimer: null, bgmStep: 0 };
+
+      function ensureAudioContext() {
+        if (!audioCtxHolder.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            audioCtxHolder.ctx = new AudioCtx();
+          }
+        }
+        if (audioCtxHolder.ctx && audioCtxHolder.ctx.state === "suspended") {
+          audioCtxHolder.ctx.resume().catch(() => {});
+        }
+        return audioCtxHolder.ctx;
+      }
+
+      function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.08, delay = 0) {
+        if (!audioCtxHolder.enabled) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playSfx(kind) {
+        if (!audioCtxHolder.enabled) return;
+        if (kind === "correct") {
+          playTone(523.25, 0.11, "triangle", 0.09, 0);
+          playTone(659.25, 0.11, "triangle", 0.09, 0.09);
+          playTone(783.99, 0.18, "triangle", 0.1, 0.18);
+        } else if (kind === "wrong") {
+          playTone(233.08, 0.14, "sawtooth", 0.06, 0);
+          playTone(196.0, 0.18, "sawtooth", 0.06, 0.12);
+        } else if (kind === "click") {
+          playTone(587.33, 0.07, "sine", 0.05, 0);
+        } else if (kind === "fanfare") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+            playTone(n, 0.18, "triangle", 0.1, idx * 0.11);
+          });
+        }
+      }
+
+      function startBgMusic() {
+        stopBgMusic();
+        const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+        audioCtxHolder.bgmTimer = setInterval(() => {
+          if (!audioCtxHolder.enabled) return;
+          const freq = notes[audioCtxHolder.bgmStep % notes.length];
+          audioCtxHolder.bgmStep += 1;
+          playTone(freq, 0.22, "sine", 0.025, 0);
+        }, 520);
+      }
+
+      function stopBgMusic() {
+        if (audioCtxHolder.bgmTimer) {
+          clearInterval(audioCtxHolder.bgmTimer);
+          audioCtxHolder.bgmTimer = null;
+        }
+      }
+
+      function toggleAudioSystem() {
+        if (!audioCtxHolder.enabled) {
+          audioCtxHolder.enabled = true;
+          ensureAudioContext();
+          playSfx("click");
+          startBgMusic();
+          document.getElementById("audioToggleText").textContent = "🔊 Nhạc & Âm: Bật";
+          showToast("Đã bật nhạc nền nhẹ & hiệu ứng âm thanh!");
+        } else {
+          audioCtxHolder.enabled = false;
+          stopBgMusic();
+          document.getElementById("audioToggleText").textContent = "🔇 Nhạc & Âm: Tắt";
+          showToast("Đã tắt nhạc & hiệu ứng âm thanh.");
+        }
+      }
+
+      function normalizeKoreanText(str) {
+        return (str || "")
+          .normalize("NFC")
+          .trim()
+          .replace(/\s+/g, " ");
+      }
+
+      function stripPunctuation(token) {
+        return token.replace(/[.,!?~…"'“”‘’()[\]{}]/g, "");
+      }
+
+      function tokenizeSpaces(str) {
+        return normalizeKoreanText(str).split(/\s+/).filter(Boolean);
+      }
+
+      function buildSpecificDiagnostics(userRaw, targetRaw) {
+        const diagnostics = [];
+        const userTrim = (userRaw || "").normalize("NFC").trim();
+        const targetTrim = (targetRaw || "").normalize("NFC").trim();
+
+        if (!userTrim) {
+          return ["Bạn chưa nhập nội dung câu trả lời. Hãy gõ tiếng Hàn vào ô phía trên nhé."];
+        }
+
+        if (/[[\]]/.test(userTrim)) {
+          diagnostics.push("Dư dấu ngoặc vuông [ hoặc ] — hãy viết câu hoàn chỉnh không kèm ngoặc đánh dấu.");
+        }
+
+        const userDots = (userTrim.match(/\./g) || []).length;
+        const targetDots = (targetTrim.match(/\./g) || []).length;
+        if (userDots > targetDots) {
+          diagnostics.push(`Dư dấu chấm (.) — câu chuẩn chỉ dùng ${targetDots} dấu chấm.`);
+        } else if (userDots < targetDots && targetDots > 0) {
+          diagnostics.push("Thiếu dấu chấm (.) ở cuối câu.");
+        }
+
+        const userCommas = (userTrim.match(/,/g) || []).length;
+        const targetCommas = (targetTrim.match(/,/g) || []).length;
+        if (userCommas > targetCommas) {
+          diagnostics.push("Dư dấu phẩy (,) — hãy kiểm tra xem có gõ thừa dấu phẩy không.");
+        } else if (userCommas < targetCommas) {
+          diagnostics.push("Thiếu dấu phẩy (,).");
+        }
+
+        const userNormSpace = userTrim.replace(/\s+/g, " ");
+        const targetNormSpace = targetTrim.replace(/\s+/g, " ");
+
+        if (userNormSpace.replace(/\s+/g, "") === targetNormSpace.replace(/\s+/g, "") && userNormSpace !== targetNormSpace) {
+          diagnostics.push("Sai dấu cách (khoảng trắng) giữa các từ/cụm từ — hãy kiểm tra lại cách tách từ.");
+          return diagnostics;
+        }
+
+        const uWords = tokenizeSpaces(userNormSpace);
+        const tWords = tokenizeSpaces(targetNormSpace);
+        const minLen = Math.min(uWords.length, tWords.length);
+        let foundWordMismatch = false;
+
+        for (let i = 0; i < minLen; i++) {
+          const uwClean = stripPunctuation(uWords[i]);
+          const twClean = stripPunctuation(tWords[i]);
+
+          if (uwClean !== twClean) {
+            foundWordMismatch = true;
+            const uCho = Array.from(uwClean).map(buildChosungHint).join("");
+            const tCho = Array.from(twClean).map(buildChosungHint).join("");
+
+            if (uwClean.length < twClean.length && twClean.startsWith(uwClean)) {
+              diagnostics.push(`Vị trí từ thứ ${i + 1} (<span class="kr-text font-bold">${uWords[i]}</span>) đang bị viết thiếu/chưa đủ chữ (mẫu: <span class="kr-text font-bold">${tWords[i]}</span>).`);
+            } else if (uCho === tCho) {
+              diagnostics.push(`Vị trí từ thứ ${i + 1} (<span class="kr-text font-bold">${uWords[i]}</span>) có thể sai nguyên âm/phụ âm cuối (batchim) hoặc chia đuôi từ (đúng là <span class="kr-text font-bold">${tWords[i]}</span>).`);
+            } else {
+              diagnostics.push(`Vị trí từ thứ ${i + 1} (<span class="kr-text font-bold">${uWords[i]}</span>) sai chính tả hoặc sai từ vựng/ngữ pháp (đúng là <span class="kr-text font-bold">${tWords[i]}</span>).`);
+            }
+          }
+        }
+
+        if (uWords.length < tWords.length && !foundWordMismatch) {
+          const missingTail = tWords.slice(uWords.length).join(" ");
+          diagnostics.push(`Câu còn thiếu phần phía sau: <span class="kr-text font-bold">${missingTail}</span>.`);
+        } else if (uWords.length > tWords.length && !foundWordMismatch) {
+          const extraTail = uWords.slice(tWords.length).join(" ");
+          diagnostics.push(`Câu bị dư từ hoặc thừa dấu cách tách từ ở phần sau: <span class="kr-text font-bold">${extraTail}</span>.`);
+        }
+
+        if (diagnostics.length === 0) {
+          diagnostics.push("Câu chưa khớp hoàn toàn — hãy kiểm tra lại dấu câu, dấu cách hoặc đuôi từ.");
+        }
+
+        return diagnostics;
+      }
+
+      function isStepUnlocked(globalIdx) {
+        if (state.teacherMode) return true;
+        if (globalIdx <= 0) return true;
+        const prevStep = ALL_STEPS[globalIdx - 1];
+        return state.completedIds.includes(prevStep.id) || state.completedIds.includes(ALL_STEPS[globalIdx].id);
+      }
+
+      function getCurrentStep() {
+        const safeIdx = Math.max(0, Math.min(TOTAL_STEPS - 1, state.currentGlobalIdx));
+        return ALL_STEPS[safeIdx];
+      }
+
+      function renderHeaderAndStats() {
+        document.getElementById("scoreValue").textContent = String(state.score);
+        document.getElementById("progressValue").textContent = `${state.completedIds.length}/${TOTAL_STEPS}`;
+        const pct = Math.round((state.completedIds.length / TOTAL_STEPS) * 100);
+        document.getElementById("globalProgressBar").style.width = `${pct}%`;
+
+        document.getElementById("teacherModeText").textContent = state.teacherMode
+          ? "🔓 Khóa nấc: Tắt (GV)"
+          : "🔒 Khóa nấc: Bật";
+
+        const actName = (state.activityName || ACTIVITY_CONFIG.defaultActivityName).trim();
+        document.getElementById("activityBadgeText").textContent = actName;
+        document.title = `Bậc Thang Viết Văn Hàn - Việt (${actName})`;
+      }
+
+      function renderStageTabs(activeStageIdx) {
+        const tabsWrap = document.getElementById("stageTabs");
+        tabsWrap.innerHTML = "";
+
+        STAGES.forEach((stage, sIdx) => {
+          const doneInStage = stage.steps.filter((st) => state.completedIds.includes(st.id)).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `stage-pill ${sIdx === activeStageIdx ? "active" : ""}`;
+          btn.innerHTML = `<span>${stage.emoji}</span><span>Bậc ${stage.id}: ${stage.shortTitle}</span><span>(${doneInStage}/${stage.steps.length})</span>`;
+          btn.onclick = () => {
+            playSfx("click");
+            const firstStepGlobalIdx = ALL_STEPS.findIndex((item) => item.stageIdx === sIdx);
+            if (firstStepGlobalIdx !== -1) {
+              if (isStepUnlocked(firstStepGlobalIdx)) {
+                state.currentGlobalIdx = firstStepGlobalIdx;
+                saveState();
+                renderAll();
+              } else {
+                showToast(`Hãy hoàn thành các nấc trước để mở khóa Bậc ${stage.id} (hoặc bật chế độ GV).`);
+              }
+            }
+          };
+          tabsWrap.appendChild(btn);
+        });
+      }
+
+      function renderSagaMap(currentStep) {
+        const stage = STAGES[currentStep.stageIdx];
+        const doneCount = stage.steps.filter((st) => state.completedIds.includes(st.id)).length;
+
+        document.getElementById("mapStageLabel").textContent = `Bậc ${stage.id} / ${STAGES.length}`;
+        document.getElementById("mapStageTitle").textContent = stage.title;
+        document.getElementById("mapStageBadge").textContent = `${doneCount}/${stage.steps.length} nấc`;
+
+        const container = document.getElementById("sagaPathContainer");
+        container.innerHTML = "";
+
+        const zigPattern = ["zig-center", "zig-left", "zig-right"];
+
+        stage.steps.forEach((step, idx) => {
+          const gIdx = ALL_STEPS.findIndex((item) => item.id === step.id);
+          const isDone = state.completedIds.includes(step.id);
+          const isCurrent = gIdx === currentStep.globalIdx;
+          const unlocked = isStepUnlocked(gIdx);
+
+          if (idx > 0) {
+            const conn = document.createElement("div");
+            conn.className = "node-connector";
+            container.appendChild(conn);
+          }
+
+          const row = document.createElement("div");
+          row.className = `saga-node-row ${zigPattern[idx % zigPattern.length]}`;
+
+          const wrapper = document.createElement("div");
+          wrapper.className = "flex items-center gap-3";
+
+          const nodeBtn = document.createElement("button");
+          nodeBtn.type = "button";
+          let nodeClass = "candy-node ";
+          let iconText = step.id;
+
+          if (isCurrent) {
+            nodeClass += "current";
+            iconText = isDone ? "✓" : step.id;
+          } else if (isDone) {
+            nodeClass += "done";
+            iconText = "✓";
+          } else if (unlocked) {
+            nodeClass += "unlocked";
+            iconText = step.id;
+          } else {
+            nodeClass += "locked";
+            iconText = "🔒";
+          }
+
+          nodeBtn.className = nodeClass;
+          nodeBtn.textContent = iconText;
+          nodeBtn.title = `Bước ${step.id}: ${step.viPlain}`;
+
+          nodeBtn.onclick = () => {
+            playSfx("click");
+            if (!unlocked) {
+              showToast(`Nấc ${step.id} chưa mở khóa! Hãy hoàn thành nấc trước đó nhé.`);
+              return;
+            }
+            state.currentGlobalIdx = gIdx;
+            saveState();
+            renderAll();
+          };
+
+          const labelCard = document.createElement("div");
+          labelCard.className = `px-3 py-1.5 rounded-2xl border text-left max-w-[195px] ${
+            isCurrent
+              ? "bg-white border-pink-400 shadow-sm"
+              : isDone
+              ? "bg-emerald-50/90 border-emerald-200"
+              : "bg-white/80 border-pink-100"
+          }`;
+
+          const topLine = document.createElement("div");
+          topLine.className = "text-[11px] font-extrabold flex items-center gap-1.5";
+          topLine.innerHTML = `
+            <span class="text-pink-700">Bước ${step.id}</span>
+            ${step.isSentenceEnd ? '<span class="px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 text-[10px]">Chốt câu</span>' : ""}
+            ${isDone ? '<span class="text-emerald-600">• Xong</span>' : isCurrent ? '<span class="text-pink-600">• Đang học</span>' : ""}
+          `;
+
+          const subLine = document.createElement("div");
+          subLine.className = "text-[11px] text-[#745d8f] truncate";
+          subLine.textContent = step.viPlain;
+
+          labelCard.appendChild(topLine);
+          labelCard.appendChild(subLine);
+
+          if (idx % 2 === 1) {
+            wrapper.appendChild(labelCard);
+            wrapper.appendChild(nodeBtn);
+          } else {
+            wrapper.appendChild(nodeBtn);
+            wrapper.appendChild(labelCard);
+          }
+
+          row.appendChild(wrapper);
+          container.appendChild(row);
+        });
+      }
+
+      function renderStepWorkspace(step) {
+        document.getElementById("stepBadge").textContent = `Bước ${step.id}`;
+        document.getElementById("stageBadge").textContent = `Bậc ${step.stageId}: ${step.stageTitle}`;
+
+        const isDone = state.completedIds.includes(step.id);
+        const statusBadge = document.getElementById("stepStatusBadge");
+        if (isDone) {
+          statusBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700";
+          statusBadge.textContent = "✅ Đã hoàn thành";
+        } else {
+          statusBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-700";
+          statusBadge.textContent = "💗 Đang làm";
+        }
+
+        const prevBox = document.getElementById("prevStepBox");
+        const prevKoEl = document.getElementById("prevStepKo");
+        const togglePrevBtn = document.getElementById("togglePrevBtn");
+
+        if (step.showPrev && step.globalIdx > 0) {
+          const prevStep = ALL_STEPS[step.globalIdx - 1];
+          prevBox.classList.remove("hidden");
+          if (state.hidePrev) {
+            prevKoEl.textContent = "(Đang ẩn để bạn tự nhớ — bấm 'Hiện gợi ý nấc trước' nếu cần)";
+            prevKoEl.className = "text-xs italic text-[#745d8f]";
+            togglePrevBtn.textContent = "Hiện gợi ý nấc trước";
+          } else {
+            prevKoEl.textContent = prevStep.ko;
+            prevKoEl.className = "kr-text text-sm sm:text-base font-bold text-[#311b4d]";
+            togglePrevBtn.textContent = "Ẩn để tự nhớ";
+          }
+        } else {
+          prevBox.classList.add("hidden");
+        }
+
+        document.getElementById("viPromptBox").innerHTML = step.viHtml;
+        const endTag = document.getElementById("sentenceEndTag");
+        if (step.isSentenceEnd) {
+          endTag.classList.remove("hidden");
+        } else {
+          endTag.classList.add("hidden");
+        }
+
+        currentHintsShown = { vocab: false, chosung: false };
+        document.getElementById("hintDisplayBox").classList.add("hidden");
+        document.getElementById("vocabHintLine").classList.add("hidden");
+        document.getElementById("chosungHintLine").classList.add("hidden");
+
+        const inputEl = document.getElementById("krAnswerInput");
+        inputEl.value = isDone ? step.ko : "";
+        inputEl.focus();
+
+        const nextBtn = document.getElementById("nextStepBtn");
+        nextBtn.disabled = !(isDone || state.teacherMode) || step.globalIdx >= TOTAL_STEPS - 1;
+
+        const fbBox = document.getElementById("feedbackBox");
+        fbBox.className = "feedback-box hidden mt-3";
+        fbBox.innerHTML = "";
+      }
+
+      function renderAssembledEssay() {
+        const box = document.getElementById("assembledEssayBox");
+        const completedSentences = [];
+
+        STAGES.forEach((stage) => {
+          const lastStep = stage.steps[stage.steps.length - 1];
+          if (lastStep && state.completedIds.includes(lastStep.id)) {
+            completedSentences.push(lastStep.ko);
+          }
+        });
+
+        if (completedSentences.length === 0) {
+          box.innerHTML = `<span class="text-xs text-[#745d8f] italic">Chưa có câu chốt nào được hoàn thành. Hãy chinh phục các nấc thang để ghép thành đoạn văn hoàn chỉnh nhé!</span>`;
+          return;
+        }
+
+        box.textContent = completedSentences.join(" ");
+      }
+
+      function renderAll() {
+        const step = getCurrentStep();
+        renderHeaderAndStats();
+        renderStageTabs(step.stageIdx);
+        renderSagaMap(step);
+        renderStepWorkspace(step);
+        renderAssembledEssay();
+      }
+
+      function revealHint(type) {
+        playSfx("click");
+        const step = getCurrentStep();
+        const hintBox = document.getElementById("hintDisplayBox");
+        hintBox.classList.remove("hidden");
+
+        if (type === "vocab") {
+          currentHintsShown.vocab = true;
+          const vEl = document.getElementById("vocabHintLine");
+          vEl.textContent = `💡 Từ & ngữ pháp: ${step.vocabHint}`;
+          vEl.classList.remove("hidden");
+        } else if (type === "chosung") {
+          currentHintsShown.chosung = true;
+          const cEl = document.getElementById("chosungHintLine");
+          cEl.textContent = `🔤 Chữ cái đầu (초성): ${step.chosungHint}`;
+          cEl.classList.remove("hidden");
+        }
+      }
+
+      function toggleHidePrev() {
+        playSfx("click");
+        state.hidePrev = !state.hidePrev;
+        saveState();
+        renderStepWorkspace(getCurrentStep());
+      }
+
+      function clearCurrentInput() {
+        playSfx("click");
+        const inputEl = document.getElementById("krAnswerInput");
+        inputEl.value = "";
+        inputEl.focus();
+      }
+
+      function handleCheckAnswer(event) {
+        event.preventDefault();
+        const step = getCurrentStep();
+        const inputEl = document.getElementById("krAnswerInput");
+        const fbBox = document.getElementById("feedbackBox");
+
+        const userNorm = normalizeKoreanText(inputEl.value);
+        const expectedNorm = normalizeKoreanText(step.ko);
+
+        if (!userNorm) {
+          playSfx("wrong");
+          inputEl.classList.remove("shake");
+          void inputEl.offsetWidth;
+          inputEl.classList.add("shake");
+          fbBox.className = "feedback-box feedback-err mt-3";
+          fbBox.innerHTML = "✍️ Bạn chưa nhập tiếng Hàn kìa! Hãy gõ thử rồi bấm <strong>Kiểm tra &amp; Mở khóa</strong> nhé.";
+          inputEl.focus();
+          return;
+        }
+
+        if (userNorm === expectedNorm) {
+          const firstTime = !state.completedIds.includes(step.id);
+          if (firstTime) {
+            state.completedIds.push(step.id);
+            state.streak += 1;
+            const bonus = currentHintsShown.vocab || currentHintsShown.chosung ? 10 : 15;
+            state.score += bonus;
+            playSfx(step.isSentenceEnd ? "fanfare" : "correct");
+            fbBox.className = "feedback-box feedback-ok mt-3";
+            fbBox.innerHTML = `🎉 <strong>Chính xác! (+${bonus} điểm)</strong> <span class="kr-text font-bold">${step.ko}</span>${
+              step.isSentenceEnd ? " — Bạn vừa chốt xong một câu hoàn chỉnh!" : " — Nấc tiếp theo đã mở khóa!"
+            }`;
+          } else {
+            playSfx("correct");
+            fbBox.className = "feedback-box feedback-ok mt-3";
+            fbBox.innerHTML = `✅ <strong>Chuẩn xác!</strong> Nấc này bạn đã chinh phục trước đó rồi: <span class="kr-text font-bold">${step.ko}</span>`;
+          }
+
+          saveState();
+          renderHeaderAndStats();
+          renderStageTabs(step.stageIdx);
+          renderSagaMap(step);
+          renderAssembledEssay();
+
+          const nextBtn = document.getElementById("nextStepBtn");
+          nextBtn.disabled = step.globalIdx >= TOTAL_STEPS - 1;
+
+          document.getElementById("stepStatusBadge").className =
+            "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700";
+          document.getElementById("stepStatusBadge").textContent = "✅ Đã hoàn thành";
+        } else {
+          state.streak = 0;
+          saveState();
+          playSfx("wrong");
+          inputEl.classList.remove("shake");
+          void inputEl.offsetWidth;
+          inputEl.classList.add("shake");
+
+          const diagItems = buildSpecificDiagnostics(inputEl.value, step.ko)
+            .map((item) => `<li>${item}</li>`)
+            .join("");
+
+          fbBox.className = "feedback-box feedback-err mt-3";
+          fbBox.innerHTML = `<div>❌ <strong>Chi tiết điểm cần sửa:</strong></div><ul class="diag-list">${diagItems}</ul>`;
+        }
+      }
+
+      function goNextStep() {
+        const step = getCurrentStep();
+        if (step.globalIdx >= TOTAL_STEPS - 1) {
+          showToast("🎉 Bạn đã hoàn thành toàn bộ các nấc thang của bài tập này!");
+          return;
+        }
+        const nextIdx = step.globalIdx + 1;
+        if (!isStepUnlocked(nextIdx)) {
+          showToast("Hãy gõ đúng nấc hiện tại để mở khóa bước tiếp theo nhé!");
+          return;
+        }
+        playSfx("click");
+        state.currentGlobalIdx = nextIdx;
+        saveState();
+        renderAll();
+      }
+
+      function toggleTeacherMode() {
+        playSfx("click");
+        state.teacherMode = !state.teacherMode;
+        saveState();
+        showToast(
+          state.teacherMode
+            ? "Đã tắt khóa nấc (Chế độ Giáo viên: có thể chọn tự do mọi nấc)."
+            : "Đã bật khóa nấc chuẩn theo tiến độ học viên."
         );
+        renderAll();
       }
 
-      return issues;
-    }
-
-    function normalizeForCompare(str) {
-      // Chỉ bỏ khoảng trắng ở đầu và cuối.
-      // Không tự động sửa khoảng trắng ở giữa câu.
-      return str.trim();
-    }
-
-    function checkAnswer() {
-      const userRaw = document.getElementById("answerInput").value;
-      const targetRaw = QUESTIONS[currentIndex].target;
-
-      const fb = document.getElementById("feedbackBox");
-      const nextBtn = document.getElementById("nextBtn");
-
-      if (normalizeForCompare(userRaw) === normalizeForCompare(targetRaw)) {
-        fb.className = "feedback success show";
-
-        fb.innerHTML = `
-          <div class="feedback-title">✅ Chính xác! Bạn đã làm rất tốt.</div>
-          <div>Câu chuẩn: <span class="kr-inline">${escapeHTML(targetRaw)}</span></div>
-        `;
-
-        nextBtn.disabled = false;
-      } else {
-        const diagnostics = analyzeDiagnostics(userRaw, targetRaw);
-
-        const listItems = diagnostics
-          .map(item => `<li>${item}</li>`)
-          .join("");
-
-        fb.className = "feedback error show";
-
-        fb.innerHTML = `
-          <div class="feedback-title">❌ Chưa chính xác — Các điểm cần sửa:</div>
-          <ul class="diag-list">${listItems}</ul>
-        `;
-
-        nextBtn.disabled = true;
-      }
-    }
-
-    function nextQuestion() {
-      if (currentIndex < QUESTIONS.length - 1) {
-        currentIndex++;
-      } else {
-        currentIndex = 0;
+      function openResetModal() {
+        playSfx("click");
+        document.getElementById("resetModal").classList.add("open");
       }
 
-      renderQuestion();
-    }
+      function closeResetModal() {
+        playSfx("click");
+        document.getElementById("resetModal").classList.remove("open");
+      }
 
-    renderQuestion();
-  </script>
-</body>
+      function confirmResetGame() {
+        playSfx("click");
+        const keepMeta = {
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          activityName: state.activityName || ACTIVITY_CONFIG.defaultActivityName,
+          webhookUrl: state.webhookUrl || ACTIVITY_CONFIG.defaultWebhookUrl,
+          teacherMode: state.teacherMode,
+          hidePrev: state.hidePrev
+        };
+        state = {
+          ...createDefaultState(),
+          ...keepMeta
+        };
+        saveState();
+        closeResetModal();
+        renderAll();
+        showToast("Đã đặt lại tiến độ về Bước 1.1!");
+      }
+
+      function copyAssembledEssay() {
+        playSfx("click");
+        const completedSentences = [];
+        STAGES.forEach((stage) => {
+          const lastStep = stage.steps[stage.steps.length - 1];
+          if (lastStep && state.completedIds.includes(lastStep.id)) {
+            completedSentences.push(lastStep.ko);
+          }
+        });
+
+        if (completedSentences.length === 0) {
+          showToast("Chưa có câu hoàn chỉnh nào để sao chép.");
+          return;
+        }
+
+        const textToCopy = completedSentences.join(" ");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(textToCopy)
+            .then(() => showToast("Đã sao chép đoạn văn tiếng Hàn vào bộ nhớ tạm!"))
+            .catch(() => fallbackCopyText(textToCopy));
+        } else {
+          fallbackCopyText(textToCopy);
+        }
+      }
+
+      function fallbackCopyText(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Đã sao chép đoạn văn tiếng Hàn!");
+        } catch (err) {
+          showToast("Không thể tự sao chép, bạn hãy bôi đen đoạn văn và copy nhé.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function saveStudentMeta() {
+        state.studentName = document.getElementById("studentNameInput").value;
+        state.studentClass = document.getElementById("studentClassInput").value;
+        const actVal = document.getElementById("activityNameInput").value;
+        state.activityName = actVal.trim() ? actVal : ACTIVITY_CONFIG.defaultActivityName;
+        saveState();
+        renderHeaderAndStats();
+      }
+
+      function hydrateStudentMetaInputs() {
+        document.getElementById("studentNameInput").value = state.studentName || "";
+        document.getElementById("studentClassInput").value = state.studentClass || "";
+        document.getElementById("activityNameInput").value =
+          state.activityName || ACTIVITY_CONFIG.defaultActivityName;
+      }
+
+      function buildCompletedSentencesList() {
+        const list = [];
+        STAGES.forEach((stage) => {
+          const lastStep = stage.steps[stage.steps.length - 1];
+          if (lastStep && state.completedIds.includes(lastStep.id)) {
+            list.push(lastStep.ko);
+          }
+        });
+        return list;
+      }
+
+      async function submitResultToGoogleSheet() {
+        playSfx("click");
+        const webhookUrl = (state.webhookUrl || ACTIVITY_CONFIG.defaultWebhookUrl || "").trim();
+        const studentName = (document.getElementById("studentNameInput").value || "").trim();
+        const studentClass = (document.getElementById("studentClassInput").value || "").trim();
+        const activityName = (
+          document.getElementById("activityNameInput").value || ACTIVITY_CONFIG.defaultActivityName
+        ).trim();
+        const statusEl = document.getElementById("sheetStatusBox");
+        const submitBtn = document.getElementById("submitSheetBtn");
+
+        if (!studentName) {
+          showToast("Vui lòng nhập Họ tên / Mã học viên trước khi gửi kết quả.");
+          document.getElementById("studentNameInput").focus();
+          return;
+        }
+
+        if (!webhookUrl) {
+          showToast("Chưa cấu hình link Web App Google Apps Script.");
+          return;
+        }
+
+        const completedSentences = buildCompletedSentencesList();
+        const assembledEssay = completedSentences.join(" ");
+        const payload = {
+          submittedAt: new Date().toISOString(),
+          activityId: ACTIVITY_CONFIG.activityId,
+          activityName,
+          studentName,
+          studentClass,
+          score: state.score,
+          completedStepsCount: state.completedIds.length,
+          totalSteps: TOTAL_STEPS,
+          progressPercent: Math.round((state.completedIds.length / TOTAL_STEPS) * 100),
+          completedStepIds: state.completedIds,
+          assembledEssay
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ Đang gửi...";
+        statusEl.textContent = `Đang gửi kết quả "${activityName}" của ${studentName} lên Google Sheet...`;
+
+        try {
+          await fetch(webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+
+          const nowLabel = new Date().toLocaleString("vi-VN");
+          state.lastSubmittedAt = nowLabel;
+          saveState();
+          statusEl.innerHTML = `✅ Đã gửi kết quả bài <strong>${activityName}</strong> của <strong>${studentName}</strong> (${state.completedIds.length}/${TOTAL_STEPS} nấc · ${state.score} điểm) lúc ${nowLabel}.`;
+          showToast("Đã gửi kết quả lên Google Sheet!");
+        } catch (err) {
+          statusEl.textContent = "❌ Gửi thất bại. Kiểm tra kết nối mạng hoặc link Google Apps Script.";
+          showToast("Không gửi được lên Google Sheet. Vui lòng thử lại.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "📤 Gửi kết quả về Google Sheet";
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        const el = document.getElementById("toastPop");
+        el.textContent = message;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 2600);
+      }
+
+      hydrateStudentMetaInputs();
+      renderAll();
+    </script>
+  </body>
 </html>
