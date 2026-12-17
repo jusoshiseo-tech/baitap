@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -33,7 +34,7 @@
     }
 
     body {
-      font-family: "Segoe UI", Roboto, "Noto Sans KR", -apple-system, sans-serif;
+      font-family: "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
       background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2));
       color: var(--text-main);
       min-height: 100vh;
@@ -123,7 +124,7 @@
       border-radius: 18px;
       padding: 14px 18px;
       margin-bottom: 16px;
-      line-height: 1.65;
+      line-height: 1.7;
       font-size: 15px;
     }
 
@@ -132,7 +133,7 @@
     }
 
     .info-box p + p {
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .input-wrap {
@@ -193,7 +194,6 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 5px 0 var(--mint-dark);
-      transition: transform 0.1s ease;
     }
 
     .btn-next:disabled {
@@ -222,7 +222,7 @@
       margin-top: 18px;
       border-radius: 18px;
       padding: 16px 18px;
-      line-height: 1.65;
+      line-height: 1.7;
       font-size: 15px;
     }
 
@@ -254,15 +254,38 @@
     }
 
     .diag-list li {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .kr-inline {
       font-family: "Noto Sans KR", sans-serif;
       font-weight: 700;
     }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 14px 10px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .prompt-vi {
+        font-size: 18px;
+      }
+
+      textarea#answerInput {
+        font-size: 18px;
+      }
+
+      .actions button {
+        width: 100%;
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="container">
     <div class="card">
@@ -271,40 +294,48 @@
         <span class="progress-text" id="progressText">Câu 1 / 3</span>
       </div>
 
-      <div class="prompt-vi" id="promptVi">
-        Tôi đã từng đi du lịch một mình cách đây 2 năm.
-      </div>
+      <div class="prompt-vi" id="promptVi"></div>
 
       <div class="helper-row">
-        <button type="button" class="chip-btn" id="toggleVocabGrammarBtn" onclick="toggleBox('vocabGrammarBox', 'toggleVocabGrammarBtn')">
-          Gợi ý từ &amp; ngữ pháp
-        </button>
-        <button type="button" class="chip-btn" id="toggleChosungBtn" onclick="toggleBox('chosungBox', 'toggleChosungBtn')">
-          Chữ cái đầu (초성)
+        <button
+          type="button"
+          class="chip-btn"
+          id="toggleVocabGrammarBtn"
+          onclick="toggleBox('vocabGrammarBox', 'toggleVocabGrammarBtn')">
+          Gợi ý từ vựng &amp; ngữ pháp
         </button>
       </div>
 
-      <div class="info-box" id="vocabGrammarBox">
-        <p><strong>Từ vựng:</strong> <span class="kr-inline">나</span> (tôi), <span class="kr-inline">2년 전</span> (2 năm trước), <span class="kr-inline">혼자</span> (một mình), <span class="kr-inline">여행을 하다</span> (đi du lịch)</p>
-        <p><strong>Ngữ pháp:</strong> <span class="kr-inline">-(으)ㄴ 적이 있다</span> (đã từng làm gì), trạng từ thời gian + <span class="kr-inline">에</span>, kết thúc bằng dấu chấm (<span class="kr-inline">.</span>)</p>
-      </div>
-
-      <div class="info-box" id="chosungBox">
-        <p><strong>Chữ cái đầu (초성):</strong> <span class="kr-inline" id="chosungValue">ㄴ 2ㄴ ㅈㅇ ㅎㅈ ㅇㅎㅇ ㅎ ㅂ ㅈㅇ ㅇㄷ.</span></p>
-      </div>
+      <div class="info-box" id="vocabGrammarBox"></div>
 
       <div class="input-wrap">
-        <textarea id="answerInput" placeholder="Nhập câu tiếng Hàn của bạn tại đây..."></textarea>
+        <textarea
+          id="answerInput"
+          placeholder="Hãy tự viết câu tiếng Hàn của bạn tại đây...">
+        </textarea>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn-check" id="checkBtn" onclick="checkAnswer()">
+        <button
+          type="button"
+          class="btn-check"
+          onclick="checkAnswer()">
           ✨ Kiểm tra &amp; Mở khóa
         </button>
-        <button type="button" class="btn-next" id="nextBtn" onclick="nextQuestion()" disabled>
+
+        <button
+          type="button"
+          class="btn-next"
+          id="nextBtn"
+          onclick="nextQuestion()"
+          disabled>
           Bước tiếp theo →
         </button>
-        <button type="button" class="btn-clear" onclick="clearInput()">
+
+        <button
+          type="button"
+          class="btn-clear"
+          onclick="clearInput()">
           Xóa ô gõ
         </button>
       </div>
@@ -317,63 +348,166 @@
     const QUESTIONS = [
       {
         vi: "Tôi đã từng đi du lịch một mình cách đây 2 năm.",
+
         target: "나는 2년 전에 혼자 여행을 해 본 적이 있다.",
-        vocab: "나 (tôi), 2년 전 (2 năm trước), 혼자 (một mình), 여행을 하다 (đi du lịch)",
-        grammar: "-(으)ㄴ 적이 있다 (đã từng làm gì), thời gian + 에, kết thúc bằng dấu chấm (.)",
-        chosung: "ㄴ 2ㄴ ㅈㅇ ㅎㅈ ㅇㅎㅇ ㅎ ㅂ ㅈㅇ ㅇㄷ."
+
+        vocab: [
+          ["나", "tôi"],
+          ["2년 전", "2 năm trước"],
+          ["혼자", "một mình"],
+          ["여행을 하다", "đi du lịch"]
+        ],
+
+        grammar: [
+          {
+            title: "-(으)ㄴ 적이 있다",
+            desc: "Diễn tả một trải nghiệm hoặc kinh nghiệm đã từng xảy ra trong quá khứ. Thường dịch là “đã từng làm gì”.",
+            detail: "Cách kết hợp: động từ có batchim (trừ ㄹ) dùng -은 적이 있다; động từ không có batchim hoặc kết thúc bằng ㄹ dùng -ㄴ 적이 있다."
+          },
+          {
+            title: "에 (tiểu từ chỉ thời gian)",
+            desc: "Gắn sau danh từ hoặc cụm danh từ chỉ thời gian để diễn tả thời điểm hành động xảy ra.",
+            detail: "Ví dụ: 월요일에 (vào thứ Hai), 작년에 (vào năm ngoái), 두 시간 전에 (hai tiếng trước)."
+          },
+          {
+            title: "Phân biệt động từ và cụm động từ",
+            desc: "Khi kết hợp ngữ pháp, cần xác định đúng thân động từ trước khi thêm cấu trúc.",
+            detail: "Chú ý không giữ nguyên đuôi -다 của dạng từ điển khi gắn ngữ pháp."
+          },
+          {
+            title: "Dấu câu",
+            desc: "Câu trần thuật thông thường kết thúc bằng dấu chấm (.)."
+          }
+        ]
       },
+
       {
         vi: "Cuối tuần trước tôi đã gặp bạn ở quán cà phê.",
+
         target: "지난 주말에 카페에서 친구를 만났다.",
-        vocab: "지난 주말 (cuối tuần trước), 카페 (quán cà phê), 친구 (bạn), 만나다 (gặp)",
-        grammar: "thời gian + 에, địa điểm + 에서, thì quá khứ -았/었-",
-        chosung: "ㅈㄴ ㅈㅁㅇ ㅋㅍㅇㅅ ㅊㄱㄹ ㅁㄴㅆㄷ."
+
+        vocab: [
+          ["지난 주말", "cuối tuần trước"],
+          ["카페", "quán cà phê"],
+          ["친구", "bạn"],
+          ["만나다", "gặp"]
+        ],
+
+        grammar: [
+          {
+            title: "에 (tiểu từ chỉ thời gian)",
+            desc: "Gắn sau danh từ chỉ thời gian để diễn tả thời điểm một hành động xảy ra.",
+            detail: "Ví dụ: 어제 (hôm qua), 지난주에 (vào tuần trước), 주말에 (vào cuối tuần). Một số trạng từ thời gian như 어제, 오늘, 내일 thường không cần 에."
+          },
+          {
+            title: "에서 (tiểu từ chỉ địa điểm)",
+            desc: "Gắn sau danh từ chỉ địa điểm nơi một hành động diễn ra.",
+            detail: "Phân biệt: 에 thường chỉ thời điểm hoặc đích đến; 에서 chỉ địa điểm nơi hành động được thực hiện. Ví dụ: 학교에서 공부하다 (học ở trường)."
+          },
+          {
+            title: "-았/었- (thì quá khứ)",
+            desc: "Diễn tả hành động hoặc trạng thái đã xảy ra trong quá khứ.",
+            detail: "Thân động từ có nguyên âm cuối ㅏ hoặc ㅗ thường kết hợp -았-. Các nguyên âm còn lại thường kết hợp -었-. Động từ 하다 chuyển thành 했다. Sau khi kết hợp, cần chú ý dạng rút gọn và cách viết chính tả."
+          },
+          {
+            title: "을/를 (tiểu từ chỉ tân ngữ)",
+            desc: "Gắn sau danh từ làm đối tượng chịu tác động của hành động.",
+            detail: "Danh từ có batchim dùng 을; danh từ không có batchim dùng 를."
+          }
+        ]
       },
+
       {
         vi: "Tôi thích đọc sách tiếng Hàn mỗi buổi tối.",
-        target: "나는 매일 저녁에 한국어 책을 읽는 것을 좋아한다.",
-        vocab: "나 (tôi), 매일 저녁 (mỗi tối), 한국어 책 (sách tiếng Hàn), 읽다 (đọc), 좋아하다 (thích)",
-        grammar: "động từ + 는 것 + 을/를 좋아하다, thời gian + 에",
-        chosung: "ㄴ ㅁㅇ ㅈㄴㅇ ㅎㄱㅇ ㅊㅇ ㅇㄴ ㄱㅅ ㅈㅇㅎㄷ."
-      }
-    ];
 
-    const CHOSUNG_LIST = [
-      "ㄱ", "ㄲ", "ㄴ", "ㄷ", "ㄸ", "ㄹ", "ㅁ", "ㅂ", "ㅃ",
-      "ㅅ", "ㅆ", "ㅇ", "ㅈ", "ㅉ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"
+        target: "나는 매일 저녁에 한국어 책을 읽는 것을 좋아한다.",
+
+        vocab: [
+          ["나", "tôi"],
+          ["매일 저녁", "mỗi buổi tối"],
+          ["한국어 책", "sách tiếng Hàn"],
+          ["읽다", "đọc"],
+          ["좋아하다", "thích"]
+        ],
+
+        grammar: [
+          {
+            title: "Động từ + 는 것",
+            desc: "Biến động từ hoặc hành động thành một cụm danh từ, mang nghĩa “việc làm gì đó” hoặc “hành động làm gì”.",
+            detail: "Gắn 는 vào thân động từ để tạo cụm danh từ. Cấu trúc này thường được dùng khi muốn nói về sở thích, thói quen hoặc một hành động như một đối tượng."
+          },
+          {
+            title: "을/를 (tiểu từ chỉ tân ngữ)",
+            desc: "Đánh dấu đối tượng của hành động hoặc đối tượng được yêu thích.",
+            detail: "Danh từ có batchim dùng 을; danh từ không có batchim dùng 를. Cần xác định danh từ hoặc cụm danh từ đóng vai trò tân ngữ."
+          },
+          {
+            title: "좋아하다",
+            desc: "Động từ mang nghĩa thích hoặc yêu thích một đối tượng, hoạt động.",
+            detail: "Khi diễn tả thích một đối tượng, thường dùng tiểu từ chỉ tân ngữ 을/를. Phân biệt 좋아하다 (động từ) với 좋다 (tính từ), vì cách kết hợp tiểu từ có thể khác nhau."
+          },
+          {
+            title: "에 (tiểu từ chỉ thời gian)",
+            desc: "Gắn sau cụm thời gian để diễn tả thời điểm hoặc khoảng thời gian thực hiện hành động.",
+            detail: "Ví dụ: 아침에 (vào buổi sáng), 저녁에 (vào buổi tối), 월요일에 (vào thứ Hai)."
+          }
+        ]
+      }
     ];
 
     let currentIndex = 0;
 
-    function getChosung(char) {
-      const code = char.charCodeAt(0);
-      if (code >= 0xAC00 && code <= 0xD7A3) {
-        const idx = Math.floor((code - 0xAC00) / (21 * 28));
-        return CHOSUNG_LIST[idx];
-      }
-      return char;
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
     }
 
     function renderQuestion() {
       const q = QUESTIONS[currentIndex];
-      document.getElementById("progressText").textContent = `Câu ${currentIndex + 1} / ${QUESTIONS.length}`;
+
+      document.getElementById("progressText").textContent =
+        `Câu ${currentIndex + 1} / ${QUESTIONS.length}`;
+
       document.getElementById("promptVi").textContent = q.vi;
+
+      const vocabHTML = q.vocab.map(item =>
+        `<span class="kr-inline">${escapeHTML(item[0])}</span> (${escapeHTML(item[1])})`
+      ).join(", ");
+
+      const grammarHTML = q.grammar.map((item, index) => `
+        <p>
+          <strong>${index + 1}. ${escapeHTML(item.title)}</strong><br>
+          ${escapeHTML(item.desc)}
+          ${item.detail ? `<br><span>${escapeHTML(item.detail)}</span>` : ""}
+        </p>
+      `).join("");
+
       document.getElementById("vocabGrammarBox").innerHTML = `
-        <p><strong>Từ vựng:</strong> <span class="kr-inline">${q.vocab}</span></p>
-        <p><strong>Ngữ pháp:</strong> <span class="kr-inline">${q.grammar}</span></p>
+        <p><strong>Từ vựng:</strong> ${vocabHTML}</p>
+        <p><strong>Ngữ pháp gợi ý:</strong></p>
+        ${grammarHTML}
       `;
-      document.getElementById("chosungValue").textContent = q.chosung;
+
       document.getElementById("answerInput").value = "";
       document.getElementById("nextBtn").disabled = true;
 
       const fb = document.getElementById("feedbackBox");
       fb.className = "feedback";
       fb.innerHTML = "";
+
+      document.getElementById("vocabGrammarBox").classList.remove("show");
+      document.getElementById("toggleVocabGrammarBtn").classList.remove("active");
     }
 
     function toggleBox(boxId, btnId) {
       const box = document.getElementById(boxId);
       const btn = document.getElementById(btnId);
+
       const isOpen = box.classList.toggle("show");
       btn.classList.toggle("active", isOpen);
     }
@@ -381,9 +515,11 @@
     function clearInput() {
       document.getElementById("answerInput").value = "";
       document.getElementById("answerInput").focus();
+
       const fb = document.getElementById("feedbackBox");
       fb.className = "feedback";
       fb.innerHTML = "";
+
       document.getElementById("nextBtn").disabled = true;
     }
 
@@ -395,104 +531,202 @@
       return token.replace(/[.,!?~…"'“”‘’()[\]{}]/g, "");
     }
 
-    function analyzeDiagnostics(userRaw, targetRaw) {
-      const issues = [];
-      const userTrim = userRaw.trim();
+    function levenshteinAlignment(userWords, targetWords) {
+      const m = userWords.length;
+      const n = targetWords.length;
 
-      if (!userTrim) {
-        return ["Bạn chưa nhập nội dung câu trả lời. Hãy gõ câu tiếng Hàn vào ô phía trên nhé."];
-      }
+      const dp = Array.from(
+        { length: m + 1 },
+        () => Array(n + 1).fill(0)
+      );
 
-      if (/[[\]]/.test(userTrim)) {
-        issues.push("Phát hiện dấu ngoặc vuông [ hoặc ] — hãy viết câu hoàn chỉnh không kèm ngoặc đánh dấu.");
-      }
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
 
-      const userDots = (userTrim.match(/\./g) || []).length;
-      const targetDots = (targetRaw.match(/\./g) || []).length;
-      if (userDots > targetDots) {
-        issues.push(`Dư dấu chấm (.) — câu chuẩn chỉ có ${targetDots} dấu chấm ở cuối câu.`);
-      } else if (userDots < targetDots && targetDots > 0) {
-        issues.push("Thiếu dấu chấm (.) ở cuối câu.");
-      }
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const a = stripPunctuation(userWords[i - 1]);
+          const b = stripPunctuation(targetWords[j - 1]);
 
-      const userCommas = (userTrim.match(/,/g) || []).length;
-      const targetCommas = (targetRaw.match(/,/g) || []).length;
-      if (userCommas > targetCommas) {
-        issues.push(`Dư dấu phẩy (,) — hãy kiểm tra xem có gõ nhầm hoặc dư dấu phẩy không.`);
-      } else if (userCommas < targetCommas) {
-        issues.push(`Thiếu dấu phẩy (,).`);
-      }
+          const cost = a === b ? 0 : 1;
 
-      const userWords = tokenizeWithSpaces(userTrim);
-      const targetWords = tokenizeWithSpaces(targetRaw);
-
-      if (userTrim.replace(/\s+/g, "") === targetRaw.replace(/\s+/g, "") && userTrim !== targetRaw) {
-        issues.push(`Sai dấu cách (khoảng trắng) — cách viết chuẩn là: <span class="kr-inline">${targetRaw}</span>.`);
-        return issues;
-      }
-
-      const minLen = Math.min(userWords.length, targetWords.length);
-      let foundSpecificWordError = false;
-
-      for (let i = 0; i < minLen; i++) {
-        const uwClean = stripPunctuation(userWords[i]);
-        const twClean = stripPunctuation(targetWords[i]);
-
-        if (uwClean !== twClean) {
-          foundSpecificWordError = true;
-          const uCho = [...uwClean].map(getChosung).join("");
-          const tCho = [...twClean].map(getChosung).join("");
-
-          if (uwClean.length < twClean.length && twClean.startsWith(uwClean)) {
-            issues.push(`Từ thứ ${i + 1} (<span class="kr-inline">${userWords[i]}</span>) bị viết thiếu/chưa đủ chữ (mẫu: <span class="kr-inline">${targetWords[i]}</span>).`);
-          } else if (uCho === tCho) {
-            issues.push(`Từ thứ ${i + 1} (<span class="kr-inline">${userWords[i]}</span>) có thể sai nguyên âm/phụ âm cuối (batchim) hoặc chia đuôi từ (đúng là <span class="kr-inline">${targetWords[i]}</span>).`);
-          } else {
-            issues.push(`Từ thứ ${i + 1} (<span class="kr-inline">${userWords[i]}</span>) chưa đúng chính tả hoặc sai từ vựng/ngữ pháp (đúng là <span class="kr-inline">${targetWords[i]}</span>).`);
-          }
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
         }
       }
 
-      if (userWords.length < targetWords.length && !foundSpecificWordError) {
-        const missingParts = targetWords.slice(userWords.length).join(" ");
-        issues.push(`Câu còn thiếu phần cuối: <span class="kr-inline">${missingParts}</span>.`);
-      } else if (userWords.length > targetWords.length && !foundSpecificWordError) {
-        const extraParts = userWords.slice(targetWords.length).join(" ");
-        issues.push(`Câu bị dư từ hoặc thừa dấu cách tách từ ở cuối: <span class="kr-inline">${extraParts}</span>.`);
+      const errors = [];
+      let i = m;
+      let j = n;
+
+      while (i > 0 || j > 0) {
+        const a = i > 0 ? stripPunctuation(userWords[i - 1]) : null;
+        const b = j > 0 ? stripPunctuation(targetWords[j - 1]) : null;
+
+        if (
+          i > 0 &&
+          j > 0 &&
+          a === b &&
+          dp[i][j] === dp[i - 1][j - 1]
+        ) {
+          i--;
+          j--;
+          continue;
+        }
+
+        if (
+          i > 0 &&
+          j > 0 &&
+          dp[i][j] === dp[i - 1][j - 1] + 1
+        ) {
+          errors.push({
+            type: "wrong",
+            user: userWords[i - 1],
+            expected: targetWords[j - 1]
+          });
+          i--;
+          j--;
+          continue;
+        }
+
+        if (
+          i > 0 &&
+          dp[i][j] === dp[i - 1][j] + 1
+        ) {
+          errors.push({
+            type: "extra",
+            user: userWords[i - 1]
+          });
+          i--;
+          continue;
+        }
+
+        if (j > 0) {
+          errors.push({
+            type: "missing",
+            expected: targetWords[j - 1]
+          });
+          j--;
+          continue;
+        }
       }
 
+      return errors.reverse();
+    }
+
+    function analyzeDiagnostics(userRaw, targetRaw) {
+      const issues = [];
+      const userTrim = userRaw.trim();
+      const targetTrim = targetRaw.trim();
+
+      if (!userTrim) {
+        return ["Bạn chưa nhập câu trả lời. Hãy tự viết câu tiếng Hàn vào ô phía trên nhé."];
+      }
+
+      // Kiểm tra dấu câu cuối câu.
+      const expectedEnd = targetTrim.slice(-1);
+      const actualEnd = userTrim.slice(-1);
+
+      if (expectedEnd === "." && actualEnd !== ".") {
+        issues.push("Bạn thiếu dấu chấm (.) ở cuối câu.");
+      } else if (actualEnd === "." && expectedEnd !== ".") {
+        issues.push("Bạn đang dùng thừa dấu chấm (.) ở cuối câu.");
+      }
+
+      // Kiểm tra dấu phẩy.
+      const expectedCommas = (targetTrim.match(/,/g) || []).length;
+      const actualCommas = (userTrim.match(/,/g) || []).length;
+
+      if (actualCommas < expectedCommas) {
+        issues.push("Bạn còn thiếu dấu phẩy (,).");
+      } else if (actualCommas > expectedCommas) {
+        issues.push("Bạn đang dùng thừa dấu phẩy (,).");
+      }
+
+      // Nếu các ký tự giống nhau nhưng khoảng trắng khác nhau.
+      const compactUser = userTrim.replace(/\s+/g, "");
+      const compactTarget = targetTrim.replace(/\s+/g, "");
+
+      if (compactUser === compactTarget && userTrim !== targetTrim) {
+        issues.push(
+          "Các chữ bạn gõ đều đúng nhưng vị trí khoảng trắng chưa chính xác. Hãy kiểm tra lại cách tách từ và cụm từ tiếng Hàn."
+        );
+        return issues;
+      }
+
+      const userWords = tokenizeWithSpaces(userTrim);
+      const targetWords = tokenizeWithSpaces(targetTrim);
+
+      const errors = levenshteinAlignment(userWords, targetWords);
+
+      errors.forEach(error => {
+        if (error.type === "wrong") {
+          issues.push(
+            `Bạn gõ <span class="kr-inline">${escapeHTML(error.user)}</span>, nhưng từ/cụm từ đúng ở vị trí này là <span class="kr-inline">${escapeHTML(error.expected)}</span>. Hãy kiểm tra chính tả, tiểu từ hoặc cách chia đuôi từ.`
+          );
+        }
+
+        if (error.type === "extra") {
+          issues.push(
+            `Bạn đang thừa từ <span class="kr-inline">${escapeHTML(error.user)}</span>. Hãy kiểm tra xem từ này có cần thiết trong câu không.`
+          );
+        }
+
+        if (error.type === "missing") {
+          issues.push(
+            `Bạn còn thiếu từ/cụm từ <span class="kr-inline">${escapeHTML(error.expected)}</span> ở vị trí tương ứng.`
+          );
+        }
+      });
+
       if (issues.length === 0) {
-        issues.push(`Câu chưa khớp hoàn toàn với đáp án chuẩn (<span class="kr-inline">${targetRaw}</span>). Hãy kiểm tra lại dấu cách, tiểu từ hoặc đuôi câu.`);
+        issues.push(
+          "Câu chưa khớp hoàn toàn. Hãy kiểm tra lại cách viết, khoảng trắng, tiểu từ (은/는, 이/가, 을/를, 에/에서) và đuôi câu."
+        );
       }
 
       return issues;
     }
 
     function normalizeForCompare(str) {
-      return str.trim().replace(/\s+/g, " ");
+      // Chỉ bỏ khoảng trắng ở đầu và cuối.
+      // Không tự động sửa khoảng trắng ở giữa câu.
+      return str.trim();
     }
 
     function checkAnswer() {
       const userRaw = document.getElementById("answerInput").value;
       const targetRaw = QUESTIONS[currentIndex].target;
+
       const fb = document.getElementById("feedbackBox");
       const nextBtn = document.getElementById("nextBtn");
 
       if (normalizeForCompare(userRaw) === normalizeForCompare(targetRaw)) {
         fb.className = "feedback success show";
+
         fb.innerHTML = `
           <div class="feedback-title">✅ Chính xác! Bạn đã làm rất tốt.</div>
-          <div>Câu chuẩn: <span class="kr-inline">${targetRaw}</span></div>
+          <div>Câu chuẩn: <span class="kr-inline">${escapeHTML(targetRaw)}</span></div>
         `;
+
         nextBtn.disabled = false;
       } else {
         const diagnostics = analyzeDiagnostics(userRaw, targetRaw);
-        const listItems = diagnostics.map(item => `<li>${item}</li>`).join("");
+
+        const listItems = diagnostics
+          .map(item => `<li>${item}</li>`)
+          .join("");
+
         fb.className = "feedback error show";
+
         fb.innerHTML = `
-          <div class="feedback-title">❌ Chưa khớp — Chi tiết điểm cần sửa:</div>
+          <div class="feedback-title">❌ Chưa chính xác — Các điểm cần sửa:</div>
           <ul class="diag-list">${listItems}</ul>
         `;
+
         nextBtn.disabled = true;
       }
     }
@@ -500,11 +734,11 @@
     function nextQuestion() {
       if (currentIndex < QUESTIONS.length - 1) {
         currentIndex++;
-        renderQuestion();
       } else {
         currentIndex = 0;
-        renderQuestion();
       }
+
+      renderQuestion();
     }
 
     renderQuestion();
