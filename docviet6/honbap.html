@@ -1,24 +1,25 @@
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhiệm vụ 혼밥 문화</title><style>
-:root{color-scheme:light dark;--bg:#f1f3fb;--card:#fff;--ink:#1c2140;--line:#cbd0e8;--main:#4453b8;--soft:#e6eaf8}
-@media(prefers-color-scheme:dark){:root{--bg:#11131f;--card:#1b1e30;--ink:#e8eaf7;--line:#383d5c;--main:#9aa6ff;--soft:#252a45}}
-body{margin:0 auto;max-width:700px;padding:18px;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif}
-h1{color:var(--main)}.q,details{white-space:pre-line;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
-input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px;box-sizing:border-box;max-width:100%}
-textarea,.w{width:100%}button{cursor:pointer;margin:4px 0}.go{background:var(--main);color:var(--card)}button:disabled{opacity:.45;cursor:default}label{display:block}#msg{white-space:pre-line;font-weight:700}
+:root{color-scheme:light dark;--bg:#fff7fa;--card:#ffffff;--ink:#3b2635;--line:#f3cfe0;--main:#d96b98;--soft:#fdebf2;--accent:#8a7be8}
+@media(prefers-color-scheme:dark){:root{--bg:#1c141d;--card:#271b29;--ink:#f7e9f1;--line:#49314b;--main:#f29bc0;--soft:#362239;--accent:#b4a7ff}}
+body{margin:0 auto;max-width:700px;padding:18px;background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%);min-height:100vh;color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif}
+h1{color:var(--main);letter-spacing:-0.01em}h2{color:var(--main)}.q,details{white-space:pre-line;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 4px 14px rgba(217,107,152,.07)}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;box-sizing:border-box;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px rgba(217,107,152,.16)}
+textarea,.w{width:100%}button{cursor:pointer;margin:4px 0;border-radius:10px;transition:.15s}button:hover:not(:disabled){border-color:var(--main);background:var(--soft)}.go{background:linear-gradient(135deg,var(--main),var(--accent));color:#fff;border:none;font-weight:700;box-shadow:0 4px 12px rgba(217,107,152,.22)}.go:hover:not(:disabled){filter:brightness(1.04);background:linear-gradient(135deg,var(--main),var(--accent))}button:disabled{opacity:.45;cursor:default}label{display:block}#msg{white-space:pre-line;font-weight:700;color:var(--main)}
 .q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
-.btn-sm{font-size:.82em;padding:4px 10px;margin:0}
-.vi-mean{background:var(--soft);border-left:4px solid var(--main);padding:8px 10px;border-radius:6px;margin:6px 0 10px;font-size:.95em}
-.pool,.ans-box{display:flex;flex-direction:column;gap:6px;margin:8px 0}
-.ans-box{min-height:46px;padding:8px;border:2px dashed var(--line);border-radius:8px}
-.chip{text-align:left;width:100%;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:.15s}
-.chip:hover{border-color:var(--main)}
+.btn-sm{font-size:.82em;padding:4px 10px;margin:0;border-radius:999px;background:var(--soft);border-color:var(--line)}
+.vi-mean{background:var(--soft);border-left:4px solid var(--main);padding:9px 12px;border-radius:10px;margin:8px 0 10px;font-size:.95em}
+.pool,.ans-box{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ans-box{min-height:48px;padding:9px;border:2px dashed var(--line);border-radius:12px;background:rgba(253,235,242,.45)}
+.chip{text-align:left;width:100%;margin:0;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);transition:.15s}
+.chip:hover{border-color:var(--main);transform:translateY(-1px)}
 .chip.picked{background:var(--soft);border-color:var(--main)}
-.chip.ok{border-color:#2e9d5b;background:rgba(46,157,91,.12)}
-.chip.bad{border-color:#d64545;background:rgba(214,69,69,.12)}
-.row-info{font-size:.85em;opacity:.75;margin:4px 0}
-.mcq-res{margin-top:6px;padding:6px 10px;border-radius:6px;font-size:.92em;font-weight:600}
-.mcq-res.ok{color:#1e7e46;background:rgba(46,157,91,.14)}
-.mcq-res.bad{color:#b82d2d;background:rgba(214,69,69,.14)}
+.chip.ok{border-color:#34a86b;background:rgba(52,168,107,.14)}
+.chip.bad{border-color:#e05a6d;background:rgba(224,90,109,.14)}
+.row-info{font-size:.85em;opacity:.78;margin:4px 0}
+.mcq-res{margin-top:7px;padding:7px 11px;border-radius:10px;font-size:.92em;font-weight:600}
+.mcq-res.ok{color:#1d7a49;background:rgba(52,168,107,.15)}
+.mcq-res.bad{color:#b83248;background:rgba(224,90,109,.15)}
 </style></head><body><h1>혼밥 문화: 5 nhiệm vụ</h1>
 <div id="login"><input id="code" class="w" placeholder="Mã học viên"><button class="go w" id="in">Vào học</button></div>
 <nav id="nav"></nav><main id="main"></main><p id="msg" role="status"></p><script>
