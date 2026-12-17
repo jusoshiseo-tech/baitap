@@ -1,0 +1,16 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thú cưng của em</title></head>
+<body style="font:19px/1.7 system-ui,sans-serif;max-width:420px;margin:auto;padding:24px;text-align:center;background:#fff3f7;color:#4a2036">
+<h1>Thú cưng của em</h1><input id="c" placeholder="Mã học viên" style="font:inherit;padding:8px;width:60%"> <button id="b" style="font:inherit;padding:8px 16px">Xem</button>
+<div id="pet" style="line-height:1.2;margin:24px 0"></div><p id="t" role="status"></p>
+<script>
+const URL_GAS="https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec";
+const PET={THO:"🐰",MEO:"🐱",CUN:"🐶",GAUTRUC:"🐼",KOALA:"🐨",HAMSTER:"🐹",CUU:"🐑",CANHCUT:"🐧",RAICA:"🦦",HEO:"🐷",ECH:"🐸",GACON:"🐥",VIT:"🦆",SOC:"🐿️",NHIM:"🦔",CAVOI:"🐳",RUA:"🐢",NAI:"🦌"};
+const $=x=>document.getElementById(x);
+$("b").onclick=async()=>{const code=$("c").value.trim().toUpperCase();$("t").textContent="Đang xem…";
+try{const r=await(await fetch(URL_GAS,{method:"POST",body:JSON.stringify({code})})).json();if(r.error){$("t").textContent=r.error;return}
+const n=r.days,L=[[0,"Trứng",70],[5,"Mới nở",60],[15,"Bé con",90],[30,"Trưởng thành",130],[50,"Vua",160]];
+let k=0;while(L[k+1]&&n>=L[k+1][0])k++;const a=PET[code.replace(/\d/g,"")]||"🐾";
+$("pet").style.fontSize=L[k][2]+"px";$("pet").textContent=k==0?"🥚":k==1?"🐣":k==4?"👑"+a:a;
+$("t").textContent=r.name+": "+L[k][1]+" · "+n+" ngày học."+(L[k+1]?" Còn "+(L[k+1][0]-n)+" ngày nữa sẽ lớn!":" Lớn nhất rồi!")}
+catch(e){$("t").textContent="Chưa kết nối được, em thử lại nhé."}};
+</script></body></html>
