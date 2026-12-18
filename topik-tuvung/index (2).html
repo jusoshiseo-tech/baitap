@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiểm tra từ vựng TOPIK II</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--primary:#4f46e5;--line:#e4e7ec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1c202c;--text:#eef0f6;--muted:#9aa3b5;--primary:#818cf8;--line:#2e3445;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",Arial,sans-serif;padding:24px 14px;display:flex;justify-content:center}
+.wrap{width:100%;max-width:560px}
+h1{font-size:24px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+a.item{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;text-decoration:none;color:var(--text)}
+a.item:hover{border-color:var(--primary)}
+.t{font-weight:700;font-size:17px}
+.d{color:var(--muted);font-size:14px;margin-top:4px}
+.go{color:var(--primary);font-size:14px;margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kiểm tra từ vựng TOPIK II</h1>
+  <p class="sub">Chọn bộ quiz để làm bài. Mỗi câu 15 giây.</p>
+  <div id="list"></div>
+</div>
+<script>
+// Muốn thêm quiz mới: copy 1 dòng bên dưới, đổi title, desc, href (tên thư mục hoặc link đầy đủ)
+const LINKS=[
+  {title:"Đọc hiểu câu 11–15",desc:"Đề 83, 91, 96",href:"../topik doc 83, 91, 96 11-15.html"},
+  {title:"Đọc hiểu câu 11–15",desc:"Đề 60, 64",href:"../topik2-60-64-doc11-15.html"},
+  {title:"Từ vựng đề 91, 96 (câu 1–10) và đề 52 (câu 11–15)",desc:"Bộ từ vựng tổng hợp",href:"../topik-tu-vung 9196(1-10)52(11-15).html"},
+  {title:"Từ vựng đề 64, 83",desc:"Bộ quiz từ vựng",href:"../topik 64-83.html"},
+  {title:"Từ vựng TOPIK II đề 52, 60",desc:"Bộ quiz từ vựng",href:"../Từ vựng Topik II 52,60 (1).html"},
+  {title:"Đọc hiểu câu 16–20",desc:"Đề 52, 60, 64 · 15 câu từ vựng trung cấp",href:"cau16-20/"}
+];
+const list=document.getElementById("list");
+LINKS.forEach(l=>{
+  const a=document.createElement("a");a.className="item";a.href=encodeURI(l.href);
+  [["t",l.title],["d",l.desc],["go","Làm bài →"]].forEach(([c,t])=>{const d=document.createElement("div");d.className=c;d.textContent=t;a.appendChild(d)});
+  list.appendChild(a);
+});
+</script>
+</body>
+</html>
