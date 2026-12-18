@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quiz từ vựng TOPIK II – Đề 52, 60, 64</title>
+<meta name="claude:search" content="Bài trắc nghiệm 15 câu về từ vựng tiếng Hàn trung cấp lấy từ đề TOPIK II số 52, 60, 64 (đọc hiểu câu 16–20). Có nút bắt đầu, mỗi câu đếm ngược 15 giây, hiện đáp án đúng khi chọn sai hoặc hết giờ, và tổng kết điểm cuối bài.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1d2433;--muted:#667085;--primary:#4f46e5;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--line:#e4e7ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1c202c;--text:#eef0f6;--muted:#9aa3b5;--primary:#818cf8;--ok:#4ade80;--okbg:#14532d;--bad:#f87171;--badbg:#5b1a1a;--line:#2e3445;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1c202c;--text:#eef0f6;--muted:#9aa3b5;--primary:#818cf8;--ok:#4ade80;--okbg:#14532d;--bad:#f87171;--badbg:#5b1a1a;--line:#2e3445;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",Arial,sans-serif;min-height:100vh;display:flex;justify-content:center;padding:20px 14px}
+.wrap{width:100%;max-width:520px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px}
+h1{font-size:22px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.55;margin:6px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:600;background:var(--primary);color:#fff;cursor:pointer;margin-top:18px}
+.btn.ghost{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.hidden{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.timer{font-weight:700;font-size:20px;color:var(--text)}
+.timer.low{color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.bar>div{height:100%;width:100%;background:var(--primary);transform-origin:left;transition:width .1s linear}
+.bar.low>div{background:var(--bad)}
+.src{font-size:12px;color:var(--muted);text-align:center}
+.word{font-size:38px;font-weight:700;text-align:center;margin:8px 0 4px;word-break:keep-all}
+.hint{text-align:center;color:var(--muted);font-size:14px;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:13px 14px;font-size:16px;margin-top:10px;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--primary)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.msg{text-align:center;font-weight:600;margin-top:14px;min-height:22px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font-size:54px;font-weight:800;text-align:center;color:var(--primary);margin:10px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="../" style="display:inline-block;margin-bottom:10px;color:var(--primary);text-decoration:none;font-size:14px">← Danh sách quiz</a>
+  <div id="start" class="card">
+    <h1>Quiz từ vựng TOPIK II</h1>
+    <p>Đề 52, 60, 64 – Đọc hiểu câu 16–20</p>
+    <p>15 câu, mỗi đề 5 từ. Mỗi câu có <b>15 giây</b> để chọn nghĩa tiếng Việt đúng. Chọn sai hoặc hết giờ sẽ hiện đáp án đúng.</p>
+    <button class="btn" id="startBtn">Bắt đầu</button>
+  </div>
+
+  <div id="quiz" class="card hidden">
+    <div class="top"><span id="prog">Câu 1/15</span><span class="timer" id="time">15</span></div>
+    <div class="bar" id="bar"><div id="fill"></div></div>
+    <div class="src" id="src"></div>
+    <div class="word" id="word"></div>
+    <div class="hint">Chọn nghĩa tiếng Việt đúng</div>
+    <div id="opts"></div>
+    <div class="msg" id="msg"></div>
+    <button class="btn hidden" id="nextBtn">Câu tiếp</button>
+  </div>
+
+  <div id="result" class="card hidden">
+    <h1 style="text-align:center">Kết quả</h1>
+    <div class="score" id="score"></div>
+    <p style="text-align:center" id="comment"></p>
+    <div id="wrongBox" class="hidden">
+      <p><b>Các từ cần ôn lại:</b></p>
+      <div class="scroll"><table><thead><tr><th>Từ</th><th>Nghĩa đúng</th><th>Đề</th></tr></thead><tbody id="wrongRows"></tbody></table></div>
+    </div>
+    <button class="btn" id="againBtn">Làm lại</button>
+  </div>
+</div>
+
+<script>
+const DATA=[
+{d:52,k:"본능",a:"bản năng",w:["vô thức","bảo vệ","bản chất"]},
+{d:52,k:"꺼리다",a:"ngại, né tránh",w:["xa lánh, tránh xa","bảo vệ","ngăn chặn"]},
+{d:52,k:"무의식적으로",a:"một cách vô thức",w:["một cách quá mức","một cách bừa bãi","một cách định kỳ"]},
+{d:52,k:"집착하다",a:"ám ảnh, bám víu",w:["tôn trọng","đồng cảm","từ chối, khước từ"]},
+{d:52,k:"번거롭다",a:"phiền phức, rắc rối",w:["khắt khe, cầu kỳ","nguy hiểm","có hại"]},
+{d:60,k:"안심시키다",a:"làm cho yên tâm",w:["cho xác nhận, chứng tỏ","xin lỗi","bảo vệ"]},
+{d:60,k:"거창하다",a:"to tát, hoành tráng",w:["đơn giản","nhỏ nhặt, bình dị","đặc biệt, khác biệt"]},
+{d:60,k:"새삼",a:"bỗng nhiên, chợt (nhận ra)",w:["ngay lập tức","một cách bình thường","vĩnh viễn, lâu dài"]},
+{d:60,k:"대비하다",a:"đề phòng, chuẩn bị trước",w:["quảng bá","quản lý","giáo dục, đào tạo"]},
+{d:60,k:"맴돌다",a:"đi quanh quẩn, lảng vảng",w:["chạy tới","đi theo","tiến lại gần"]},
+{d:64,k:"화제가 되다",a:"trở thành đề tài bàn tán, gây chú ý",w:["thu hút sự yêu thích","nhận được sự hưởng ứng lớn","được biết đến"]},
+{d:64,k:"앞두다",a:"sắp đến, đứng trước (thời điểm)",w:["còn thừa, còn lại","thu được, đạt được","được giảm giá"]},
+{d:64,k:"색다르다",a:"mới lạ, khác biệt",w:["tươi ngon, tươi mới","phù hợp, đúng với","thiếu hụt"]},
+{d:64,k:"도망치다",a:"bỏ chạy, chạy trốn",w:["săn bắt","gây thiệt hại","đi tìm khắp nơi"]},
+{d:64,k:"담기다",a:"được chứa đựng, thể hiện",w:["được cấu tạo, hình thành","được tạo thành","được yêu thích, nổi tiếng"]}
+];
+const SEC=15;
+const $=id=>document.getElementById(id);
+let qs=[],i=0,score=0,wrong=[],left=SEC,tick=null,locked=false,endAt=0;
+function shuffle(a){a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a}
+function show(id){["start","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function begin(){qs=shuffle(DATA);i=0;score=0;wrong=[];show("quiz");loadQ()}
+function loadQ(){
+  clearInterval(tick);locked=false;
+  const q=qs[i];
+  $("prog").textContent="Câu "+(i+1)+"/"+qs.length;
+  $("src").textContent="Đề "+q.d;
+  $("word").textContent=q.k;
+  $("msg").textContent="";$("msg").className="msg";
+  $("nextBtn").classList.add("hidden");
+  const box=$("opts");box.innerHTML="";
+  shuffle([q.a].concat(q.w)).forEach(t=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=t;
+    b.onclick=()=>answer(b,t);
+    box.appendChild(b);
+  });
+  endAt=Date.now()+SEC*1000;
+  paint(SEC);
+  tick=setInterval(()=>{
+    const rem=Math.max(0,(endAt-Date.now())/1000);
+    paint(rem);
+    if(rem<=0){clearInterval(tick);timeout()}
+  },100);
+}
+function paint(rem){
+  $("time").textContent=Math.ceil(rem);
+  $("fill").style.width=(rem/SEC*100)+"%";
+  const low=rem<=5;
+  $("time").classList.toggle("low",low);$("bar").classList.toggle("low",low);
+}
+function reveal(chosen){
+  const q=qs[i];
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===q.a)b.classList.add("ok");
+    else if(b===chosen)b.classList.add("bad");
+  });
+}
+function answer(btn,t){
+  if(locked)return;locked=true;clearInterval(tick);
+  const q=qs[i];
+  reveal(btn);
+  if(t===q.a){
+    score++;$("msg").textContent="Chính xác!";$("msg").className="msg ok";
+    setTimeout(next,1200);
+  }else{
+    wrong.push(q);
+    $("msg").textContent="Chưa đúng. Đáp án đúng: "+q.a;$("msg").className="msg bad";
+    $("nextBtn").classList.remove("hidden");
+  }
+}
+function timeout(){
+  if(locked)return;locked=true;
+  const q=qs[i];wrong.push(q);
+  reveal(null);
+  $("msg").textContent="Hết giờ! Đáp án đúng: "+q.a;$("msg").className="msg bad";
+  $("nextBtn").classList.remove("hidden");
+}
+function next(){
+  if(i>=qs.length-1){finish();return}
+  i++;loadQ();
+}
+function finish(){
+  clearInterval(tick);show("result");
+  $("score").textContent=score+"/"+qs.length;
+  const p=score/qs.length;
+  $("comment").textContent=p>=0.9?"Xuất sắc!":p>=0.7?"Khá tốt, cố thêm chút nữa!":p>=0.5?"Tạm ổn, nên ôn lại các từ bên dưới.":"Cần ôn lại nhiều hơn, cố lên!";
+  const rows=$("wrongRows");rows.innerHTML="";
+  wrong.forEach(q=>{
+    const tr=document.createElement("tr");
+    [q.k,q.a,"Đề "+q.d].forEach(t=>{const td=document.createElement("td");td.textContent=t;tr.appendChild(td)});
+    rows.appendChild(tr);
+  });
+  $("wrongBox").classList.toggle("hidden",wrong.length===0);
+}
+$("startBtn").onclick=begin;
+$("nextBtn").onclick=next;
+$("againBtn").onclick=begin;
+</script>
+</body>
+</html>
