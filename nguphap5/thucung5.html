@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thú cưng của em · Ngữ pháp 5</title>
+  <script src="files/config.js"></script>
+</head>
+<body style="font:19px/1.7 system-ui,sans-serif;max-width:460px;margin:auto;padding:24px;text-align:center;background:#f3f7ff;color:#1f2d4a">
+  <h1 style="margin:0 0 6px;font-size:28px">Thú cưng của em</h1>
+  <p style="margin:0 0 16px;font-size:14px;opacity:.8">Ngữ pháp 5 · Hiện có 3 bài (lộ trình 50 bài)</p>
+
+  <input id="c" placeholder="Mã học viên" style="font:inherit;padding:8px 10px;width:58%;border:1px solid #b8c7e6;border-radius:8px">
+  <button id="b" style="font:inherit;padding:8px 16px;border:0;border-radius:8px;background:#2b4c7e;color:#fff;cursor:pointer">Xem</button>
+
+  <div id="pet" style="line-height:1.2;margin:24px 0"></div>
+  <p id="t" role="status" style="margin:0"></p>
+
+  <details style="margin-top:22px;text-align:left;background:#fff;border:1px solid #d5e0f5;border-radius:10px;padding:12px 14px;font-size:14px">
+    <summary style="cursor:pointer;font-weight:600">Danh sách ngữ pháp (1–50)</summary>
+    <div id="grammar-list" style="margin-top:10px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center"></div>
+  </details>
+
+  <script>
+    const URL_GAS =
+      window.URL_GAS ||
+      window.SCRIPT_URL ||
+      "https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec";
+
+    // Chỉ 7 con vật đầu cho 7 học viên
+    const PET = {
+      THO: "🐰",
+      MEO: "🐱",
+      CUN: "🐶",
+      GAUTRUC: "🐼",
+      KOALA: "🐨",
+      HAMSTER: "🐹",
+      CUU: "🐑"
+    };
+
+    // Cấu hình ngữ pháp: hiện tại có 3 bài, lộ trình tới 50
+    const MAX_GRAMMAR = 50;
+    const AVAILABLE_GRAMMAR = new Set([1, 2, 3]);
+
+    const $ = id => document.getElementById(id);
+
+    function renderGrammarList() {
+      const box = $("grammar-list");
+      const items = [];
+      for (let i = 1; i <= MAX_GRAMMAR; i++) {
+        if (AVAILABLE_GRAMMAR.has(i)) {
+          items.push(`<a href="files/ngu-phap-${i}.html" style="padding:6px 4px;border-radius:6px;background:#e3eeff;color:#1b3b6f;text-decoration:none;font-weight:600">Bài ${i}</a>`);
+        } else {
+          items.push(`<span style="padding:6px 4px;border-radius:6px;background:#f4f6fa;color:#9aa6bd" title="Sắp cập nhật">Bài ${i}</span>`);
+        }
+      }
+      box.innerHTML = items.join("");
+    }
+
+    async function loadPet() {
+      const code = $("c").value.trim().toUpperCase();
+      if (!code) { $("t").textContent = "Em nhập mã học viên nhé."; return; }
+      $("t").textContent = "Đang xem…";
+      try {
+        const res = await fetch(URL_GAS, {
+          method: "POST",
+          body: JSON.stringify({ code, course: "nguphap5" })
+        });
+        const r = await res.json();
+        if (r.error) { $("t").textContent = r.error; return; }
+
+        const n = Number(r.days) || 0;
+        const levels = [
+          [0, "Trứng", 70],
+          [5, "Mới nở", 60],
+          [15, "Bé con", 90],
+          [30, "Trưởng thành", 130],
+          [50, "Vua", 160]
+        ];
+        let k = 0;
+        while (levels[k + 1] && n >= levels[k + 1][0]) k++;
+
+        const base = PET[code.replace(/\d/g, "")] || "🐾";
+        $("pet").style.fontSize = levels[k][2] + "px";
+        $("pet").textContent = k === 0 ? "🥚" : k === 1 ? "🐣" : k === 4 ? "👑" + base : base;
+        $("t").textContent =
+          r.name + ": " + levels[k][1] + " · " + n + " ngày học." +
+          (levels[k + 1] ? " Còn " + (levels[k + 1][0] - n) + " ngày nữa sẽ lớn!" : " Lớn nhất rồi!");
+      } catch (e) {
+        $("t").textContent = "Chưa kết nối được, em thử lại nhé.";
+      }
+    }
+
+    renderGrammarList();
+    $("b").onclick = loadPet;
+    $("c").addEventListener("keydown", e => { if (e.key === "Enter") loadPet(); });
+  </script>
+</body>
+</html>
