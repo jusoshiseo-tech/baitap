@@ -10,7 +10,7 @@
   <h1 style="margin:0 0 6px;font-size:28px">Thú cưng của em</h1>
   <p style="margin:0 0 16px;font-size:14px;opacity:.8">Ngữ pháp 5 · Hiện có 3 bài (lộ trình 50 bài)</p>
 
-  <input id="c" placeholder="Mã học viên" style="font:inherit;padding:8px 10px;width:58%;border:1px solid #b8c7e6;border-radius:8px">
+  <input id="c" placeholder="Mã HV (VD: MEO, THO...)" style="font:inherit;padding:8px 10px;width:58%;border:1px solid #b8c7e6;border-radius:8px">
   <button id="b" style="font:inherit;padding:8px 16px;border:0;border-radius:8px;background:#2b4c7e;color:#fff;cursor:pointer">Xem</button>
 
   <div id="pet" style="line-height:1.2;margin:24px 0"></div>
@@ -27,18 +27,17 @@
       window.SCRIPT_URL ||
       "https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec";
 
-    // Chỉ 7 con vật đầu cho 7 học viên
-    const PET = {
-      THO: "🐰",
-      MEO: "🐱",
-      CUN: "🐶",
-      GAUTRUC: "🐼",
-      KOALA: "🐨",
-      HAMSTER: "🐹",
-      CUU: "🐑"
+    // 7 học viên cố định theo bảng tab HocVien
+    const STUDENTS = {
+      MEO: { name: "THÚY AN", pet: "🐱" },
+      THO: { name: "TRANG ANH", pet: "🐰" },
+      CUU: { name: "ĐÔNG", pet: "🐑" },
+      SOC: { name: "LINH", pet: "🐿️" },
+      KOALA: { name: "LIÊN", pet: "🐨" },
+      GAU: { name: "NHƯ", pet: "🐻" },
+      NHIM: { name: "THÀNH", pet: "🦔" }
     };
 
-    // Cấu hình ngữ pháp: hiện tại có 3 bài, lộ trình tới 50
     const MAX_GRAMMAR = 50;
     const AVAILABLE_GRAMMAR = new Set([1, 2, 3]);
 
@@ -69,6 +68,10 @@
         const r = await res.json();
         if (r.error) { $("t").textContent = r.error; return; }
 
+        const info = STUDENTS[code] || STUDENTS[code.replace(/\d/g, "")] || {};
+        const name = r.name || info.name || code;
+        const base = r.pet || info.pet || "🐾";
+
         const n = Number(r.days) || 0;
         const levels = [
           [0, "Trứng", 70],
@@ -80,11 +83,10 @@
         let k = 0;
         while (levels[k + 1] && n >= levels[k + 1][0]) k++;
 
-        const base = PET[code.replace(/\d/g, "")] || "🐾";
         $("pet").style.fontSize = levels[k][2] + "px";
         $("pet").textContent = k === 0 ? "🥚" : k === 1 ? "🐣" : k === 4 ? "👑" + base : base;
         $("t").textContent =
-          r.name + ": " + levels[k][1] + " · " + n + " ngày học." +
+          name + ": " + levels[k][1] + " · " + n + " ngày học." +
           (levels[k + 1] ? " Còn " + (levels[k + 1][0] - n) + " ngày nữa sẽ lớn!" : " Lớn nhất rồi!");
       } catch (e) {
         $("t").textContent = "Chưa kết nối được, em thử lại nhé.";
