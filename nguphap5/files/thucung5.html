@@ -23,11 +23,11 @@
 
   <script>
     const URL_GAS =
+      (window.CONFIG && window.CONFIG.SCRIPT_URL) ||
       window.URL_GAS ||
       window.SCRIPT_URL ||
-      "https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec";
+      "";
 
-    // 7 học viên cố định theo bảng tab HocVien
     const STUDENTS = {
       MEO: { name: "THÚY AN", pet: "🐱" },
       THO: { name: "TRANG ANH", pet: "🐰" },
@@ -40,7 +40,6 @@
 
     const MAX_GRAMMAR = 50;
     const AVAILABLE_GRAMMAR = new Set([1, 2, 3]);
-
     const $ = id => document.getElementById(id);
 
     function renderGrammarList() {
@@ -48,7 +47,7 @@
       const items = [];
       for (let i = 1; i <= MAX_GRAMMAR; i++) {
         if (AVAILABLE_GRAMMAR.has(i)) {
-          items.push(`<a href="files/ngu-phap-${i}.html" style="padding:6px 4px;border-radius:6px;background:#e3eeff;color:#1b3b6f;text-decoration:none;font-weight:600">Bài ${i}</a>`);
+          items.push(`<a href="./ngu-phap-${i}.html" style="padding:6px 4px;border-radius:6px;background:#e3eeff;color:#1b3b6f;text-decoration:none;font-weight:600">Bài ${i}</a>`);
         } else {
           items.push(`<span style="padding:6px 4px;border-radius:6px;background:#f4f6fa;color:#9aa6bd" title="Sắp cập nhật">Bài ${i}</span>`);
         }
@@ -59,6 +58,8 @@
     async function loadPet() {
       const code = $("c").value.trim().toUpperCase();
       if (!code) { $("t").textContent = "Em nhập mã học viên nhé."; return; }
+      if (!URL_GAS) { $("t").textContent = "Chưa cấu hình SCRIPT_URL trong config.js."; return; }
+
       $("t").textContent = "Đang xem…";
       try {
         const res = await fetch(URL_GAS, {
