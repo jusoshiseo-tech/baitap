@@ -6,7 +6,7 @@
 <title>Tiếng Hàn 5 Phút</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#4a2a2f;--sub:#8a6a72;--pink:#ffd9e5;--pink-d:#e0708f;--mint:#d9f4e6;--mint-d:#4fa882}
+:root{--ink:#4a2a2f;--sub:#8a6a72;--pink:#ffd9e5;--pink-d:#e0708f;--mint:#d9f4e6;--mint-d:#4fa882;--pet:#fff0c8;--pet-d:#c88a1e}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Nunito","Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh;background:#fde4ee radial-gradient(#f9c9da 1.5px,transparent 1.5px) 0 0/22px 22px;padding:14px}
 .wrap{max-width:860px;margin:0 auto}
@@ -35,16 +35,17 @@ h2{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;font-size:
 .c3{background:linear-gradient(160deg,#eee8fd,#d8cdf6);border-color:#bfb0ec;color:#8068c8}
 .c4{background:linear-gradient(160deg,#fff4d9,#fde3a8);border-color:#ecc86f;color:#c58f1f}
 .lvc b,.lvc small{color:var(--ink)}
-/* thẻ từ vựng / ngữ pháp */
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:560px){.cards{grid-template-columns:1fr}.lvc{min-height:170px}}
+/* thẻ từ vựng / ngữ pháp / thú cưng */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}.lvc{min-height:170px}}
 .cat{border-radius:26px;padding:18px 20px 12px;min-height:200px;border:1.5px solid;text-decoration:none;color:var(--ink);position:relative;display:block;transition:transform .15s}
-.cat b{font-family:"Baloo 2",sans-serif;font-size:26px;display:block}
+.cat b{font-family:"Baloo 2",sans-serif;font-size:24px;display:block}
 .cat small{font-weight:700;color:var(--sub);font-size:14px}
-.cat .ic{font-size:72px;text-align:center;margin-top:12px}
-.cat .cnt{position:absolute;left:20px;bottom:14px;background:#fff;border-radius:14px;padding:3px 12px;font-size:13px;font-weight:700}
+.cat .ic{font-size:68px;text-align:center;margin-top:12px}
+.cat .cnt{position:absolute;left:20px;bottom:14px;background:#fff;border-radius:14px;padding:3px 12px;font-size:12px;font-weight:700}
 .cat.v{background:linear-gradient(160deg,#ffe3ec,#ffc9da);border-color:#f3a9c0;color:#e0708f}
 .cat.g{background:linear-gradient(160deg,#e6f8ee,#c8ecdb);border-color:#9fd6bb;color:#4fa882}
+.cat.p{background:linear-gradient(160deg,#fff6dc,#ffe3a3);border-color:#ecc86f;color:#c58f1f}
 .cat b,.cat small{color:var(--ink)}
 /* ô bài */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:14px}
@@ -75,11 +76,9 @@ h2{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;font-size:
 /* ============================================================
    THẦY/CÔ CHỈ CẦN SỬA PHẦN NÀY
    ============================================================ */
-// Ảnh banner (nếu có): ghi tên file ảnh đã upload cùng thư mục, ví dụ "banner.png". Để "" thì dùng banner chữ.
 const BANNER = "";
-const TONG = 50;   // số bài mỗi mục
+const TONG = 50;
 
-// Bốn cấp độ. "img" (tuỳ chọn): tên file ảnh minh hoạ cho thẻ, ví dụ "sach.png". Để "" thì dùng biểu tượng.
 const CAP = [
   {id:"so1",    ten:"Sơ cấp 1",    han:"초급 1", cls:"c1", icon:"📚", img:""},
   {id:"so2",    ten:"Sơ cấp 2",    han:"초급 2", cls:"c2", icon:"📝", img:""},
@@ -87,8 +86,6 @@ const CAP = [
   {id:"trung4", ten:"Trung cấp 4", han:"중급 4", cls:"c4", icon:"🎯", img:""}
 ];
 
-// Danh sách bài của từng cấp.  Cú pháp:   số bài: "tên-file.html",
-// Bài nào chưa có thì không cần ghi, web sẽ hiện "Sắp có".
 const BAI = {
   so1:    { tuvung:{}, nguphap:{} },
   so2:    { tuvung:{}, nguphap:{} },
@@ -98,13 +95,11 @@ const BAI = {
       1: "tu-vung-bai-1.html",
       2: "tu-vung-bai-2.html",
       3: "tu-vung-bai-3.html",
-      // 4: "tu-vung-bai-4.html",
     },
     nguphap: {
       1: "ngu-phap-1.html",
       2: "ngu-phap-2.html",
       3: "ngu-phap-3.html",
-      // 4: "ngu-phap-4.html",
     }
   }
 };
@@ -135,11 +130,14 @@ function trangChu(){
 
 function trangCap(id){
   const c = tim(id);
+  const petCard = id === "trung4"
+    ? '<a class="cat p" href="./thucung5.html"><b>Thú cưng</b><small>펫 · 7 bạn</small><span class="go">›</span><div class="ic">🐾</div><span class="cnt">Tra cứu & chuyên cần</span></a>'
+    : '';
   view.innerHTML = '<a class="back" href="#">‹ Chọn cấp độ</a><h2>'+c.ten+' · '+c.han+'</h2><p class="sub">Chọn mục bạn muốn học.</p><div class="cards">' +
     Object.keys(MUC).map(k => {
       const m = MUC[k];
       return '<a class="cat '+m.cls+'" href="#'+id+'/'+k+'"><b>'+m.ten+'</b><small>'+m.han+'</small><span class="go">›</span><div class="ic">'+m.icon+'</div><span class="cnt">Đã có '+dem(id,k)+'/'+TONG+' '+m.nhan.toLowerCase()+'</span></a>';
-    }).join("") + '</div>';
+    }).join("") + petCard + '</div>';
 }
 
 function danhSach(id,k){
