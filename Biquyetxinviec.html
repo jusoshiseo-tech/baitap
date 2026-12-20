@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Bậc Thang Viết Văn Hàn – Việt: 취업에 성공한 사람들의 비결</title>
+<meta name="claude:search" content="Trang luyện viết tiếng Hàn dạng bậc thang cho lớp học: người học viết dần từ từ vựng đến cụm từ rồi câu hoàn chỉnh, dựa trên bài đọc về bí quyết xin việc (취업에 성공한 사람들의 비결). Có chế độ trình chiếu để gõ trên máy, gõ đúng mới mở khóa nấc tiếp theo, và chế độ phiếu in để viết trên giấy. Giống trò leo thang, bài tập mở rộng câu 문장 확장.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF0F6;--bgg:linear-gradient(135deg,#FFE3EF 0%,#FFF0F7 50%,#F0E4FF 100%);--card:#fff;--ink:#3B1F4A;--mut:#7A5A8A;--line:#F8C6DC;--acc:#D6247A;--acc2:#8E4FE0;--onacc:#fff;--ok:#1E8E5A;--okbg:#E4F8EE;--bad:#C62C54;--sel:#FFE3EE;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1730;--bgg:linear-gradient(135deg,#2A1730,#3A1F45);--card:#3A2144;--ink:#FBEAF3;--mut:#D2B2C8;--line:#6B3D6E;--acc:#FF7BB0;--acc2:#B98BFF;--onacc:#2A1730;--ok:#7BE3A8;--okbg:#1F4A38;--bad:#FF9AAE;--sel:#4D2A55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2A1730;--bgg:linear-gradient(135deg,#2A1730,#3A1F45);--card:#3A2144;--ink:#FBEAF3;--mut:#D2B2C8;--line:#6B3D6E;--acc:#FF7BB0;--acc2:#B98BFF;--onacc:#2A1730;--ok:#7BE3A8;--okbg:#1F4A38;--bad:#FF9AAE;--sel:#4D2A55;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);background-image:var(--bgg);background-attachment:fixed;color:var(--ink);font:17px/1.6 'Nunito','Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.chip{display:inline-block;background:var(--sel);color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.06em;border:2px solid var(--line);border-radius:999px;padding:3px 14px;margin-bottom:8px}
+h1{font-family:'Fredoka','Nunito','Noto Sans KR',sans-serif;font-weight:600;font-size:clamp(24px,3.6vw,36px);line-height:1.2;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;box-shadow:0 3px 0 var(--line)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+button[aria-pressed="true"],button.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:var(--onacc);box-shadow:0 4px 0 rgba(120,30,90,.4)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(214,36,122,.1)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pills button{min-width:44px}
+.pills .dn{border-color:var(--ok)}
+.stairs{display:flex;flex-direction:column-reverse;gap:12px}
+.rung{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 18px;margin-left:calc(var(--n)*26px);box-shadow:0 6px 18px rgba(214,36,122,.1)}
+.rung .lb{font-size:14px;color:var(--mut);font-weight:700}
+.rung.done{background:var(--okbg);border-color:var(--ok)}
+.rung.lock{opacity:.65}
+.cur{border-color:var(--acc);box-shadow:0 0 0 4px var(--sel),0 6px 18px rgba(214,36,122,.18)}
+.ko{font-size:clamp(22px,3.2vw,36px);line-height:1.4;font-weight:500;margin:2px 0}
+.vi{color:var(--mut)}
+.cur .vi{font-size:clamp(17px,2.2vw,22px);color:var(--ink);font-weight:600}
+input[type=text]{width:100%;font:inherit;font-size:clamp(22px,3vw,32px);padding:10px 16px;margin:10px 0;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.msg{min-height:1.6em;font-weight:700}
+.msg.bad{color:var(--bad)}
+.hp{background:var(--sel);border-radius:14px;padding:10px 14px;margin:8px 0;font-size:16px}
+.hp div+div{margin-top:4px}
+.df{background:var(--card);border:2px dashed var(--bad);border-radius:14px;padding:10px 14px;margin-top:6px;font-weight:400;color:var(--ink)}
+.df .k{font-size:14px;color:var(--mut)}
+.df .t{font-size:clamp(18px,2.4vw,26px);line-height:1.5;margin-bottom:6px}
+.miss{color:var(--bad);font-weight:700;text-decoration:underline}
+.okc{color:var(--ok)}
+.xt{color:var(--bad);text-decoration:line-through}
+.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+.top{background:linear-gradient(135deg,var(--sel),var(--card));border:2px dashed var(--acc);border-radius:20px;padding:16px 18px;text-align:center;font-weight:700;font-size:20px;margin-top:10px}
+.sheet{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px 28px;box-shadow:0 6px 18px rgba(214,36,122,.1)}
+.sheet h2{font-family:'Fredoka','Nunito','Noto Sans KR',sans-serif;font-size:22px;margin:4px 0}
+.pl{margin-top:22px;break-inside:avoid}
+.pl h3{margin:0 0 6px;font-size:18px;color:var(--acc)}
+.pr{margin-left:calc(var(--n)*22px);margin-bottom:10px}
+.pr b{font-size:14px;color:var(--mut)}
+.wl{border-bottom:1.5px solid var(--ink);height:36px}
+.wl.two{height:72px;background:linear-gradient(var(--card) 0 35px,var(--ink) 35px 36.5px,var(--card) 36.5px) 0 0/100% 36px}
+.ans{display:none;color:var(--ok);font-weight:600}
+body.sa .ans{display:block}
+.gh{display:none;font-size:14px;color:var(--mut)}
+body.gh .gh{display:block}
+.nm{display:flex;justify-content:space-between;gap:12px;color:var(--mut);border-bottom:2px dashed var(--line);padding-bottom:6px}
+@media print{
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--bgg:linear-gradient(#fff,#fff);--card:#fff;--ink:#000;--mut:#444;--line:#999;--acc:#000;--ok:#000}
+.noprint,body::before{display:none!important}
+.sheet{border:0;padding:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="chip">🌸 CANDY LADDER WRITING</div>
+<h1>Bậc Thang Viết Văn Hàn – Việt 🍭</h1>
+<p class="sub">Bài đọc: 취업에 성공한 사람들의 비결 · Bí quyết của những người xin việc thành công</p>
+<div class="bar noprint" role="group" aria-label="Chế độ">
+<button id="bLive" aria-pressed="true">🖥️ Trên máy (trình chiếu)</button>
+<button id="bPaper" aria-pressed="false">📝 Trên giấy (phiếu in)</button>
+</div>
+<details class="noprint"><summary>Xem bài đọc</summary>
+<p>회사에서 새로운 사람을 뽑을 때 어떤 지원자를 선호할까요? 친한 선배도 잘 가르쳐 주지 않는 비결을 소개합니다.</p>
+<p>먼저, 회사에 지원할 때는 접수를 시작한 뒤 2~3일 안에 지원서를 제출하는 것이 좋습니다. 지원한 회사에 관심이 많은 사람이라는 인상을 주기 때문입니다. 면접관은 지원자의 서류에서 ‘일과 관련된 경험이 있는지’를 가장 중요하게 본다고 합니다. 그래서 작은 경험이더라도 일과 관련된 것이라면 적는 것이 좋습니다. 그리고 이건 사람들이 잘 모르는데 면접관은 지원할 때 제출한 지원서를 보면서 면접을 진행합니다. 그래서 지원서를 작성할 때 맞춤법에 맞게 글을 써야 합니다. 또한 면접에서는 지원자의 인상을 중요하게 생각한다고 합니다. 그러니까 다음부터 면접에서 대답할 때는 큰 목소리로 밝게 대답해 보세요. 면접관들에게 분명 좋은 인상을 줄 수 있을 겁니다.</p>
+</details>
+<section id="live">
+<div class="pills" id="pills"></div>
+<div class="stairs" id="stairs"></div>
+</section>
+<section id="paper" hidden>
+<div class="bar noprint">
+<label><input type="checkbox" id="sa"> Hiện đáp án (bản của cô)</label>
+<label><input type="checkbox" id="gh"> Hiện gợi ý trên phiếu</label>
+<button class="pri" onclick="window.print()">🖨️ In phiếu</button><span class="vi">Hoặc nhấn Ctrl + P (chọn "Lưu dưới dạng PDF" nếu muốn lưu file).</span>
+</div>
+<div class="sheet">
+<div class="nm"><span>Họ tên: ……………………</span><span>Lớp: ………</span><span>Ngày: ………</span></div>
+<h2>Bậc thang viết văn · 취업에 성공한 사람들의 비결</h2>
+<p class="vi">Xem gợi ý tiếng Việt rồi viết tiếng Hàn. Mỗi nấc dài hơn nấc trước, nấc cuối là câu hoàn chỉnh. Dùng đuôi câu văn viết (-다), ví dụ 좋다, 한다.</p>
+<div id="sheets"></div>
+</div>
+</section>
+</main>
+<script>
+const L=[
+[['지원자','ứng viên'],['어떤 지원자를 선호할까?','ứng viên như thế nào được ưa thích (câu tự hỏi)'],['새로운 사람을 뽑을 때 어떤 지원자를 선호할까?','khi tuyển người mới thì ưa thích ứng viên như thế nào'],['회사에서 새로운 사람을 뽑을 때 어떤 지원자를 선호할까?','Khi công ty tuyển người mới thì ưa thích ứng viên như thế nào?']],
+[['비결','bí quyết'],['비결을 소개한다','giới thiệu bí quyết'],['잘 가르쳐 주지 않는 비결을 소개한다','giới thiệu bí quyết mà người ta không chỉ kỹ cho'],['친한 선배도 잘 가르쳐 주지 않는 비결을 소개한다.','Giới thiệu bí quyết mà ngay cả đàn anh thân thiết cũng không chỉ kỹ cho.']],
+[['지원서','hồ sơ xin việc (đơn ứng tuyển)'],['지원서를 제출하는 것이 좋다','nên nộp hồ sơ'],['2~3일 안에 지원서를 제출하는 것이 좋다','nên nộp hồ sơ trong vòng 2–3 ngày'],['회사에 지원할 때는 접수를 시작한 뒤 2~3일 안에 지원서를 제출하는 것이 좋다.','Khi ứng tuyển vào công ty, nên nộp hồ sơ trong vòng 2–3 ngày sau khi bắt đầu nhận hồ sơ.']],
+[['인상','ấn tượng'],['인상을 주기 때문이다','vì gây ấn tượng'],['관심이 많은 사람이라는 인상을 주기 때문이다','vì gây ấn tượng là người rất quan tâm'],['지원한 회사에 관심이 많은 사람이라는 인상을 주기 때문이다.','Vì tạo ấn tượng là người quan tâm nhiều đến công ty mình ứng tuyển.']],
+[['서류','hồ sơ, giấy tờ'],['일과 관련된 경험이 있는지','có kinh nghiệm liên quan đến công việc hay không'],['일과 관련된 경험이 있는지를 가장 중요하게 본다고 한다','nghe nói xem trọng nhất việc có kinh nghiệm liên quan đến công việc hay không'],['면접관은 지원자의 서류에서 ‘일과 관련된 경험이 있는지’를 가장 중요하게 본다고 한다.','Nghe nói trong hồ sơ của ứng viên, người phỏng vấn coi trọng nhất việc có kinh nghiệm liên quan đến công việc hay không.']],
+[['경험','kinh nghiệm'],['작은 경험이더라도','dù là kinh nghiệm nhỏ'],['작은 경험이더라도 일과 관련된 것이라면 적는 것이 좋다','dù là kinh nghiệm nhỏ, nếu liên quan đến công việc thì nên viết vào'],['그래서 작은 경험이더라도 일과 관련된 것이라면 적는 것이 좋다.','Vì vậy, dù là kinh nghiệm nhỏ, nếu liên quan đến công việc thì nên viết vào.']],
+[['면접','phỏng vấn'],['지원서를 보면서 면접을 진행한다','vừa xem hồ sơ vừa tiến hành phỏng vấn'],['면접관은 지원할 때 제출한 지원서를 보면서 면접을 진행한다','người phỏng vấn vừa xem hồ sơ đã nộp lúc ứng tuyển vừa tiến hành phỏng vấn'],['그리고 이것은 사람들이 잘 모르는데 면접관은 지원할 때 제출한 지원서를 보면서 면접을 진행한다.','Và điều này mọi người ít biết: người phỏng vấn vừa xem hồ sơ đã nộp lúc ứng tuyển vừa tiến hành phỏng vấn.']],
+[['맞춤법','quy tắc chính tả'],['맞춤법에 맞게 글을 써야 한다','phải viết đúng chính tả'],['지원서를 작성할 때 맞춤법에 맞게 글을 써야 한다','khi viết hồ sơ phải viết đúng chính tả'],['그래서 지원서를 작성할 때 맞춤법에 맞게 글을 써야 한다.','Vì vậy, khi viết hồ sơ, phải viết đúng chính tả.']],
+[['인상','ấn tượng'],['인상을 중요하게 생각한다','coi trọng ấn tượng'],['지원자의 인상을 중요하게 생각한다고 한다','nghe nói coi trọng ấn tượng của ứng viên'],['또한 면접에서는 지원자의 인상을 중요하게 생각한다고 한다.','Ngoài ra, nghe nói trong phỏng vấn người ta cũng coi trọng ấn tượng của ứng viên.']],
+[['대답','câu trả lời, sự trả lời'],['큰 목소리로 밝게 대답해 보는 것이 좋다','nên thử trả lời bằng giọng to, tươi sáng'],['면접에서 대답할 때는 큰 목소리로 밝게 대답해 보는 것이 좋다','khi trả lời trong buổi phỏng vấn, nên thử trả lời bằng giọng to, tươi sáng'],['따라서 다음부터 면접에서 대답할 때는 큰 목소리로 밝게 대답해 보는 것이 좋다.','Vì vậy từ lần sau, khi trả lời phỏng vấn, nên thử trả lời bằng giọng to và tươi sáng.']],
+[['면접관','người phỏng vấn'],['좋은 인상을 줄 수 있을 것이다','sẽ có thể gây ấn tượng tốt'],['분명 좋은 인상을 줄 수 있을 것이다','chắc chắn sẽ gây được ấn tượng tốt'],['면접관들에게 분명 좋은 인상을 줄 수 있을 것이다.','Chắc chắn bạn sẽ gây được ấn tượng tốt với những người phỏng vấn.']]
+];
+const G=[
+[null,['어떤: nào, 선호하다: ưa thích, V-(으)ㄹ까?: câu tự hỏi trong văn viết, ?: nhớ thêm dấu hỏi cuối câu'],['새롭다 → 새로운: mới, 사람: người, 뽑다: tuyển, chọn, V-(으)ㄹ 때: khi, ?: nhớ thêm dấu hỏi cuối câu'],['회사에서: ở công ty (N에서: chủ thể là tổ chức), ?: nhớ thêm dấu hỏi cuối câu']],
+[null,['소개하다: giới thiệu, V-ㄴ/는다: đuôi câu văn viết'],['가르치다: dạy, chỉ, 잘: kỹ, V-아/어 주다: làm cho (ai đó), V-지 않다: không, V-는 N: định ngữ hiện tại'],['친하다: thân, 선배: đàn anh, tiền bối, N도: ngay cả N']],
+[null,['제출하다: nộp, V-는 것이 좋다: nên'],['2~3일: 2–3 ngày, 안에: trong vòng'],['회사에 지원하다: ứng tuyển vào công ty, 접수: nhận hồ sơ, 시작하다: bắt đầu, V-(으)ㄴ 뒤: sau khi, V-(으)ㄹ 때는: khi']],
+[null,['인상을 주다: gây ấn tượng, V-기 때문이다: là vì'],['관심이 많다: quan tâm nhiều, 사람: người, N(이)라는 인상: ấn tượng rằng là N'],['지원하다: ứng tuyển, 회사: công ty, V-(으)ㄴ N: định ngữ quá khứ (지원한 회사)']],
+[null,['일과 관련된 N: N liên quan đến công việc, 경험이 있다: có kinh nghiệm, V-는지: … hay không'],['가장: nhất, 중요하게: một cách quan trọng, 보다: xem, coi, V-ㄴ/는다고 한다: nghe nói …'],['면접관: người phỏng vấn, 지원자: ứng viên, N의 N: … của …, N에서: trong (서류에서: trong hồ sơ)']],
+[null,['작다: nhỏ, N(이)더라도: dù là N, A-(으)ㄴ N: 작은 경험'],['일과 관련되다: liên quan đến công việc, N(이)라면: nếu là N, 적다: viết, ghi, V-는 것이 좋다: nên'],['그래서: vì vậy']],
+[null,['지원서: hồ sơ, 보다: xem, 진행하다: tiến hành, V-(으)면서: vừa … vừa …'],['면접관: người phỏng vấn, 지원하다: ứng tuyển, 제출하다: nộp, V-(으)ㄹ 때: khi, V-(으)ㄴ N: 제출한 지원서 (hồ sơ đã nộp)'],['그리고: và, 이것: điều này, 잘 모르다: ít biết, V-는데: nêu bối cảnh']],
+[null,['글: bài viết, chữ, 쓰다: viết, N에 맞게: đúng với N, V-아/어야 하다: phải'],['지원서: hồ sơ, 작성하다: soạn, viết, V-(으)ㄹ 때: khi'],['그래서: vì vậy']],
+[null,['중요하게: một cách quan trọng, 생각하다: nghĩ, 중요하게 생각하다: coi trọng, V-ㄴ/는다: đuôi câu văn viết'],['지원자: ứng viên, N의 N: … của …, V-ㄴ/는다고 한다: nghe nói …'],['또한: ngoài ra, 면접에서는: trong phỏng vấn (는: nhấn mạnh chủ đề)']],
+[null,['크다: to, 목소리: giọng, N(으)로: bằng, 밝게: một cách tươi sáng, 대답하다: trả lời, V-아/어 보다: thử, V-는 것이 좋다: nên'],['면접: phỏng vấn, N에서: ở, V-(으)ㄹ 때는: khi'],['따라서: vì vậy (văn viết), 다음부터: từ lần sau']],
+[null,['인상: ấn tượng, 좋다: tốt, 주다: cho, gây, V-(으)ㄹ 수 있다: có thể, V-(으)ㄹ 것이다: sẽ, chắc là'],['분명: chắc chắn'],['면접관들: những người phỏng vấn, N에게: đối với']]
+];
+const $=s=>document.querySelector(s);
+const SR=/[\s.,?!~\-'"‘’“”]/g;
+const norm=s=>s.normalize('NFC').replace(SR,'');
+const esc=c=>c==='<'?'&lt;':c==='&'?'&amp;':c;
+function lcs(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);const fa=Array(n).fill(0),fb=Array(m).fill(0);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){fa[i]=fb[j]=1;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}return[fa,fb]}
+function diff(t,a){
+const [fa,fb]=lcs(Array.from(norm(a)),Array.from(norm(t)));
+const ren=(s,f,cl)=>{let k=0;return Array.from(s.normalize('NFC')).map(c=>c.replace(SR,'')===''?esc(c):`<span class="${f[k++]?'okc':cl}">${esc(c)}</span>`).join('')};
+const miss=[];let run='',kk=0;
+for(const c of Array.from(a)){if(c.replace(SR,'')===''){if(run)run+=c}else if(fa[kk++]){if(run.trim())miss.push(run.trim());run=''}else run+=c}
+if(run.trim())miss.push(run.trim());
+return `<div class="df"><div class="k">Chưa đúng rồi, sửa chút xíu nha 🌷 Câu bạn gõ (gạch ngang = thừa hoặc sai):</div><div class="t">${ren(t,fb,'xt')}</div><div class="k">Đáp án (đỏ gạch chân = còn thiếu):</div><div class="t">${ren(a,fa,'miss')}</div>${miss.length?'<div>Còn thiếu: '+miss.map(x=>`<b class="miss">${x}</b>`).join(' · ')+'</div>':'<div>Đủ ý rồi, chỉ cần bỏ phần thừa hoặc sai (gạch ngang).</div>'}</div>`}
+function hintHTML(i,r){const a=L[i][r][0];if(r===0)return `<div>📘 Loại từ: danh từ · ${Array.from(a).length} âm tiết</div><div>✏️ Bắt đầu bằng: <b>${a[0]}</b>…</div>`;const g=G[i][r];return `<div>🧩 Gợi ý: ${g[0]}</div><div>✍️ Đuôi câu: dùng văn viết (-다), không dùng -습니다</div><div>✏️ Bắt đầu bằng: <b>${a.slice(0,4)}</b>…</div>`}
+let cur=0;const prog=L.map(()=>0);
+function pills(){$('#pills').innerHTML=L.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===cur}" class="${prog[i]===4?'dn':''}" aria-label="Câu ${i+1}">${prog[i]===4?'✓ ':''}Câu ${i+1}</button>`).join('')}
+function stairs(msg,bad){
+const p=prog[cur],r=L[cur];
+$('#stairs').innerHTML=r.map((x,n)=>{
+const lb=`<div class="lb">${n<p?'💖':'🍬'} Nấc ${n+1}/4 · ${n===0?'Từ vựng':n===3?'Câu hoàn chỉnh':'Cụm từ, mở rộng dần'}</div>`;
+if(n<p)return `<div class="rung done" style="--n:${n}">${lb}<div class="ko">${x[0]}</div><div class="vi">${x[1]}</div></div>`;
+if(n>p)return `<div class="rung lock" style="--n:${n}"><div class="lb">🔒 Nấc ${n+1}/4 · chưa mở</div></div>`;
+return `<div class="rung cur" style="--n:${n}">${lb}<div class="vi">${x[1]}</div><input type="text" id="in" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gõ tiếng Hàn"><div class="row"><button class="pri" id="ck">✨ Kiểm tra</button><button id="hn" aria-expanded="false">💡 Gợi ý (từ và ngữ pháp)</button><button id="sh">🔍 Hiện đáp án</button></div><div class="hp" id="hp" hidden>${hintHTML(cur,n)}</div><div class="msg ${bad?'bad':''}" id="ms" aria-live="polite">${msg||''}</div></div>`}).join('')+(p===4?`<div class="top" style="--n:4">🍭 Bạn giỏi quá trời luôn! Đã leo hết bậc thang kẹo ngọt rồi nè ✨ <div class="row" style="justify-content:center;margin-top:8px">${cur<L.length-1?'<button class="pri" id="nx">Câu tiếp theo 🎀</button>':''}<button id="rs">↺ Làm lại câu này</button></div></div>`:'');
+const i=$('#in');if(i){i.focus();i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)check()};
+$('#ck').onclick=check;
+$('#hn').onclick=e=>{const h=$('#hp');h.hidden=!h.hidden;e.currentTarget.setAttribute('aria-expanded',!h.hidden);i.focus()};
+$('#sh').onclick=()=>{i.value=L[cur][p][0];i.focus()}}
+const nx=$('#nx');if(nx)nx.onclick=()=>go(cur+1);
+const rs=$('#rs');if(rs)rs.onclick=()=>{prog[cur]=0;pills();stairs()}}
+function check(){
+const i=$('#in'),a=L[cur][prog[cur]][0];
+if(norm(i.value)===norm(a)){prog[cur]++;pills();stairs(prog[cur]<4?'Đúng rồi nè, giỏi quá! Lên nấc tiếp theo thôi 💖':'')}
+else{i.classList.add('shake');setTimeout(()=>i.classList.remove('shake'),350);const m=$('#ms');m.className='msg bad';m.innerHTML=i.value.trim()?diff(i.value,a):'Gõ thử trước đã nha 🌷 Cần thì bấm Gợi ý.';i.focus()}}
+function go(i){cur=i;pills();stairs()}
+$('#pills').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+function sheets(){$('#sheets').innerHTML=L.map((r,k)=>`<div class="pl"><h3>Câu ${k+1}</h3>`+r.map((x,n)=>`<div class="pr" style="--n:${n}"><b>Nấc ${n+1}</b> · ${x[1]}<div class="wl ${n===3?'two':''}"></div><div class="ans">${x[0]}</div><div class="gh">${n?'Gợi ý: '+G[k][n][0]:'Danh từ · '+Array.from(x[0]).length+' âm tiết · bắt đầu bằng '+x[0][0]}</div></div>`).join('')+'</div>').join('')}
+function mode(m){const l=m==='live';$('#live').hidden=!l;$('#paper').hidden=l;$('#bLive').setAttribute('aria-pressed',l);$('#bPaper').setAttribute('aria-pressed',!l)}
+$('#bLive').onclick=()=>mode('live');$('#bPaper').onclick=()=>mode('paper');
+$('#sa').onchange=e=>document.body.classList.toggle('sa',e.target.checked);
+$('#gh').onchange=e=>document.body.classList.toggle('gh',e.target.checked);
+sheets();go(0);
+</script>
+</body>
+</html>
