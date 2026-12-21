@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kiemtratuvung3</title>
+<meta name="claude:search" content="Bài kiểm tra trắc nghiệm từ vựng tiếng Hàn theo bài đọc 빵의 역사. Người học chọn nghĩa tiếng Việt, mỗi từ 13 giây, tông màu hồng.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#ffe4ee;--card:#fff;--ink:#5a1736;--pink:#d6336c;--line:#f5b5cd;--ok:#d3f2dd;--no:#ffd6d6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a0f1b;--card:#3d1828;--ink:#ffe4ee;--line:#7a3553;--ok:#1f5a37;--no:#77262f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a0f1b;--card:#3d1828;--ink:#ffe4ee;--line:#7a3553;--ok:#1f5a37;--no:#77262f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;display:flex;justify-content:center;padding:20px}
+main{width:100%;max-width:520px;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:24px;text-align:center;align-self:flex-start}
+h1{margin:8px 0;font-size:2rem}
+.word{font-size:2.6rem;font-weight:700;margin:24px 0;word-break:keep-all}
+button{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;width:100%;margin:6px 0;cursor:pointer;font-size:1.1rem}
+button.main{background:var(--pink);border-color:var(--pink);color:#fff;font-weight:700}
+button.ok{background:var(--ok)}button.no{background:var(--no)}
+button:focus-visible{outline:3px solid var(--pink)}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--pink)}
+.row{display:flex;justify-content:space-between;font-weight:700}
+li{text-align:left;margin:6px 0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const W="빼놓다|bỏ qua, loại ra;대체하다|thay thế;화폐|tiền tệ;정제하다|tinh chế;비참하다|bi thảm;투쟁|sự đấu tranh;굶주리다|chịu đói;반영하다|phản ánh;비로소|mãi đến lúc đó mới;극적이다|kịch tính".split(";").map(x=>x.split("|"));
+const T=13,app=document.getElementById("app");
+let list,i,score,wrong,timer;
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function el(tag,text,cls,parent=app){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function home(){app.textContent="";el("h1","Kiểm tra từ vựng 🍞");el("p","빵의 역사: "+W.length+" từ, mỗi từ "+T+" giây. Chọn nghĩa tiếng Việt đúng.");el("button","Bắt đầu","main").onclick=()=>start(W)}
+function start(words){list=mix(words);i=0;score=0;wrong=[];ask()}
+function ask(){
+  app.textContent="";const [ko,vi]=list[i];
+  const top=el("div","","row");el("span","Câu "+(i+1)+"/"+list.length,"",top);const clock=el("span",T+" giây","",top);
+  const fill=el("i","","",el("div","","bar"));fill.style.width="100%";
+  el("div",ko,"word").lang="ko";
+  const opts=mix([vi,...mix(W.filter(w=>w[1]!==vi)).slice(0,3).map(w=>w[1])]);
+  const btns=opts.map(o=>{const b=el("button",o);b.onclick=()=>done(b);return b});
+  const end=Date.now()+T*1000;
+  timer=setInterval(()=>{const left=Math.max(0,end-Date.now());clock.textContent=Math.ceil(left/1000)+" giây";fill.style.width=left/(T*10)+"%";if(!left)done(null)},100);
+  function done(b){
+    clearInterval(timer);
+    btns.forEach(x=>{x.disabled=true;if(x.textContent===vi){x.className="ok";x.textContent="✓ "+vi}});
+    if(b&&b.className==="ok")score++;else{wrong.push(list[i]);if(b){b.className="no";b.textContent="✗ "+b.textContent}else clock.textContent="Hết giờ"}
+    el("button",i+1<list.length?"Câu tiếp theo":"Xem kết quả","main").onclick=()=>{++i<list.length?ask():result()};
+  }
+}
+function result(){
+  app.textContent="";el("h1","Kết quả 🎀");el("div",score+"/"+list.length,"word");
+  if(wrong.length){el("p","Các từ cần ôn lại:");const ul=el("ul","");wrong.forEach(w=>el("li",w[0]+": "+w[1],"",ul));const again=[...wrong];el("button","Làm lại các từ sai","main").onclick=()=>start(again)}
+  else el("p","Bạn trả lời đúng tất cả. 잘했어요!");
+  el("button","Làm lại từ đầu").onclick=home;
+}
+home();
+</script>
+</body>
+</html>
