@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 3 Viết: 사무실 밖 근무</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* =====================================================================
+         1. BẢNG MÀU PASTEL DỄ THƯƠNG & PHONG CÁCH CANDY SAGA
+         ===================================================================== */
+      :root {
+        --bg-cream: #fff9fb;
+        --bg-lav: #f6f2ff;
+        --ink-main: #2d1b4e;
+        --ink-sub: #6b5b8c;
+        --pink-candy: #ff6b9d;
+        --pink-deep: #e11d63;
+        --purple-candy: #9b6bff;
+        --mint-candy: #2ec4b6;
+        --sun-candy: #ffb703;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", "Noto Sans KR", sans-serif;
+        color: var(--ink-main);
+        background:
+          radial-gradient(circle at 12% 10%, rgba(255, 182, 213, 0.42), transparent 36%),
+          radial-gradient(circle at 88% 14%, rgba(196, 181, 253, 0.42), transparent 38%),
+          radial-gradient(circle at 50% 92%, rgba(167, 243, 208, 0.34), transparent 42%),
+          linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-lav) 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .font-candy {
+        font-family: "Fredoka", "Inter", sans-serif;
+      }
+
+      .kr-text {
+        font-family: "Noto Sans KR", "Inter", sans-serif;
+      }
+
+      /* Thẻ bo tròn kiểu kẹo dẻo pastel */
+      .candy-card {
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border: 2px solid #f5d0fe;
+        border-radius: 26px;
+        box-shadow: 0 10px 26px rgba(155, 107, 255, 0.12);
+      }
+
+      /* Nút bấm 3D nổi kiểu game mobile */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border-radius: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(3px);
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .btn-candy {
+        color: #ffffff;
+        background: linear-gradient(135deg, #ff7eb3 0%, #ff5c8a 55%, #b565ff 100%);
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 5px 0 #c02668, 0 10px 18px rgba(255, 92, 138, 0.28);
+      }
+
+      .btn-candy:active:not(:disabled) {
+        box-shadow: 0 2px 0 #c02668, 0 4px 10px rgba(255, 92, 138, 0.2);
+      }
+
+      .btn-mint {
+        color: #ffffff;
+        background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+        border: 2px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 5px 0 #047857, 0 8px 16px rgba(16, 185, 129, 0.25);
+      }
+
+      .btn-soft {
+        color: var(--ink-main);
+        background: #ffffff;
+        border: 2px solid #e9d5ff;
+        box-shadow: 0 4px 0 #ddd6fe;
+      }
+
+      .btn-soft:hover:not(:disabled) {
+        background: #fdf4ff;
+      }
+
+      /* Thanh chọn Bậc (Stage Tabs) */
+      .stage-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+        border: 2px solid #e9d5ff;
+        background: #ffffff;
+        color: var(--ink-sub);
+        box-shadow: 0 3px 0 #e9d5ff;
+        transition: all 0.15s ease;
+      }
+
+      .stage-pill.active {
+        color: #ffffff;
+        background: linear-gradient(135deg, #ff6b9d, #9b6bff);
+        border-color: #ffffff;
+        box-shadow: 0 4px 0 #7e22ce;
+        transform: translateY(-1px);
+      }
+
+      /* Bản đồ đường đi uốn lượn Candy Crush */
+      .saga-path-wrap {
+        position: relative;
+        background: linear-gradient(180deg, #fff5fa 0%, #f5f0ff 55%, #ecfdf5 100%);
+        border: 2px solid #fbcfe8;
+        border-radius: 24px;
+        padding: 18px 14px;
+        overflow: hidden;
+      }
+
+      .saga-node-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 8px 0;
+        position: relative;
+        z-index: 2;
+      }
+
+      .saga-node-row.zig-left {
+        transform: translateX(-34px);
+      }
+
+      .saga-node-row.zig-right {
+        transform: translateX(34px);
+      }
+
+      .saga-node-row.zig-center {
+        transform: translateX(0);
+      }
+
+      .candy-node {
+        width: 54px;
+        height: 54px;
+        border-radius: 999px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 12px;
+        border: 3px solid #ffffff;
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+        position: relative;
+      }
+
+      .candy-node.done {
+        background: linear-gradient(135deg, #34d399, #10b981);
+        color: #ffffff;
+        box-shadow: 0 5px 0 #047857;
+      }
+
+      .candy-node.current {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, #ff7eb3, #ff4d8d);
+        color: #ffffff;
+        box-shadow: 0 6px 0 #be185d, 0 0 0 5px rgba(255, 126, 179, 0.32);
+        animation: bounceNode 1.6s infinite ease-in-out;
+      }
+
+      .candy-node.unlocked {
+        background: linear-gradient(135deg, #c084fc, #8b5cf6);
+        color: #ffffff;
+        box-shadow: 0 5px 0 #5b21b6;
+      }
+
+      .candy-node.locked {
+        background: #e5e7eb;
+        color: #9ca3af;
+        border-color: #f3f4f6;
+        box-shadow: 0 4px 0 #cbd5e1;
+        cursor: not-allowed;
+      }
+
+      @keyframes bounceNode {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-4px) scale(1.04);
+        }
+      }
+
+      .node-connector {
+        width: 4px;
+        height: 16px;
+        margin: -4px auto;
+        border-radius: 999px;
+        background: repeating-linear-gradient(
+          to bottom,
+          #f472b6 0px,
+          #f472b6 5px,
+          transparent 5px,
+          transparent 9px
+        );
+        opacity: 0.65;
+      }
+
+      /* Highlight từ/ý mới trên câu tiếng Việt */
+      mark.hl-new {
+        background: linear-gradient(120deg, #fef08a 0%, #fbcfe8 100%);
+        color: #831843;
+        font-weight: 800;
+        padding: 1px 6px;
+        border-radius: 8px;
+      }
+
+      .prev-box {
+        background: #fdf2f8;
+        border: 1.5px dashed #f9a8d4;
+        border-radius: 16px;
+        padding: 10px 14px;
+      }
+
+      .hint-box {
+        background: #f5f3ff;
+        border: 1.5px solid #ddd6fe;
+        border-radius: 16px;
+        padding: 10px 14px;
+      }
+
+      .feedback-box {
+        border-radius: 16px;
+        padding: 12px 14px;
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+
+      .feedback-ok {
+        background: #ecfdf5;
+        border: 1.5px solid #6ee7b7;
+        color: #065f46;
+      }
+
+      .feedback-err {
+        background: #fff1f2;
+        border: 1.5px solid #fda4af;
+        color: #9f1239;
+      }
+
+      /* Hiệu ứng rung nhẹ khi gõ sai */
+      .shake {
+        animation: shakeX 0.34s ease;
+      }
+
+      @keyframes shakeX {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-6px);
+        }
+        50% {
+          transform: translateX(6px);
+        }
+        75% {
+          transform: translateX(-4px);
+        }
+      }
+
+      /* Ô nhập tiếng Hàn tối ưu điện thoại */
+      .kr-input {
+        width: 100%;
+        border: 2.5px solid #e9d5ff;
+        border-radius: 18px;
+        padding: 13px 16px;
+        font-family: "Noto Sans KR", "Inter", sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+        color: #1f1235;
+        background: #ffffff;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .kr-input:focus {
+        outline: none;
+        border-color: #ff6b9d;
+        box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.18);
+      }
+
+      /* Toast thông báo nhỏ gọn */
+      .toast-pop {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%) translateY(16px);
+        background: #2d1b4e;
+        color: #ffffff;
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 90;
+        box-shadow: 0 10px 24px rgba(45, 27, 78, 0.28);
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        max-width: 92vw;
+        text-align: center;
+      }
+
+      .toast-pop.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Modal xác nhận reset */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(45, 27, 78, 0.45);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 80;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-4 sm:py-6">
+      <!-- =====================================================================
+           1. THANH ĐIỀU HƯỚNG & CHỈ SỐ TRÒ CHƠI
+           ===================================================================== -->
+      <header class="candy-card p-4 sm:p-5 mb-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold mb-1.5">
+              <span>🍬 CANDY LADDER WRITING</span>
+              <span>·</span>
+              <span id="activityBadgeText">Bài 3: 사무실 밖 근무 (문장 확장)</span>
+            </div>
+            <h1 class="font-candy text-xl sm:text-2xl font-bold text-[#2d1b4e] leading-tight">
+              Bậc Thang Viết Văn Hàn - Việt <span class="kr-text text-pink-600">(문장 확장 챌린지)</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-[#6b5b8c] mt-0.5">
+              Leo từng nấc từ vựng → cụm từ → câu hoàn chỉnh. Gõ đúng mới mở khóa bước tiếp theo!
+            </p>
+          </div>
+
+          <!-- Chỉ số & nút điều khiển nhanh -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="px-3 py-2 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-800">
+              ⭐ Điểm: <span id="scoreValue">0</span>
+            </div>
+            <div class="px-3 py-2 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-800">
+              🪜 Tiến độ: <span id="progressValue">0/23</span>
+            </div>
+
+            <button
+              type="button"
+              id="audioToggleBtn"
+              class="btn btn-soft text-xs px-3 py-2"
+              onclick="toggleAudioSystem()"
+            >
+              <span id="audioToggleText">🔇 Nhạc &amp; Âm: Tắt</span>
+            </button>
+
+            <button
+              type="button"
+              id="teacherModeBtn"
+              class="btn btn-soft text-xs px-3 py-2"
+              onclick="toggleTeacherMode()"
+              title="Giáo viên có thể bật chế độ mở tự do để nhảy nấc khi dạy trên lớp"
+            >
+              <span id="teacherModeText">🔒 Khóa nấc: Bật</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-soft text-xs px-3 py-2 text-rose-600"
+              onclick="openResetModal()"
+            >
+              ↺ Làm lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Thông tin học viên & cấu hình trả kết quả chung 1 Google Sheet cho nhiều bài tập -->
+        <div class="mt-3.5 pt-3.5 border-t border-purple-100 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end">
+          <div class="md:col-span-5">
+            <label for="studentNameInput" class="block text-[11px] font-extrabold text-[#6b5b8c] mb-1">
+              👤 Họ tên / Mã học viên
+            </label>
+            <input
+              id="studentNameInput"
+              type="text"
+              class="w-full px-3 py-2 rounded-xl border-2 border-purple-200 bg-white text-xs sm:text-sm font-semibold text-[#2d1b4e] focus:outline-none focus:border-pink-400"
+              placeholder="Ví dụ: Nguyễn Minh Anh - K01"
+              oninput="saveStudentMeta()"
+            />
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="studentClassInput" class="block text-[11px] font-extrabold text-[#6b5b8c] mb-1">
+              🏫 Lớp / Nhóm
+            </label>
+            <input
+              id="studentClassInput"
+              type="text"
+              class="w-full px-3 py-2 rounded-xl border-2 border-purple-200 bg-white text-xs sm:text-sm font-semibold text-[#2d1b4e] focus:outline-none focus:border-pink-400"
+              placeholder="Ví dụ: Trung cấp 1 - Nhóm A"
+              oninput="saveStudentMeta()"
+            />
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="activityNameInput" class="block text-[11px] font-extrabold text-[#6b5b8c] mb-1">
+              📌 Tên bài tập
+            </label>
+            <input
+              id="activityNameInput"
+              type="text"
+              class="w-full px-3 py-2 rounded-xl border-2 border-purple-200 bg-white text-xs sm:text-sm font-semibold text-[#2d1b4e] focus:outline-none focus:border-pink-400"
+              placeholder="Bài 3: 사무실 밖 근무"
+              oninput="saveStudentMeta()"
+            />
+          </div>
+        </div>
+
+        <!-- Thanh tiến độ tổng -->
+        <div class="mt-3.5">
+          <div class="w-full h-3 rounded-full bg-purple-100 overflow-hidden border border-purple-200">
+            <div
+              id="globalProgressBar"
+              class="h-full rounded-full transition-all duration-300"
+              style="width: 0%; background: linear-gradient(90deg, #ff7eb3, #9b6bff, #34d399);"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Tabs chọn 5 Bậc -->
+        <div id="stageTabs" class="flex items-center gap-2 overflow-x-auto pb-1 pt-3"></div>
+      </header>
+
+      <!-- =====================================================================
+           2. KHU VỰC CHÍNH: BẢN ĐỒ SAGA (TRÁI) + BÀN LUYỆN VIẾT (PHẢI)
+           ===================================================================== -->
+      <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+        <!-- Cột trái: Bản đồ đường đi Candy Crush của bậc hiện tại -->
+        <section class="lg:col-span-5 candy-card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <div id="mapStageLabel" class="text-xs font-extrabold uppercase tracking-wide text-purple-600">
+                Bậc 1
+              </div>
+              <h2 id="mapStageTitle" class="text-base sm:text-lg font-extrabold text-[#2d1b4e]">
+                Kết quả khảo sát (Câu 1)
+              </h2>
+            </div>
+            <span id="mapStageBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-700">
+              0/4 nấc
+            </span>
+          </div>
+
+          <p class="text-xs text-[#6b5b8c] mb-3">
+            Chạm vào từng viên kẹo trên đường đi để xem trạng thái hoặc quay lại nấc đã mở khóa.
+          </p>
+
+          <div id="sagaPathContainer" class="saga-path-wrap"></div>
+        </section>
+
+        <!-- Cột phải: Khu vực làm bài từng nấc thang -->
+        <section class="lg:col-span-7 candy-card p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="stepBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800">
+                Bước 1.1
+              </span>
+              <span id="stageBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">
+                Bậc 1: Kết quả khảo sát (Câu 1)
+              </span>
+            </div>
+            <span id="stepStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-700">
+              💗 Đang làm
+            </span>
+          </div>
+
+          <!-- Cụm tiếng Hàn bước trước (có thể ẩn để tự nhớ) -->
+          <div id="prevStepBox" class="prev-box mb-3 hidden">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wide text-pink-700">
+                🧱 Nấc trước bạn vừa hoàn thành
+              </span>
+              <button
+                type="button"
+                id="togglePrevBtn"
+                class="text-xs font-bold text-purple-700 underline cursor-pointer"
+                onclick="toggleHidePrev()"
+              >
+                Ẩn để tự nhớ
+              </button>
+            </div>
+            <div id="prevStepKo" class="kr-text text-sm sm:text-base font-bold text-[#2d1b4e]"></div>
+          </div>
+
+          <!-- Đề bài tiếng Việt cần dịch/mở rộng -->
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-pink-50 via-white to-purple-50 border-2 border-pink-200 mb-3">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-pink-600 uppercase tracking-wide">
+                🇻🇳 Nghĩa tiếng Việt cần viết (phần tô màu là ý mới)
+              </span>
+              <span id="sentenceEndTag" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700">
+                ✓ Chốt câu hoàn chỉnh
+              </span>
+            </div>
+            <div id="viPromptBox" class="text-base sm:text-lg font-bold text-[#2d1b4e] leading-relaxed"></div>
+          </div>
+
+          <!-- Nút gợi ý 2 tầng tinh tế -->
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <button
+              type="button"
+              class="btn btn-soft text-xs px-3 py-2"
+              onclick="revealHint('vocab')"
+            >
+              💡 Gợi ý từ &amp; ngữ pháp
+            </button>
+            <button
+              type="button"
+              class="btn btn-soft text-xs px-3 py-2"
+              onclick="revealHint('chosung')"
+            >
+              🔤 Gợi ý chữ cái đầu (초성)
+            </button>
+          </div>
+
+          <div id="hintDisplayBox" class="hint-box mb-3 hidden">
+            <div id="vocabHintLine" class="text-xs sm:text-sm font-semibold text-purple-900 hidden"></div>
+            <div id="chosungHintLine" class="kr-text text-xs sm:text-sm font-extrabold text-pink-700 mt-1 hidden"></div>
+          </div>
+
+          <!-- Ô nhập đáp án tiếng Hàn -->
+          <form id="answerForm" onsubmit="handleCheckAnswer(event)" class="space-y-3">
+            <div>
+              <label for="krAnswerInput" class="block text-xs font-extrabold text-[#6b5b8c] mb-1.5">
+                ⌨️ Nhập câu / cụm từ tiếng Hàn của bạn (nhấn Enter hoặc bấm Kiểm tra):
+              </label>
+              <input
+                id="krAnswerInput"
+                type="text"
+                class="kr-input"
+                placeholder="Gõ tiếng Hàn vào đây..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="submit" class="btn btn-candy px-5 py-3 text-sm flex-1 sm:flex-initial">
+                ✨ Kiểm tra &amp; Mở khóa
+              </button>
+              <button
+                type="button"
+                id="nextStepBtn"
+                class="btn btn-mint px-4 py-3 text-sm"
+                onclick="goNextStep()"
+                disabled
+              >
+                Bước tiếp theo →
+              </button>
+              <button
+                type="button"
+                class="btn btn-soft px-3.5 py-3 text-xs"
+                onclick="clearCurrentInput()"
+              >
+                Xóa ô gõ
+              </button>
+            </div>
+          </form>
+
+          <!-- Phản hồi kết quả chấm -->
+          <div id="feedbackBox" class="feedback-box hidden mt-3"></div>
+        </section>
+      </main>
+
+      <!-- =====================================================================
+           3. KHUNG GHÉP ĐOẠN VĂN HOÀN CHỈNH TỰ ĐỘNG (BÀI MẪU)
+           ===================================================================== -->
+      <section class="candy-card p-4 sm:p-6 mt-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#2d1b4e]">
+              📝 Đoạn Văn Hoàn Chỉnh Của Bạn (Tự Động Ghép Khi Chốt Câu)
+            </h2>
+            <p class="text-xs text-[#6b5b8c]">
+              Mỗi khi hoàn thành các bước chốt câu, đoạn văn tiếng Hàn sẽ hiện tại đây để bạn gửi chung 1 Google Sheet với bài tập khác.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-soft text-xs px-3.5 py-2"
+            onclick="copyAssembledEssay()"
+          >
+            📋 Sao chép bài viết
+          </button>
+          <button
+            type="button"
+            id="submitSheetBtn"
+            class="btn btn-mint text-xs px-4 py-2"
+            onclick="submitResultToGoogleSheet()"
+          >
+            📤 Gửi kết quả về Google Sheet
+          </button>
+        </div>
+
+        <div id="assembledEssayBox" class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200 kr-text text-sm sm:text-base leading-loose text-[#2d1b4e] min-h-[72px]">
+          <span class="text-xs text-[#6b5b8c] italic">
+            Chưa có câu chốt nào được hoàn thành. Hãy chinh phục các nấc thang để ghép thành đoạn văn hoàn chỉnh nhé!
+          </span>
+        </div>
+
+        <div id="sheetStatusBox" class="mt-2.5 text-xs font-semibold text-[#6b5b8c]">
+          Chưa gửi kết quả lên Google Sheet. Cả 2 bài tập có thể dùng chung 1 link Web App nhờ trường <strong>Tên bài tập</strong>.
+        </div>
+      </section>
+    </div>
+
+    <!-- Modal xác nhận làm lại -->
+    <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+      <div class="candy-card max-w-sm w-full p-5 text-center">
+        <div class="text-3xl mb-2">🍬</div>
+        <h3 id="resetModalTitle" class="text-base font-extrabold text-[#2d1b4e]">Bắt đầu lại từ Bước 1.1?</h3>
+        <p class="text-xs sm:text-sm text-[#6b5b8c] mt-1 mb-4">
+          Điểm số và tiến độ các nấc thang đã mở khóa sẽ được đặt lại về ban đầu.
+        </p>
+        <div class="flex items-center justify-center gap-2.5">
+          <button type="button" class="btn btn-soft px-4 py-2 text-xs" onclick="closeResetModal()">
+            Hủy bỏ
+          </button>
+          <button type="button" class="btn btn-candy px-4 py-2 text-xs" onclick="confirmResetGame()">
+            Đồng ý làm lại
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div id="toastPop" class="toast-pop"></div>
+
+    <script>
+      /* =========================================================================
+         1. DỮ LIỆU 5 BẬC – 37 NẤC THANG VI MÔ BÀI '크뇌델' (경희한국어 고급 1 · 01과)
+         ========================================================================= */
+      const ACTIVITY_CONFIG = {
+        activityId: "bai_3_office_ladder",
+        defaultActivityName: "Bài 3: 사무실 밖 근무 (문장 확장)",
+        storageKey: "topik_bai3_office_v1",
+        // Link Web App Google Apps Script đã được gắn sẵn
+        defaultWebhookUrl: "https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec"
+      };
+
+      const STAGES = [{"id": 1, "title": "Kết quả khảo sát (Câu 1)", "shortTitle": "Kết quả khảo sát", "targetKo": "미국의 한 경제 전문지에서 실시한 설문 조사에 따르면 사무실 밖에서 일하면 생산성이 올라간다고 응답한 직장인이 66%, 출퇴근 스트레스가 줄어든다고 답한 사람이 70%인 것으로 나타났다.", "emoji": "📊", "steps": [{"id": "1.1", "viHtml": "<mark class='hl-new'>một cuộc khảo sát</mark>", "viPlain": "một cuộc khảo sát", "ko": "설문 조사", "vocabHint": "설문 (bảng hỏi), 조사 (điều tra)", "chosungHint": "ㅅㅁ ㅈㅅ", "isSentenceEnd": false, "showPrev": false}, {"id": "1.2", "viHtml": "<mark class='hl-new'>một cuộc khảo sát do một tạp chí kinh tế Mỹ thực hiện</mark>", "viPlain": "một cuộc khảo sát do một tạp chí kinh tế Mỹ thực hiện", "ko": "미국의 한 경제 전문지에서 실시한 설문 조사", "vocabHint": "경제 전문지 (tạp chí kinh tế), 실시하다", "chosungHint": "ㅁㄱㅇ ㅎ ㄱㅈ ㅈㅁㅈㅇㅅ ㅅㅅㅎ ㅅㅁ ㅈㅅ", "isSentenceEnd": false, "showPrev": true}, {"id": "1.3", "viHtml": "<mark class='hl-new'>theo cuộc khảo sát do một tạp chí kinh tế Mỹ thực hiện</mark>", "viPlain": "theo cuộc khảo sát do một tạp chí kinh tế Mỹ thực hiện", "ko": "미국의 한 경제 전문지에서 실시한 설문 조사에 따르면", "vocabHint": "-에 따르면", "chosungHint": "ㅁㄱㅇ ㅎ ㄱㅈ ㅈㅁㅈㅇㅅ ㅅㅅㅎ ㅅㅁ ㅈㅅㅇ ㄸㄹㅁ", "isSentenceEnd": false, "showPrev": true}, {"id": "1.4", "viHtml": "<mark class='hl-new'>làm việc bên ngoài văn phòng thì năng suất tăng</mark>", "viPlain": "làm việc bên ngoài văn phòng thì năng suất tăng", "ko": "사무실 밖에서 일하면 생산성이 올라간다", "vocabHint": "생산성, 올라가다", "chosungHint": "ㅅㅁㅅ ㅂㅇㅅ ㅇㅎㅁ ㅅㅅㅅㅇ ㅇㄹㄱㄷ", "isSentenceEnd": false, "showPrev": true}, {"id": "1.5", "viHtml": "<mark class='hl-new'>người đi làm trả lời rằng làm ngoài văn phòng thì năng suất tăng</mark>", "viPlain": "người đi làm trả lời rằng làm ngoài văn phòng thì năng suất tăng", "ko": "사무실 밖에서 일하면 생산성이 올라간다고 응답한 직장인", "vocabHint": "-다고 응답하다, 직장인", "chosungHint": "ㅅㅁㅅ ㅂㅇㅅ ㅇㅎㅁ ㅅㅅㅅㅇ ㅇㄹㄱㄷㄱ ㅇㄷㅎ ㅈㅈㅇ", "isSentenceEnd": false, "showPrev": true}, {"id": "1.6", "viHtml": "<mark class='hl-new'>người đi làm trả lời rằng năng suất tăng là 66%</mark>", "viPlain": "người đi làm trả lời rằng năng suất tăng là 66%", "ko": "사무실 밖에서 일하면 생산성이 올라간다고 응답한 직장인이 66%", "vocabHint": "N이/가 66%", "chosungHint": "ㅅㅁㅅ ㅂㅇㅅ ㅇㅎㅁ ㅅㅅㅅㅇ ㅇㄹㄱㄷㄱ ㅇㄷㅎ ㅈㅈㅇㅇ 66%", "isSentenceEnd": false, "showPrev": true}, {"id": "1.7", "viHtml": "<mark class='hl-new'>người trả lời rằng căng thẳng đi làm giảm là 70%</mark>", "viPlain": "người trả lời rằng căng thẳng đi làm giảm là 70%", "ko": "출퇴근 스트레스가 줄어든다고 답한 사람이 70%", "vocabHint": "출퇴근, 줄어들다, 답하다", "chosungHint": "ㅊㅌㄱ ㅅㅌㄹㅅㄱ ㅈㅇㄷㄷㄱ ㄷㅎ ㅅㄹㅇ 70%", "isSentenceEnd": false, "showPrev": true}, {"id": "1.8", "viHtml": "<mark class='hl-new'>(ghép cả câu) Theo khảo sát, 66% trả lời năng suất tăng, 70% trả lời căng thẳng đi làm giảm.</mark>", "viPlain": "(ghép cả câu) Theo khảo sát, 66% trả lời năng suất tăng, 70% trả lời căng thẳng đi làm giảm.", "ko": "미국의 한 경제 전문지에서 실시한 설문 조사에 따르면 사무실 밖에서 일하면 생산성이 올라간다고 응답한 직장인이 66%, 출퇴근 스트레스가 줄어든다고 답한 사람이 70%인 것으로 나타났다.", "vocabHint": "-(으)ㄴ 것으로 나타나다", "chosungHint": "ㅁㄱㅇ ㅎ ㄱㅈ ㅈㅁㅈㅇㅅ ㅅㅅㅎ ㅅㅁ ㅈㅅㅇ ㄸㄹㅁ ㅅㅁㅅ ㅂㅇㅅ ㅇㅎㅁ ㅅㅅㅅㅇ ㅇㄹㄱㄷㄱ ㅇㄷㅎ ㅈㅈㅇㅇ 66%, ㅊㅌㄱ ㅅㅌㄹㅅㄱ ㅈㅇㄷㄷㄱ ㄷㅎ ㅅㄹㅇ 70%ㅇ ㄱㅇㄹ ㄴㅌㄴㄷ.", "isSentenceEnd": true, "showPrev": true}]}, {"id": 2, "title": "Ý nghĩa 1: hiệu quả công việc (Câu 2)", "shortTitle": "Hiệu quả", "targetKo": "이는 사무실에서 벗어나 자유롭게 일하는 것은 일의 효율을 높여 회사에 이익을 가져다줄 수 있다는 것을 의미한다.", "emoji": "📈", "steps": [{"id": "2.1", "viHtml": "<mark class='hl-new'>làm việc tự do</mark>", "viPlain": "làm việc tự do", "ko": "자유롭게 일하는 것", "vocabHint": "자유롭게, -는 것", "chosungHint": "ㅈㅇㄹㄱ ㅇㅎㄴ ㄱ", "isSentenceEnd": false, "showPrev": false}, {"id": "2.2", "viHtml": "<mark class='hl-new'>thoát khỏi văn phòng và làm việc tự do</mark>", "viPlain": "thoát khỏi văn phòng và làm việc tự do", "ko": "사무실에서 벗어나 자유롭게 일하는 것", "vocabHint": "벗어나다", "chosungHint": "ㅅㅁㅅㅇㅅ ㅂㅇㄴ ㅈㅇㄹㄱ ㅇㅎㄴ ㄱ", "isSentenceEnd": false, "showPrev": true}, {"id": "2.3", "viHtml": "<mark class='hl-new'>nâng cao hiệu quả công việc</mark>", "viPlain": "nâng cao hiệu quả công việc", "ko": "일의 효율을 높이다", "vocabHint": "효율, 높이다", "chosungHint": "ㅇㅇ ㅎㅇㅇ ㄴㅇㄷ", "isSentenceEnd": false, "showPrev": true}, {"id": "2.4", "viHtml": "<mark class='hl-new'>có thể mang lại lợi ích cho công ty</mark>", "viPlain": "có thể mang lại lợi ích cho công ty", "ko": "회사에 이익을 가져다줄 수 있다", "vocabHint": "이익, 가져다주다", "chosungHint": "ㅎㅅㅇ ㅇㅇㅇ ㄱㅈㄷㅈ ㅅ ㅇㄷ", "isSentenceEnd": false, "showPrev": true}, {"id": "2.5", "viHtml": "<mark class='hl-new'>nâng cao hiệu quả công việc nên có thể mang lại lợi ích cho công ty</mark>", "viPlain": "nâng cao hiệu quả công việc nên có thể mang lại lợi ích cho công ty", "ko": "일의 효율을 높여 회사에 이익을 가져다줄 수 있다", "vocabHint": "높이다 → 높여", "chosungHint": "ㅇㅇ ㅎㅇㅇ ㄴㅇ ㅎㅅㅇ ㅇㅇㅇ ㄱㅈㄷㅈ ㅅ ㅇㄷ", "isSentenceEnd": false, "showPrev": true}, {"id": "2.6", "viHtml": "<mark class='hl-new'>(ghép cả câu) Điều này nghĩa là làm việc tự do ngoài văn phòng nâng cao hiệu quả, có thể mang lợi cho công ty.</mark>", "viPlain": "(ghép cả câu) Điều này nghĩa là làm việc tự do ngoài văn phòng nâng cao hiệu quả, có thể mang lợi cho công ty.", "ko": "이는 사무실에서 벗어나 자유롭게 일하는 것은 일의 효율을 높여 회사에 이익을 가져다줄 수 있다는 것을 의미한다.", "vocabHint": "이는, -다는 것을 의미하다", "chosungHint": "ㅇㄴ ㅅㅁㅅㅇㅅ ㅂㅇㄴ ㅈㅇㄹㄱ ㅇㅎㄴ ㄱㅇ ㅇㅇ ㅎㅇㅇ ㄴㅇ ㅎㅅㅇ ㅇㅇㅇ ㄱㅈㄷㅈ ㅅ ㅇㄷㄴ ㄱㅇ ㅇㅁㅎㄷ.", "isSentenceEnd": true, "showPrev": true}]}, {"id": 3, "title": "Ý nghĩa 2: căng thẳng đi lại (Câu 3)", "shortTitle": "Căng thẳng", "targetKo": "또한 직장인들이 출퇴근 시간의 교통 체증으로 스트레스를 많이 받고 있다는 것을 알 수 있다.", "emoji": "🚗", "steps": [{"id": "3.1", "viHtml": "<mark class='hl-new'>tắc đường giờ đi làm và tan làm</mark>", "viPlain": "tắc đường giờ đi làm và tan làm", "ko": "출퇴근 시간의 교통 체증", "vocabHint": "교통 체증 (tắc đường)", "chosungHint": "ㅊㅌㄱ ㅅㄱㅇ ㄱㅌ ㅊㅈ", "isSentenceEnd": false, "showPrev": false}, {"id": "3.2", "viHtml": "<mark class='hl-new'>bị căng thẳng nhiều do tắc đường giờ cao điểm</mark>", "viPlain": "bị căng thẳng nhiều do tắc đường giờ cao điểm", "ko": "출퇴근 시간의 교통 체증으로 스트레스를 많이 받다", "vocabHint": "-(으)로, 스트레스를 받다", "chosungHint": "ㅊㅌㄱ ㅅㄱㅇ ㄱㅌ ㅊㅈㅇㄹ ㅅㅌㄹㅅㄹ ㅁㅇ ㅂㄷ", "isSentenceEnd": false, "showPrev": true}, {"id": "3.3", "viHtml": "<mark class='hl-new'>người đi làm đang bị căng thẳng nhiều do tắc đường</mark>", "viPlain": "người đi làm đang bị căng thẳng nhiều do tắc đường", "ko": "직장인들이 출퇴근 시간의 교통 체증으로 스트레스를 많이 받고 있다", "vocabHint": "-고 있다", "chosungHint": "ㅈㅈㅇㄷㅇ ㅊㅌㄱ ㅅㄱㅇ ㄱㅌ ㅊㅈㅇㄹ ㅅㅌㄹㅅㄹ ㅁㅇ ㅂㄱ ㅇㄷ", "isSentenceEnd": false, "showPrev": true}, {"id": "3.4", "viHtml": "<mark class='hl-new'>(ghép cả câu) Ngoài ra, có thể thấy người đi làm đang rất căng thẳng vì tắc đường giờ đi lại.</mark>", "viPlain": "(ghép cả câu) Ngoài ra, có thể thấy người đi làm đang rất căng thẳng vì tắc đường giờ đi lại.", "ko": "또한 직장인들이 출퇴근 시간의 교통 체증으로 스트레스를 많이 받고 있다는 것을 알 수 있다.", "vocabHint": "또한, -다는 것을 알 수 있다", "chosungHint": "ㄸㅎ ㅈㅈㅇㄷㅇ ㅊㅌㄱ ㅅㄱㅇ ㄱㅌ ㅊㅈㅇㄹ ㅅㅌㄹㅅㄹ ㅁㅇ ㅂㄱ ㅇㄷㄴ ㄱㅇ ㅇ ㅅ ㅇㄷ.", "isSentenceEnd": true, "showPrev": true}]}, {"id": 4, "title": "Kết luận: xu hướng tương lai (Câu 4)", "shortTitle": "Kết luận", "targetKo": "따라서 앞으로 장소의 제약 없이 원하는 곳에서 자유롭게 일하는 고용 형태가 증가할 것이다.", "emoji": "💻", "steps": [{"id": "4.1", "viHtml": "<mark class='hl-new'>hình thức làm việc</mark>", "viPlain": "hình thức làm việc", "ko": "고용 형태", "vocabHint": "고용, 형태", "chosungHint": "ㄱㅇ ㅎㅌ", "isSentenceEnd": false, "showPrev": false}, {"id": "4.2", "viHtml": "<mark class='hl-new'>hình thức làm việc tự do ở nơi mình muốn</mark>", "viPlain": "hình thức làm việc tự do ở nơi mình muốn", "ko": "원하는 곳에서 자유롭게 일하는 고용 형태", "vocabHint": "원하는 곳", "chosungHint": "ㅇㅎㄴ ㄱㅇㅅ ㅈㅇㄹㄱ ㅇㅎㄴ ㄱㅇ ㅎㅌ", "isSentenceEnd": false, "showPrev": true}, {"id": "4.3", "viHtml": "<mark class='hl-new'>không bị hạn chế về địa điểm</mark>", "viPlain": "không bị hạn chế về địa điểm", "ko": "장소의 제약 없이", "vocabHint": "장소, 제약, 없이", "chosungHint": "ㅈㅅㅇ ㅈㅇ ㅇㅇ", "isSentenceEnd": false, "showPrev": true}, {"id": "4.4", "viHtml": "<mark class='hl-new'>hình thức làm việc tự do ở nơi mình muốn, không bị hạn chế địa điểm</mark>", "viPlain": "hình thức làm việc tự do ở nơi mình muốn, không bị hạn chế địa điểm", "ko": "장소의 제약 없이 원하는 곳에서 자유롭게 일하는 고용 형태", "vocabHint": "ghép hai cụm trên", "chosungHint": "ㅈㅅㅇ ㅈㅇ ㅇㅇ ㅇㅎㄴ ㄱㅇㅅ ㅈㅇㄹㄱ ㅇㅎㄴ ㄱㅇ ㅎㅌ", "isSentenceEnd": false, "showPrev": true}, {"id": "4.5", "viHtml": "<mark class='hl-new'>(ghép cả câu) Vì vậy, sau này hình thức làm việc tự do ở nơi mình muốn sẽ tăng lên.</mark>", "viPlain": "(ghép cả câu) Vì vậy, sau này hình thức làm việc tự do ở nơi mình muốn sẽ tăng lên.", "ko": "따라서 앞으로 장소의 제약 없이 원하는 곳에서 자유롭게 일하는 고용 형태가 증가할 것이다.", "vocabHint": "따라서, 앞으로, 증가하다", "chosungHint": "ㄸㄹㅅ ㅇㅇㄹ ㅈㅅㅇ ㅈㅇ ㅇㅇ ㅇㅎㄴ ㄱㅇㅅ ㅈㅇㄹㄱ ㅇㅎㄴ ㄱㅇ ㅎㅌㄱ ㅈㄱㅎ ㄱㅇㄷ.", "isSentenceEnd": true, "showPrev": true}]}];
+
+      const FLAT_STEPS = [];
+      STAGES.forEach((stage) => {
+        stage.steps.forEach((step) => {
+          FLAT_STEPS.push({
+            ...step,
+            stageId: stage.id,
+            stageTitle: stage.title,
+            stageShortTitle: stage.shortTitle,
+            stageTargetKo: stage.targetKo,
+            stageEmoji: stage.emoji
+          });
+        });
+      });
+
+      let state = {
+        currentIdx: 0,
+        maxUnlockedIdx: 0,
+        completedIds: [],
+        score: 0,
+        hints: {},
+        hidePrev: false,
+        freeMode: false,
+        audioEnabled: false,
+        studentName: "",
+        studentClass: "",
+        activityName: ACTIVITY_CONFIG.defaultActivityName,
+        sheetWebhookUrl: ""
+      };
+
+      let toastTimer = null;
+
+      /* =========================================================================
+         2. BỘ PHÁT NHẠC NỀN & HIỆU ỨNG ÂM THANH (WEB AUDIO API)
+         ========================================================================= */
+      const audioEngine = {
+        ctx: null,
+        bgmTimer: null,
+        noteIdx: 0,
+        chords: [
+          [261.63, 329.63, 392.0, 493.88],
+          [220.0, 261.63, 329.63, 392.0],
+          [174.61, 220.0, 261.63, 349.23],
+          [196.0, 246.94, 293.66, 329.63]
+        ],
+
+        ensureContext() {
+          try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!this.ctx) {
+              this.ctx = new AudioCtx();
+            }
+            if (this.ctx.state === "suspended") {
+              this.ctx.resume().catch(() => {});
+            }
+            return this.ctx;
+          } catch (err) {
+            return null;
+          }
+        },
+
+        playTone(freq, duration = 0.25, type = "sine", peakGain = 0.06, delay = 0) {
+          if (!state.audioEnabled) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          try {
+            const startAt = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startAt);
+
+            gain.gain.setValueAtTime(0.0001, startAt);
+            gain.gain.exponentialRampToValueAtTime(peakGain, startAt + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(startAt);
+            osc.stop(startAt + duration + 0.03);
+          } catch (err) {
+            // Bỏ qua lỗi âm thanh nếu trình duyệt chặn phát tự động
+          }
+        },
+
+        playCorrectSfx() {
+          this.playTone(523.25, 0.16, "triangle", 0.09, 0);
+          this.playTone(659.25, 0.16, "triangle", 0.09, 0.09);
+          this.playTone(783.99, 0.28, "sine", 0.1, 0.18);
+        },
+
+        playWrongSfx() {
+          this.playTone(233.08, 0.16, "sine", 0.08, 0);
+          this.playTone(196.0, 0.22, "sine", 0.08, 0.12);
+        },
+
+        startBgm() {
+          this.stopBgm();
+          if (!state.audioEnabled) return;
+          this.ensureContext();
+
+          const tick = () => {
+            if (!state.audioEnabled) return;
+            const chord = this.chords[Math.floor(this.noteIdx / 4) % this.chords.length];
+            const noteFreq = chord[this.noteIdx % chord.length] * (this.noteIdx % 8 === 0 ? 0.5 : 1);
+            this.playTone(noteFreq, 0.95, "sine", 0.022, 0);
+            this.noteIdx += 1;
+          };
+
+          tick();
+          this.bgmTimer = setInterval(tick, 680);
+        },
+
+        stopBgm() {
+          if (this.bgmTimer) {
+            clearInterval(this.bgmTimer);
+            this.bgmTimer = null;
+          }
+        }
+      };
+
+      function updateAudioButtonLabel() {
+        const textEl = document.getElementById("audioToggleText");
+        if (textEl) {
+          textEl.textContent = state.audioEnabled ? "🎵 Nhạc & Âm: Bật" : "🔇 Nhạc & Âm: Tắt";
+        }
+      }
+
+      function toggleAudioSystem() {
+        state.audioEnabled = !state.audioEnabled;
+        saveGameState();
+        updateAudioButtonLabel();
+
+        if (state.audioEnabled) {
+          audioEngine.startBgm();
+          audioEngine.playTone(659.25, 0.18, "triangle", 0.08, 0);
+          showToast("Đã bật nhạc nền êm ái & âm thanh phản hồi!");
+        } else {
+          audioEngine.stopBgm();
+          showToast("Đã tắt nhạc nền & âm thanh");
+        }
+      }
+
+      /* =========================================================================
+         3. CHUẨN HÓA TIẾNG HÀN NFC & CHẤM ĐÁP ÁN THÔNG MINH CHO MOBILE
+         ========================================================================= */
+      function normalizeKoreanText(str) {
+        return (str || "")
+          .normalize("NFC")
+          .replace(/[\u200B-\u200D\uFEFF]/g, "")
+          .replace(/[‘’`´]/g, "'")
+          .replace(/[“”]/g, '"')
+          .replace(/[.。!?…]+$/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function checkKoreanAnswer(userRaw, expectedRaw) {
+        const userNorm = normalizeKoreanText(userRaw);
+        const expNorm = normalizeKoreanText(expectedRaw);
+
+        if (!userNorm) {
+          return {
+            ok: false,
+            reason: "Bạn chưa gõ nội dung tiếng Hàn nào vào ô trả lời."
+          };
+        }
+
+        if (userNorm === expNorm) {
+          return { ok: true };
+        }
+
+        const userTokens = userNorm.split(" ");
+        const expTokens = expNorm.split(" ");
+
+        for (let i = 0; i < expTokens.length; i += 1) {
+          if (!userTokens[i]) {
+            return {
+              ok: false,
+              reason: `Còn thiếu phần từ thứ ${i + 1}: "${expTokens[i]}" (hoặc các từ phía sau).`
+            };
+          }
+          if (userTokens[i] !== expTokens[i]) {
+            return {
+              ok: false,
+              reason: `Chưa khớp ở cụm/từ thứ ${i + 1}: bạn gõ "${userTokens[i]}", cần là "${expTokens[i]}".`
+            };
+          }
+        }
+
+        if (userTokens.length > expTokens.length) {
+          return {
+            ok: false,
+            reason: `Bạn đang gõ dư thêm "${userTokens.slice(expTokens.length).join(" ")}".`
+          };
+        }
+
+        return {
+          ok: false,
+          reason: "Kiểm tra lại chính tả, chia đuôi ngữ pháp hoặc dấu cách nhé."
+        };
+      }
+
+      /* =========================================================================
+         4. LƯU & KHÔI PHỤC TRẠNG THÁI TRÒ CHƠI
+         ========================================================================= */
+      function saveGameState() {
+        try {
+          localStorage.setItem(ACTIVITY_CONFIG.storageKey, JSON.stringify(state));
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt chặn localStorage
+        }
+      }
+
+      function loadGameState() {
+        try {
+          const raw = localStorage.getItem(ACTIVITY_CONFIG.storageKey);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          state = {
+            currentIdx: Math.min(Math.max(0, Number(parsed.currentIdx) || 0), FLAT_STEPS.length - 1),
+            maxUnlockedIdx: Math.min(
+              Math.max(0, Number(parsed.maxUnlockedIdx) || 0),
+              FLAT_STEPS.length - 1
+            ),
+            completedIds: Array.isArray(parsed.completedIds) ? parsed.completedIds : [],
+            score: Number(parsed.score) || 0,
+            hints: parsed.hints && typeof parsed.hints === "object" ? parsed.hints : {},
+            hidePrev: Boolean(parsed.hidePrev),
+            freeMode: Boolean(parsed.freeMode),
+            audioEnabled: Boolean(parsed.audioEnabled),
+            studentName: typeof parsed.studentName === "string" ? parsed.studentName : "",
+            studentClass: typeof parsed.studentClass === "string" ? parsed.studentClass : "",
+            activityName:
+              typeof parsed.activityName === "string" && parsed.activityName.trim()
+                ? parsed.activityName
+                : ACTIVITY_CONFIG.defaultActivityName,
+            sheetWebhookUrl:
+              typeof parsed.sheetWebhookUrl === "string" && parsed.sheetWebhookUrl.trim()
+                ? parsed.sheetWebhookUrl
+                : ACTIVITY_CONFIG.defaultWebhookUrl
+          };
+        } catch (err) {
+          // Giữ trạng thái mặc định nếu dữ liệu cũ lỗi
+        }
+      }
+
+      function syncMetaInputsFromState() {
+        const nameEl = document.getElementById("studentNameInput");
+        const classEl = document.getElementById("studentClassInput");
+        const actEl = document.getElementById("activityNameInput");
+        const urlEl = document.getElementById("sheetWebhookInput");
+        const badgeEl = document.getElementById("activityBadgeText");
+
+        if (nameEl) nameEl.value = state.studentName || "";
+        if (classEl) classEl.value = state.studentClass || "";
+        if (actEl) actEl.value = state.activityName || ACTIVITY_CONFIG.defaultActivityName;
+        if (urlEl) urlEl.value = state.sheetWebhookUrl || "";
+        if (badgeEl) badgeEl.textContent = state.activityName || ACTIVITY_CONFIG.defaultActivityName;
+      }
+
+      function saveStudentMeta() {
+        const nameEl = document.getElementById("studentNameInput");
+        const classEl = document.getElementById("studentClassInput");
+        const actEl = document.getElementById("activityNameInput");
+        const urlEl = document.getElementById("sheetWebhookInput");
+        const badgeEl = document.getElementById("activityBadgeText");
+
+        state.studentName = nameEl ? nameEl.value.trim() : "";
+        state.studentClass = classEl ? classEl.value.trim() : "";
+        state.activityName = actEl && actEl.value.trim() ? actEl.value.trim() : ACTIVITY_CONFIG.defaultActivityName;
+        state.sheetWebhookUrl = ACTIVITY_CONFIG.defaultWebhookUrl;
+
+        if (badgeEl) badgeEl.textContent = state.activityName;
+        saveGameState();
+      }
+
+      /* =========================================================================
+         5. CẬP NHẬT GIAO DIỆN BẢN ĐỒ SAGA & NẤC THANG
+         ========================================================================= */
+      function renderTopBar() {
+        document.getElementById("scoreValue").textContent = state.score;
+        document.getElementById("progressValue").textContent = `${state.completedIds.length}/${FLAT_STEPS.length}`;
+        const pct = Math.round((state.completedIds.length / FLAT_STEPS.length) * 100);
+        document.getElementById("globalProgressBar").style.width = `${pct}%`;
+
+        updateAudioButtonLabel();
+        document.getElementById("teacherModeText").textContent = state.freeMode
+          ? "🔓 Tự do: Bật"
+          : "🔒 Khóa nấc: Bật";
+      }
+
+      function renderStageTabs() {
+        const tabsEl = document.getElementById("stageTabs");
+        const activeStageId = FLAT_STEPS[state.currentIdx].stageId;
+        tabsEl.innerHTML = "";
+
+        STAGES.forEach((stage) => {
+          const doneCount = stage.steps.filter((s) => state.completedIds.includes(s.id)).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `stage-pill ${stage.id === activeStageId ? "active" : ""}`;
+          btn.textContent = `${stage.emoji} Bậc ${stage.id}: ${stage.shortTitle} (${doneCount}/${stage.steps.length})`;
+          btn.onclick = () => selectStage(stage.id);
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function renderSagaMap() {
+        const currentStep = FLAT_STEPS[state.currentIdx];
+        const stage = STAGES.find((s) => s.id === currentStep.stageId);
+        const doneCount = stage.steps.filter((s) => state.completedIds.includes(s.id)).length;
+
+        document.getElementById("mapStageLabel").textContent = `Bậc ${stage.id} / 5`;
+        document.getElementById("mapStageTitle").textContent = stage.title;
+        document.getElementById("mapStageBadge").textContent = `${doneCount}/${stage.steps.length} nấc`;
+
+        const container = document.getElementById("sagaPathContainer");
+        container.innerHTML = "";
+
+        const zigPattern = ["zig-center", "zig-right", "zig-center", "zig-left"];
+
+        stage.steps.forEach((step, localIdx) => {
+          const globalIdx = FLAT_STEPS.findIndex((item) => item.id === step.id);
+          const isDone = state.completedIds.includes(step.id);
+          const isCurrent = globalIdx === state.currentIdx;
+          const isUnlocked = state.freeMode || globalIdx <= state.maxUnlockedIdx;
+
+          let nodeStateClass = "locked";
+          let iconLabel = "🔒";
+          if (isCurrent) {
+            nodeStateClass = "current";
+            iconLabel = step.id;
+          } else if (isDone) {
+            nodeStateClass = "done";
+            iconLabel = "★";
+          } else if (isUnlocked) {
+            nodeStateClass = "unlocked";
+            iconLabel = step.id;
+          }
+
+          const row = document.createElement("div");
+          row.className = `saga-node-row ${zigPattern[localIdx % zigPattern.length]}`;
+
+          const nodeBtn = document.createElement("button");
+          nodeBtn.type = "button";
+          nodeBtn.className = `candy-node ${nodeStateClass}`;
+          nodeBtn.title = isUnlocked ? `Bước ${step.id}: ${step.viPlain}` : `Hoàn thành nấc trước để mở Bước ${step.id}`;
+          nodeBtn.innerHTML = `
+            <span style="font-size:${isCurrent ? "13px" : "12px"}; line-height:1.1;">${iconLabel}</span>
+            <span style="font-size:9px; opacity:0.92; margin-top:1px;">${step.id}</span>
+          `;
+
+          nodeBtn.onclick = () => {
+            if (!isUnlocked) {
+              showToast(`Hãy hoàn thành đúng nấc hiện tại để mở khóa Bước ${step.id}!`);
+              audioEngine.playWrongSfx();
+              return;
+            }
+            state.currentIdx = globalIdx;
+            saveGameState();
+            renderAll();
+          };
+
+          row.appendChild(nodeBtn);
+          container.appendChild(row);
+
+          if (localIdx < stage.steps.length - 1) {
+            const connector = document.createElement("div");
+            connector.className = "node-connector";
+            container.appendChild(connector);
+          }
+        });
+      }
+
+      function renderCurrentStep() {
+        const step = FLAT_STEPS[state.currentIdx];
+        const isDone = state.completedIds.includes(step.id);
+
+        document.getElementById("stepBadge").textContent = `Bước ${step.id}`;
+        document.getElementById("stageBadge").textContent = `Bậc ${step.stageId}: ${step.stageTitle}`;
+
+        const statusBadge = document.getElementById("stepStatusBadge");
+        if (isDone) {
+          statusBadge.textContent = "✅ Đã chinh phục";
+          statusBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700";
+        } else {
+          statusBadge.textContent = "💗 Đang làm";
+          statusBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-pink-100 text-pink-700";
+        }
+
+        const prevBox = document.getElementById("prevStepBox");
+        const prevKoEl = document.getElementById("prevStepKo");
+        const togglePrevBtn = document.getElementById("togglePrevBtn");
+
+        if (step.showPrev && state.currentIdx > 0) {
+          const prevStep = FLAT_STEPS[state.currentIdx - 1];
+          prevBox.classList.remove("hidden");
+          togglePrevBtn.textContent = state.hidePrev ? "Hiện lại nấc trước" : "Ẩn để tự nhớ";
+          prevKoEl.textContent = state.hidePrev ? "🙈 (Đang ẩn để bạn tự nhớ lại)" : prevStep.ko;
+        } else {
+          prevBox.classList.add("hidden");
+        }
+
+        document.getElementById("viPromptBox").innerHTML = step.viHtml;
+        const endTag = document.getElementById("sentenceEndTag");
+        if (step.isSentenceEnd) {
+          endTag.classList.remove("hidden");
+        } else {
+          endTag.classList.add("hidden");
+        }
+
+        const hintState = state.hints[step.id] || { vocab: false, chosung: false };
+        const hintBox = document.getElementById("hintDisplayBox");
+        const vocabLine = document.getElementById("vocabHintLine");
+        const chosungLine = document.getElementById("chosungHintLine");
+
+        if (hintState.vocab || hintState.chosung) {
+          hintBox.classList.remove("hidden");
+          vocabLine.classList.toggle("hidden", !hintState.vocab);
+          chosungLine.classList.toggle("hidden", !hintState.chosung);
+          vocabLine.textContent = `💡 Từ & cấu trúc gợi ý: ${step.vocabHint}`;
+          chosungLine.textContent = `🔤 Chữ cái đầu (초성): ${step.chosungHint}`;
+        } else {
+          hintBox.classList.add("hidden");
+          vocabLine.classList.add("hidden");
+          chosungLine.classList.add("hidden");
+        }
+
+        const input = document.getElementById("krAnswerInput");
+        input.value = isDone ? step.ko : "";
+        input.classList.remove("shake");
+
+        const nextBtn = document.getElementById("nextStepBtn");
+        const hasNext = state.currentIdx < FLAT_STEPS.length - 1;
+        nextBtn.disabled = !hasNext || (!isDone && !state.freeMode);
+
+        const feedback = document.getElementById("feedbackBox");
+        feedback.className = "feedback-box hidden mt-3";
+        feedback.textContent = "";
+      }
+
+      function renderAssembledEssay() {
+        const box = document.getElementById("assembledEssayBox");
+        const completedSentenceEnds = FLAT_STEPS.filter(
+          (step) => step.isSentenceEnd && state.completedIds.includes(step.id)
+        );
+
+        if (completedSentenceEnds.length === 0) {
+          box.innerHTML = `<span class="text-xs text-[#6b5b8c] italic">
+            Chưa có câu chốt nào được hoàn thành. Hãy chinh phục các nấc thang để ghép thành đoạn văn hoàn chỉnh nhé!
+          </span>`;
+          return;
+        }
+
+        box.innerHTML = completedSentenceEnds
+          .map(
+            (s) =>
+              `<span class="inline-block px-2 py-0.5 rounded-lg bg-white border border-purple-200 mr-1.5 mb-1.5 font-semibold">${s.ko}</span>`
+          )
+          .join("");
+      }
+
+      function renderAll() {
+        renderTopBar();
+        syncMetaInputsFromState();
+        renderStageTabs();
+        renderSagaMap();
+        renderCurrentStep();
+        renderAssembledEssay();
+      }
+
+      /* =========================================================================
+         6. XỬ LÝ TƯƠNG TÁC NGƯỜI DÙNG & GỬI KẾT QUẢ VỀ GOOGLE SHEET
+         ========================================================================= */
+      function selectStage(stageId) {
+        const firstIdxOfStage = FLAT_STEPS.findIndex((s) => s.stageId === stageId);
+        if (firstIdxOfStage === -1) return;
+
+        if (!state.freeMode && firstIdxOfStage > state.maxUnlockedIdx) {
+          showToast(`Bạn cần mở khóa tới Bậc ${stageId} trước (hoặc bật chế độ Tự do cho giáo viên).`);
+          audioEngine.playWrongSfx();
+          return;
+        }
+
+        state.currentIdx = firstIdxOfStage;
+        saveGameState();
+        renderAll();
+      }
+
+      function revealHint(type) {
+        const step = FLAT_STEPS[state.currentIdx];
+        const currentHint = state.hints[step.id] || { vocab: false, chosung: false };
+
+        if (type === "vocab" && !currentHint.vocab) {
+          currentHint.vocab = true;
+          state.score = Math.max(0, state.score - 2);
+        } else if (type === "chosung" && !currentHint.chosung) {
+          currentHint.chosung = true;
+          state.score = Math.max(0, state.score - 3);
+        }
+
+        state.hints[step.id] = currentHint;
+        saveGameState();
+        renderTopBar();
+        renderCurrentStep();
+      }
+
+      function toggleHidePrev() {
+        state.hidePrev = !state.hidePrev;
+        saveGameState();
+        renderCurrentStep();
+      }
+
+      function clearCurrentInput() {
+        const input = document.getElementById("krAnswerInput");
+        input.value = "";
+        input.focus();
+      }
+
+      function handleCheckAnswer(event) {
+        event.preventDefault();
+        const step = FLAT_STEPS[state.currentIdx];
+        const input = document.getElementById("krAnswerInput");
+        const feedback = document.getElementById("feedbackBox");
+
+        const result = checkKoreanAnswer(input.value, step.ko);
+
+        if (result.ok) {
+          input.value = step.ko;
+          audioEngine.playCorrectSfx();
+
+          const firstTimeDone = !state.completedIds.includes(step.id);
+          if (firstTimeDone) {
+            state.completedIds.push(step.id);
+            state.score += step.isSentenceEnd ? 20 : 10;
+            if (state.completedIds.length % 3 === 0) fetch("https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec", { method: "POST", mode: "no-cors", body: JSON.stringify({ code: window.HV, nk: "bai3viet" }) }).catch(() => {});
+            if (state.completedIds.length === FLAT_STEPS.length) setTimeout(submitResultToGoogleSheet, 500);
+          }
+
+          if (state.currentIdx + 1 > state.maxUnlockedIdx && state.currentIdx + 1 < FLAT_STEPS.length) {
+            state.maxUnlockedIdx = state.currentIdx + 1;
+          }
+
+          saveGameState();
+          renderTopBar();
+          renderStageTabs();
+          renderSagaMap();
+          renderAssembledEssay();
+
+          document.getElementById("stepStatusBadge").textContent = "✅ Đã chinh phục";
+          document.getElementById("stepStatusBadge").className =
+            "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700";
+
+          const hasNext = state.currentIdx < FLAT_STEPS.length - 1;
+          document.getElementById("nextStepBtn").disabled = !hasNext;
+
+          feedback.className = "feedback-box feedback-ok mt-3";
+          feedback.innerHTML = hasNext
+            ? `<strong>🎉 Chính xác!</strong> Bạn đã mở khóa bước tiếp theo. Nhấn <strong>"Bước tiếp theo →"</strong> hoặc Enter để đi tiếp.`
+            : `<strong>🏆 Xuất sắc!</strong> Bạn đã hoàn thành toàn bộ 23 nấc thang của đoạn văn <em>사무실 밖 근무</em>!`;
+        } else {
+          input.classList.remove("shake");
+          void input.offsetWidth;
+          input.classList.add("shake");
+          audioEngine.playWrongSfx();
+
+          feedback.className = "feedback-box feedback-err mt-3";
+          feedback.innerHTML = `<strong>❌ Chưa mở khóa được:</strong> ${result.reason}`;
+        }
+      }
+
+      function goNextStep() {
+        const step = FLAT_STEPS[state.currentIdx];
+        const isDone = state.completedIds.includes(step.id);
+
+        if (!isDone && !state.freeMode) {
+          showToast("Hãy gõ đúng Bước hiện tại để mở khóa nấc tiếp theo nhé!");
+          audioEngine.playWrongSfx();
+          return;
+        }
+
+        if (state.currentIdx < FLAT_STEPS.length - 1) {
+          state.currentIdx += 1;
+          if (state.freeMode && state.currentIdx > state.maxUnlockedIdx) {
+            state.maxUnlockedIdx = state.currentIdx;
+          }
+          saveGameState();
+          renderAll();
+          document.getElementById("krAnswerInput").focus();
+        }
+      }
+
+      function toggleTeacherMode() {
+        state.freeMode = !state.freeMode;
+        saveGameState();
+        renderAll();
+        showToast(
+          state.freeMode
+            ? "Đã bật chế độ Tự do (nhảy nấc tự do cho giáo viên)"
+            : "Đã bật chế độ Khóa nấc (gõ đúng mới qua bước)"
+        );
+      }
+
+      function copyAssembledEssay() {
+        const completedSentenceEnds = FLAT_STEPS.filter(
+          (step) => step.isSentenceEnd && state.completedIds.includes(step.id)
+        );
+        if (completedSentenceEnds.length === 0) {
+          showToast("Chưa có câu hoàn chỉnh nào để sao chép!");
+          return;
+        }
+
+        const textToCopy = completedSentenceEnds.map((s) => s.ko).join(" ");
+        const tempArea = document.createElement("textarea");
+        tempArea.value = textToCopy;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+          showToast("Đã sao chép đoạn văn tiếng Hàn!");
+        } catch (err) {
+          showToast("Không thể tự động sao chép, bạn hãy bôi đen và sao chép thủ công.");
+        }
+        document.body.removeChild(tempArea);
+      }
+
+      function openResetModal() {
+        document.getElementById("resetModal").classList.add("open");
+      }
+
+      function closeResetModal() {
+        document.getElementById("resetModal").classList.remove("open");
+      }
+
+      function confirmResetGame() {
+        state = {
+          currentIdx: 0,
+          maxUnlockedIdx: 0,
+          completedIds: [],
+          score: 0,
+          hints: {},
+          hidePrev: false,
+          freeMode: state.freeMode,
+          audioEnabled: state.audioEnabled,
+          studentName: state.studentName,
+          studentClass: state.studentClass,
+          activityName: state.activityName,
+          sheetWebhookUrl: state.sheetWebhookUrl
+        };
+        saveGameState();
+        closeResetModal();
+        renderAll();
+        showToast("Đã bắt đầu lại từ Bước 1.1!");
+      }
+
+      function buildResultPayload() {
+        const completedSentenceEnds = FLAT_STEPS.filter(
+          (step) => step.isSentenceEnd && state.completedIds.includes(step.id)
+        );
+        const essayKo = completedSentenceEnds.map((s) => s.ko).join(" ");
+        const fullStudentLabel = state.studentClass
+          ? `${state.studentName || "Chưa nhập tên"} (${state.studentClass})`
+          : state.studentName || "Chưa nhập tên";
+        const quizSummary = `[${state.activityName || ACTIVITY_CONFIG.defaultActivityName}] ${
+          essayKo || `Đã xong ${state.completedIds.length}/${FLAT_STEPS.length} nấc`
+        }`;
+
+        // Khớp đúng 4 trường (d.name, d.score, d.total, d.quiz) trong hàm doPost(e) cũ của bạn
+        return {
+          name: fullStudentLabel,
+          score: state.completedIds.length,
+          total: FLAT_STEPS.length,
+          quiz: quizSummary
+        };
+      }
+
+      async function submitResultToGoogleSheet() {
+        saveStudentMeta();
+        const statusBox = document.getElementById("sheetStatusBox");
+        const submitBtn = document.getElementById("submitSheetBtn");
+
+        if (!state.studentName) {
+          showToast("Vui lòng nhập Họ tên hoặc Mã học viên trước khi gửi!");
+          document.getElementById("studentNameInput").focus();
+          return;
+        }
+
+        const webhookUrl = (state.sheetWebhookUrl || ACTIVITY_CONFIG.defaultWebhookUrl || "").trim();
+        if (!webhookUrl) {
+          showToast("Bạn chưa dán link Google Apps Script của Google Sheet!");
+          document.getElementById("sheetWebhookInput").focus();
+          return;
+        }
+
+        const payload = buildResultPayload();
+        submitBtn.disabled = true;
+        submitBtn.textContent = "⏳ Đang gửi...";
+
+        try {
+          await fetch(webhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+          });
+
+          const timeStr = new Date().toLocaleTimeString("vi-VN");
+          if (statusBox) {
+            statusBox.innerHTML = `<span class="text-emerald-700 font-bold">✅ Đã gửi kết quả lúc ${timeStr}</span> cho <strong>${payload.name}</strong> (${payload.score}/${payload.total} nấc).`;
+          }
+          audioEngine.playCorrectSfx();
+          showToast("Đã gửi kết quả về Google Sheet!");
+        } catch (err) {
+          if (statusBox) {
+            statusBox.innerHTML = `<span class="text-rose-600 font-bold">❌ Gửi chưa thành công:</span> Kiểm tra lại đường dẫn Google Apps Script Web App và quyền truy cập "Anyone".`;
+          }
+          audioEngine.playWrongSfx();
+          showToast("Không gửi được tới Google Sheet, hãy kiểm tra lại link Web App.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "📤 Gửi kết quả về Google Sheet";
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastPop");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 2400);
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        loadGameState();
+        renderAll();
+        if (state.audioEnabled) {
+          audioEngine.startBgm();
+        }
+      });
+    </script>
+  <div id="gate" style="position:fixed;inset:0;z-index:99999;background:#ffe4ef;display:flex;align-items:center;justify-content:center;padding:20px">
+<form id="gf" style="background:#fff;border-radius:20px;padding:24px;max-width:320px;width:100%;text-align:center;color:#6b2147">
+<p><b>Nhập mã học viên</b></p><input id="gc" placeholder="Ví dụ: THO07" autocomplete="off" style="width:100%;padding:10px;border:2px solid #ffb3cf;border-radius:12px;text-align:center">
+<button id="gb" style="margin-top:12px;width:100%;padding:10px;border-radius:12px;background:#d6336c;color:#fff;font-weight:700">Vào học</button><p id="gm" role="status"></p></form></div>
+<script>
+document.getElementById("gf").onsubmit=async e=>{e.preventDefault();const $=i=>document.getElementById(i),code=$("gc").value.trim().toUpperCase();if(!code)return;
+$("gb").disabled=true;$("gm").textContent="Đang vào…";
+try{const r=await(await fetch("https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec",{method:"POST",body:JSON.stringify({code})})).json();if(r.error)throw r.error;
+window.HV=code;const n=$("studentNameInput");n.value=r.name+" ("+code+")";n.readOnly=true;saveStudentMeta();$("gate").remove()}
+catch(x){$("gm").textContent=typeof x==="string"?x:"Chưa kết nối được, em thử lại nhé.";$("gb").disabled=false}};
+</script>
+<script>(()=>{const i=document.getElementById("gc"),b=document.getElementById("gb");let s="";try{s=localStorage.getItem("hv")||""}catch(e){}
+b.addEventListener("click",()=>{i.value=i.value.trim().toUpperCase();try{localStorage.setItem("hv",i.value)}catch(e){}},true);
+if(s){i.value=s;if(1)b.click()}
+const d=document.createElement("button");d.type="button";d.textContent="Đổi mã";d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:100000;font-size:12px;padding:4px 10px";
+d.onclick=()=>{try{localStorage.removeItem("hv")}catch(e){}location.reload()};document.body.append(d)})();</script>
+</body>
+</html>
