@@ -158,5 +158,10 @@ function finish(){
 
 $("again").onclick = () => { $("result").classList.add("hide"); $("start").classList.remove("hide"); };
 </script>
+<script>(()=>{const i=document.getElementById("name"),b=document.getElementById("go");let s="";try{s=localStorage.getItem("hv")||""}catch(e){}
+b.addEventListener("click",()=>{i.value=i.value.trim().toUpperCase();try{localStorage.setItem("hv",i.value)}catch(e){}},true);
+if(s){i.value=s;if(0)b.click()}
+const d=document.createElement("button");d.type="button";d.textContent="Đổi mã";d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:100000;font-size:12px;padding:4px 10px";
+d.onclick=()=>{try{localStorage.removeItem("hv")}catch(e){}location.reload()};document.body.append(d)})();</script>
 </body>
 </html>

@@ -13,4 +13,9 @@ let k=0;while(L[k+1]&&n>=L[k+1][0])k++;const a=PET[code.replace(/\d/g,"")]||"�
 $("pet").style.fontSize=L[k][2]+"px";$("pet").textContent=k==0?"🥚":k==1?"🐣":k==4?"👑"+a:a;
 $("t").textContent=r.name+": "+L[k][1]+" · "+n+" ngày học."+(L[k+1]?" Còn "+(L[k+1][0]-n)+" ngày nữa sẽ lớn!":" Lớn nhất rồi!")}
 catch(e){$("t").textContent="Chưa kết nối được, em thử lại nhé."}};
-</script></body></html>
+</script><script>(()=>{const i=document.getElementById("c"),b=document.getElementById("b");let s="";try{s=localStorage.getItem("hv")||""}catch(e){}
+b.addEventListener("click",()=>{i.value=i.value.trim().toUpperCase();try{localStorage.setItem("hv",i.value)}catch(e){}},true);
+if(s){i.value=s;if(1)b.click()}
+const d=document.createElement("button");d.type="button";d.textContent="Đổi mã";d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:100000;font-size:12px;padding:4px 10px";
+d.onclick=()=>{try{localStorage.removeItem("hv")}catch(e){}location.reload()};document.body.append(d)})();</script>
+</body></html>
