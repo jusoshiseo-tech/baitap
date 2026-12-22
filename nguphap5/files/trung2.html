@@ -3,20 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tiếng Hàn 5 Phút</title>
+<title>NGỮ PHÁP TIẾNG HÀN 5</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#4a2a2f;--sub:#8a6a72;--pink:#ffd9e5;--pink-d:#e0708f;--mint:#d9f4e6;--mint-d:#4fa882;--pet:#fff0c8;--pet-d:#c88a1e}
+:root{
+  --ink:#1b395c;
+  --sub:#557496;
+  --blue:#cfe8ff;
+  --blue-d:#2d7fd6;
+  --mint:#d9f4e6;
+  --mint-d:#4fa882;
+  --pet:#fff0c8;
+  --pet-d:#c88a1e;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Nunito","Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh;background:#fde4ee radial-gradient(#f9c9da 1.5px,transparent 1.5px) 0 0/22px 22px;padding:14px}
+body{
+  margin:0;
+  font-family:"Nunito","Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  min-height:100vh;
+  background:#e2f0fc radial-gradient(#b8d8f6 1.5px,transparent 1.5px) 0 0/22px 22px;
+  padding:14px;
+}
 .wrap{max-width:860px;margin:0 auto}
 .bar{display:flex;justify-content:space-between;margin-bottom:12px}
-.pill{background:#fff;border:1.5px solid #f3b8cb;border-radius:22px;padding:7px 16px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none}
-.main{background:#fffdfd;border:1.5px solid #f6cbd9;border-radius:34px;padding:16px;box-shadow:0 12px 36px rgba(224,112,143,.16)}
-.banner{border-radius:24px;height:170px;background:linear-gradient(180deg,#ffd0df,#ffe9f0 70%,#fff3f6);display:flex;align-items:center;justify-content:center;border:1.5px solid #f6cbd9;position:relative;overflow:hidden}
+.pill{
+  background:#fff;
+  border:1.5px solid #a9cef2;
+  border-radius:22px;
+  padding:7px 16px;
+  font-family:"Baloo 2",sans-serif;
+  font-weight:800;
+  font-size:15px;
+  color:var(--ink);
+  text-decoration:none;
+  box-shadow:0 3px 10px rgba(45,127,214,.08);
+}
+.main{
+  background:#fcfeff;
+  border:1.5px solid #c2def8;
+  border-radius:34px;
+  padding:16px;
+  box-shadow:0 12px 36px rgba(45,127,214,.16);
+}
+.banner{
+  border-radius:24px;
+  height:170px;
+  background:linear-gradient(180deg,#b7dcff,#dceeff 70%,#f2f9ff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1.5px solid #c2def8;
+  position:relative;
+  overflow:hidden;
+}
 .banner img{width:100%;height:100%;object-fit:cover;display:block}
-.banner h1{margin:0;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(26px,6vw,42px);text-shadow:0 2px 0 #fff}
-.banner .fl{position:absolute;font-size:34px}
+.banner h1{
+  margin:0;
+  font-family:"Baloo 2",sans-serif;
+  font-weight:800;
+  font-size:clamp(24px,5.6vw,42px);
+  color:#1b395c;
+  text-shadow:0 2px 0 #fff, 0 5px 14px rgba(45,127,214,.22);
+  z-index:2;
+  text-align:center;
+  padding:0 12px;
+}
+.banner .fl{position:absolute;font-size:34px;z-index:1}
 h2{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;font-size:26px;margin:20px 0 2px}
 .sub{text-align:center;color:var(--sub);font-size:15px;margin:0 0 16px}
 .back{display:inline-block;margin:14px 0 0 4px;color:var(--sub);font-weight:700;text-decoration:none;font-size:15px}
@@ -30,7 +83,7 @@ h2{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;font-size:
 .lvc .ic img{height:90px;max-width:100%;object-fit:contain}
 .lvc .go,.cat .go{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:800}
 .lvc .cnt{position:absolute;left:12px;bottom:10px;background:#ffffffd9;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
-.c1{background:linear-gradient(160deg,#ffe3ec,#ffc9da);border-color:#f3a9c0;color:#e0708f}
+.c1{background:linear-gradient(160deg,#dff0ff,#b5d9ff);border-color:#94c4f2;color:var(--blue-d)}
 .c2{background:linear-gradient(160deg,#e6f8ee,#c8ecdb);border-color:#9fd6bb;color:#4fa882}
 .c3{background:linear-gradient(160deg,#eee8fd,#d8cdf6);border-color:#bfb0ec;color:#8068c8}
 .c4{background:linear-gradient(160deg,#fff4d9,#fde3a8);border-color:#ecc86f;color:#c58f1f}
@@ -43,7 +96,7 @@ h2{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;font-size:
 .cat small{font-weight:700;color:var(--sub);font-size:14px}
 .cat .ic{font-size:68px;text-align:center;margin-top:12px}
 .cat .cnt{position:absolute;left:20px;bottom:14px;background:#fff;border-radius:14px;padding:3px 12px;font-size:12px;font-weight:700}
-.cat.v{background:linear-gradient(160deg,#ffe3ec,#ffc9da);border-color:#f3a9c0;color:#e0708f}
+.cat.v{background:linear-gradient(160deg,#dff0ff,#b5d9ff);border-color:#94c4f2;color:var(--blue-d)}
 .cat.g{background:linear-gradient(160deg,#e6f8ee,#c8ecdb);border-color:#9fd6bb;color:#4fa882}
 .cat.p{background:linear-gradient(160deg,#fff6dc,#ffe3a3);border-color:#ecc86f;color:#c58f1f}
 .cat b,.cat small{color:var(--ink)}
@@ -54,17 +107,17 @@ h2{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;font-size:
 .tile .l{font-size:12px;font-weight:700;color:var(--sub)}
 .tile .t{font-size:11px;color:var(--sub);display:block;min-height:14px;margin-top:2px}
 .tile.on{transition:transform .12s}.tile.on:hover{transform:translateY(-3px)}
-.tile.on.v{background:var(--pink);border-color:#f3a9c0}
+.tile.on.v{background:var(--blue);border-color:#94c4f2}
 .tile.on.g{background:var(--mint);border-color:#9fd6bb}
-.tile.off{background:#faf6f7;border:1.5px dashed #e3d4d9;color:#b9a7ad;pointer-events:none}
-.tile.off .l,.tile.off .t{color:#c9bbc0}
+.tile.off{background:#f3f8fc;border:1.5px dashed #cfe0ef;color:#9cb2c7;pointer-events:none}
+.tile.off .l,.tile.off .t{color:#b4c6d6}
 .tile .ok{color:var(--mint-d);font-weight:800}
 .foot{text-align:center;color:var(--sub);font-size:14px;margin:18px 0 4px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><a class="pill" href="#">🌸 Tiếng Hàn 5 Phút</a><a class="pill" href="#">Cấp độ</a></div>
+  <div class="bar"><a class="pill" href="#">📘 NGỮ PHÁP TIẾNG HÀN 5</a><a class="pill" href="#">Cấp độ</a></div>
   <div class="main">
     <div class="banner" id="banner"></div>
     <div id="view"></div>
@@ -121,8 +174,8 @@ const tim = id => CAP.find(x => x.id === id);
 
 (function(){
   const b = document.getElementById("banner");
-  b.innerHTML = BANNER ? '<img src="'+BANNER+'" alt="Tiếng Hàn 5 Phút">' :
-    '<span class="fl" style="left:14px;top:10px">🌸</span><span class="fl" style="right:18px;top:16px">🏮</span><span class="fl" style="left:12%;bottom:8px">🌸</span><span class="fl" style="right:14%;bottom:6px">🌸</span><h1>TIẾNG HÀN 5 PHÚT</h1>';
+  b.innerHTML = BANNER ? '<img src="'+BANNER+'" alt="NGỮ PHÁP TIẾNG HÀN 5">' :
+    '<span class="fl" style="left:14px;top:10px">📘</span><span class="fl" style="right:18px;top:16px">🏮</span><span class="fl" style="left:12%;bottom:8px">✨</span><span class="fl" style="right:14%;bottom:6px">💧</span><h1>NGỮ PHÁP TIẾNG HÀN 5</h1>';
 })();
 
 function trangChu(){
