@@ -57,10 +57,8 @@ button{font-family:inherit;cursor:pointer}
     <span class="tag">10 câu</span>
     <span class="tag">25 giây/câu</span>
   </div>
-  <label for="ten">Họ và tên học viên</label>
-  <input id="ten" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name">
-  <label for="lop">Lớp</label>
-  <input id="lop" placeholder="Ví dụ: Trung cấp 2 - tối 2-4-6">
+  <label for="ten">Mã học viên</label>
+  <input id="ten" placeholder="Ví dụ: MEO" autocomplete="off">
   <div class="err" id="err"></div>
   <button class="btn" id="bat-dau">Bắt đầu làm bài</button>
 </div>
@@ -126,9 +124,21 @@ const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math
 let ten, lop, idx=0, dung=0, timer=null, t0=0, canh=0, chiTiet=[], payload=null, daChon=false;
 const D = {v:0,g:0,1:0,2:0,3:0};
 
-$("bat-dau").onclick = () => {
-  ten = $("ten").value.trim(); lop = $("lop").value.trim();
-  if(!ten || !lop){ $("err").textContent = "Vui lòng nhập đủ họ tên và lớp."; return; }
+const oMa = $("ten");
+try{ oMa.value = localStorage.getItem("hv5") || ""; }catch(e){}
+$("bat-dau").onclick = async () => {
+  const ma = oMa.value.trim().toUpperCase();
+  if(!ma){ $("err").textContent = "Em nhập mã học viên nhé."; return; }
+  $("bat-dau").disabled = true; $("err").textContent = "Đang kiểm tra mã…";
+  try{
+    const r = await (await fetch(SCRIPT_URL, {method:"POST", body:JSON.stringify({code:ma})})).json();
+    if(r.error) throw r.error;
+    ten = r.name + " (" + ma + ")"; lop = r.lop || "Ngữ pháp 5";
+    try{ localStorage.setItem("hv5", ma); }catch(e){}
+  }catch(x){
+    $("err").textContent = typeof x === "string" ? x : "Chưa kết nối được, em thử lại nhé.";
+    $("bat-dau").disabled = false; return;
+  }
   $("s-start").classList.add("hidden"); $("s-quiz").classList.remove("hidden");
   hien();
 };
