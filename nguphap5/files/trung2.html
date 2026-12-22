@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NGỮ PHÁP TIẾNG HÀN 5</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1b395c;
@@ -26,7 +26,7 @@ body{
   padding:14px;
 }
 .wrap{max-width:860px;margin:0 auto}
-.bar{display:flex;justify-content:space-between;margin-bottom:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .pill{
   background:#fff;
   border:1.5px solid #a9cef2;
@@ -43,12 +43,12 @@ body{
   background:#fcfeff;
   border:1.5px solid #c2def8;
   border-radius:34px;
-  padding:16px;
+  padding:18px;
   box-shadow:0 12px 36px rgba(45,127,214,.16);
 }
 .banner{
   border-radius:24px;
-  height:170px;
+  height:175px;
   background:linear-gradient(180deg,#b7dcff,#dceeff 70%,#f2f9ff);
   display:flex;
   align-items:center;
@@ -72,34 +72,57 @@ body{
 .banner .fl{position:absolute;font-size:34px;z-index:1}
 h2{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;font-size:26px;margin:20px 0 2px}
 .sub{text-align:center;color:var(--sub);font-size:15px;margin:0 0 16px}
-.back{display:inline-block;margin:14px 0 0 4px;color:var(--sub);font-weight:700;text-decoration:none;font-size:15px}
-/* thẻ cấp độ */
-.lv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lvc{border-radius:24px;padding:14px 16px 10px;min-height:190px;border:1.5px solid;text-decoration:none;color:var(--ink);position:relative;display:block;transition:transform .15s;overflow:hidden}
-.lvc:hover,.cat:hover{transform:translateY(-3px)}
-.lvc b{font-family:"Baloo 2",sans-serif;font-size:clamp(18px,4.6vw,25px);display:block;line-height:1.1}
-.lvc small{font-weight:700;color:var(--sub);font-size:13px}
-.lvc .ic{font-size:64px;text-align:center;margin-top:10px;line-height:1.1}
-.lvc .ic img{height:90px;max-width:100%;object-fit:contain}
-.lvc .go,.cat .go{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-weight:800}
-.lvc .cnt{position:absolute;left:12px;bottom:10px;background:#ffffffd9;border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700}
-.c1{background:linear-gradient(160deg,#dff0ff,#b5d9ff);border-color:#94c4f2;color:var(--blue-d)}
-.c2{background:linear-gradient(160deg,#e6f8ee,#c8ecdb);border-color:#9fd6bb;color:#4fa882}
-.c3{background:linear-gradient(160deg,#eee8fd,#d8cdf6);border-color:#bfb0ec;color:#8068c8}
-.c4{background:linear-gradient(160deg,#fff4d9,#fde3a8);border-color:#ecc86f;color:#c58f1f}
-.lvc b,.lvc small{color:var(--ink)}
-/* thẻ từ vựng / ngữ pháp / thú cưng */
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  margin:10px 0 12px 2px;
+  color:var(--sub);
+  font-weight:800;
+  text-decoration:none;
+  font-size:14px;
+  background:#eef7ff;
+  padding:6px 14px;
+  border-radius:16px;
+  border:1px solid #c2def8;
+}
+.back:hover{background:#dceeff;color:var(--ink)}
+
+/* 3 thẻ: Từ vựng / Ngữ pháp / Thú cưng */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:720px){.cards{grid-template-columns:1fr}.lvc{min-height:170px}}
-.cat{border-radius:26px;padding:18px 20px 12px;min-height:200px;border:1.5px solid;text-decoration:none;color:var(--ink);position:relative;display:block;transition:transform .15s}
+@media(max-width:720px){.cards{grid-template-columns:1fr}}
+.cat{
+  border-radius:26px;
+  padding:18px 20px 14px;
+  min-height:205px;
+  border:1.5px solid;
+  text-decoration:none;
+  color:var(--ink);
+  position:relative;
+  display:block;
+  transition:transform .15s, box-shadow .15s;
+}
+.cat:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(27,57,92,.09)}
 .cat b{font-family:"Baloo 2",sans-serif;font-size:24px;display:block}
 .cat small{font-weight:700;color:var(--sub);font-size:14px}
+.cat .go{
+  position:absolute;right:14px;top:14px;
+  width:30px;height:30px;border-radius:50%;
+  background:#fff;border:1.5px solid currentColor;
+  display:flex;align-items:center;justify-content:center;font-weight:800;
+}
 .cat .ic{font-size:68px;text-align:center;margin-top:12px}
-.cat .cnt{position:absolute;left:20px;bottom:14px;background:#fff;border-radius:14px;padding:3px 12px;font-size:12px;font-weight:700}
+.cat .cnt{
+  position:absolute;left:18px;bottom:14px;
+  background:#fff;border-radius:14px;padding:3px 12px;
+  font-size:12px;font-weight:800;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
 .cat.v{background:linear-gradient(160deg,#dff0ff,#b5d9ff);border-color:#94c4f2;color:var(--blue-d)}
-.cat.g{background:linear-gradient(160deg,#e6f8ee,#c8ecdb);border-color:#9fd6bb;color:#4fa882}
-.cat.p{background:linear-gradient(160deg,#fff6dc,#ffe3a3);border-color:#ecc86f;color:#c58f1f}
-.cat b,.cat small{color:var(--ink)}
+.cat.g{background:linear-gradient(160deg,#e6f8ee,#c8ecdb);border-color:#9fd6bb;color:var(--mint-d)}
+.cat.p{background:linear-gradient(160deg,#fff6dc,#ffe3a3);border-color:#ecc86f;color:var(--pet-d)}
+.cat b,.cat small,.cat .cnt{color:var(--ink)}
+
 /* ô bài */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:14px}
 .tile{border-radius:18px;padding:10px 6px 9px;text-align:center;text-decoration:none;color:var(--ink);border:1.5px solid;display:block;line-height:1.2}
@@ -112,12 +135,15 @@ h2{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;font-size:
 .tile.off{background:#f3f8fc;border:1.5px dashed #cfe0ef;color:#9cb2c7;pointer-events:none}
 .tile.off .l,.tile.off .t{color:#b4c6d6}
 .tile .ok{color:var(--mint-d);font-weight:800}
-.foot{text-align:center;color:var(--sub);font-size:14px;margin:18px 0 4px}
+.foot{text-align:center;color:var(--sub);font-size:14px;margin:20px 0 4px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><a class="pill" href="#">📘 NGỮ PHÁP TIẾNG HÀN 5</a><a class="pill" href="#">Cấp độ</a></div>
+  <div class="bar">
+    <a class="pill" href="#">📘 NGỮ PHÁP TIẾNG HÀN 5</a>
+    <a class="pill" href="#">Ngữ pháp 5</a>
+  </div>
   <div class="main">
     <div class="banner" id="banner"></div>
     <div id="view"></div>
@@ -126,93 +152,89 @@ h2{font-family:"Baloo 2",sans-serif;font-weight:800;text-align:center;font-size:
 </div>
 
 <script>
-/* ============================================================
-   THẦY/CÔ CHỈ CẦN SỬA PHẦN NÀY
-   ============================================================ */
 const BANNER = "";
 const TONG = 50;
 
-const CAP = [
-  {id:"so1",    ten:"Sơ cấp 1",    han:"초급 1", cls:"c1", icon:"📚", img:""},
-  {id:"so2",    ten:"Sơ cấp 2",    han:"초급 2", cls:"c2", icon:"📝", img:""},
-  {id:"trung3", ten:"Trung cấp 3", han:"중급 3", cls:"c3", icon:"🎧", img:""},
-  {id:"trung4", ten:"Trung cấp 4", han:"중급 4", cls:"c4", icon:"🎯", img:""}
-];
-
 const BAI = {
-  so1:    { tuvung:{}, nguphap:{} },
-  so2:    { tuvung:{}, nguphap:{} },
-  trung3: { tuvung:{}, nguphap:{} },
-  trung4: {
-    tuvung: {
-      1: "tu-vung-bai-1.html",
-      2: "tu-vung-bai-2.html",
-      3: "tu-vung-bai-3.html",
-      4: "tu-vung-bai-4.html",
-      5: "tu-vung-bai-5.html",
-      6: "tu-vung-bai-6.html",
-    },
-    nguphap: {
-      1: "ngu-phap-1.html",
-      2: "ngu-phap-2.html",
-      3: "ngu-phap-3.html",
-      4: "ngu-phap-4.html",
-      5: "ngu-phap-5.html",
-      6: "ngu-phap-6.html",
-    }
+  tuvung: {
+    1: "tu-vung-bai-1.html",
+    2: "tu-vung-bai-2.html",
+    3: "tu-vung-bai-3.html",
+    4: "tu-vung-bai-4.html",
+    5: "tu-vung-bai-5.html",
+    6: "tu-vung-bai-6.html"
+  },
+  nguphap: {
+    1: "ngu-phap-1.html",
+    2: "ngu-phap-2.html",
+    3: "ngu-phap-3.html",
+    4: "ngu-phap-4.html",
+    5: "ngu-phap-5.html",
+    6: "ngu-phap-6.html"
   }
 };
-/* ============================================================ */
 
 const MUC = {
-  tuvung: {ten:"Từ vựng", han:"어휘", nhan:"Bài", cls:"v", icon:"📖", mota:"Chọn bài đã học để làm quiz từ vựng."},
-  nguphap:{ten:"Ngữ pháp", han:"문법", nhan:"Ngữ pháp", cls:"g", icon:"✏️", mota:"Chọn ngữ pháp đã học để làm quiz ôn tập."}
+  tuvung:  {ten:"Từ vựng",  han:"어휘", nhan:"Bài",      cls:"v", icon:"📖", mota:"Chọn bài đã học để làm quiz từ vựng."},
+  nguphap: {ten:"Ngữ pháp", han:"문법", nhan:"Ngữ pháp", cls:"g", icon:"✏️", mota:"Chọn ngữ pháp đã học để làm quiz ôn tập."}
 };
+
 const view = document.getElementById("view");
-const dem = (c,k) => Object.keys(BAI[c][k]).length;
-const tim = id => CAP.find(x => x.id === id);
+const dem = k => Object.keys(BAI[k]).length;
 
 (function(){
   const b = document.getElementById("banner");
-  b.innerHTML = BANNER ? '<img src="'+BANNER+'" alt="NGỮ PHÁP TIẾNG HÀN 5">' :
-    '<span class="fl" style="left:14px;top:10px">📘</span><span class="fl" style="right:18px;top:16px">🏮</span><span class="fl" style="left:12%;bottom:8px">✨</span><span class="fl" style="right:14%;bottom:6px">💧</span><h1>NGỮ PHÁP TIẾNG HÀN 5</h1>';
+  b.innerHTML = BANNER
+    ? '<img src="'+BANNER+'" alt="NGỮ PHÁP TIẾNG HÀN 5">'
+    : '<span class="fl" style="left:14px;top:10px">📘</span>' +
+      '<span class="fl" style="right:18px;top:16px">🏮</span>' +
+      '<span class="fl" style="left:12%;bottom:8px">✨</span>' +
+      '<span class="fl" style="right:14%;bottom:6px">💧</span>' +
+      '<h1>NGỮ PHÁP TIẾNG HÀN 5</h1>';
 })();
 
 function trangChu(){
-  view.innerHTML = '<h2>Chọn cấp độ của bạn</h2><p class="sub">Vào đúng cấp đang học để xem danh sách bài.</p><div class="lv">' +
-    CAP.map(c => {
-      const n = dem(c.id,"tuvung") + dem(c.id,"nguphap");
-      const ic = c.img ? '<img src="'+c.img+'" alt="">' : c.icon;
-      return '<a class="lvc '+c.cls+'" href="#'+c.id+'"><b>'+c.ten+'</b><small>'+c.han+'</small><span class="go">›</span><div class="ic">'+ic+'</div><span class="cnt">'+(n?'Đã có '+n+' bài':'Sắp có')+'</span></a>';
-    }).join("") + '</div>';
+  view.innerHTML =
+    '<div class="cards">' +
+      Object.keys(MUC).map(k => {
+        const m = MUC[k];
+        return '<a class="cat '+m.cls+'" href="#'+k+'">' +
+                 '<b>'+m.ten+'</b><small>'+m.han+'</small><span class="go">›</span>' +
+                 '<div class="ic">'+m.icon+'</div>' +
+                 '<span class="cnt">Đã có '+dem(k)+'/'+TONG+' '+(k==="tuvung"?"bài":"ngữ pháp")+'</span>' +
+               '</a>';
+      }).join("") +
+      '<a class="cat p" href="./thucung5.html">' +
+        '<b>Thú cưng</b><small>펫 · 7 bạn</small><span class="go">›</span>' +
+        '<div class="ic">🐾</div>' +
+        '<span class="cnt">Tra cứu & chuyên cần</span>' +
+      '</a>' +
+    '</div>';
 }
 
-function trangCap(id){
-  const c = tim(id);
-  const petCard = id === "trung4"
-    ? '<a class="cat p" href="./thucung5.html"><b>Thú cưng</b><small>펫 · 7 bạn</small><span class="go">›</span><div class="ic">🐾</div><span class="cnt">Tra cứu & chuyên cần</span></a>'
-    : '';
-  view.innerHTML = '<a class="back" href="#">‹ Chọn cấp độ</a><h2>'+c.ten+' · '+c.han+'</h2><p class="sub">Chọn mục bạn muốn học.</p><div class="cards">' +
-    Object.keys(MUC).map(k => {
-      const m = MUC[k];
-      return '<a class="cat '+m.cls+'" href="#'+id+'/'+k+'"><b>'+m.ten+'</b><small>'+m.han+'</small><span class="go">›</span><div class="ic">'+m.icon+'</div><span class="cnt">Đã có '+dem(id,k)+'/'+TONG+' '+m.nhan.toLowerCase()+'</span></a>';
-    }).join("") + petCard + '</div>';
-}
-
-function danhSach(id,k){
-  const c = tim(id), m = MUC[k], ds = BAI[id][k];
-  let h = '<a class="back" href="#'+id+'">‹ '+c.ten+'</a><h2>'+m.ten+' · '+c.ten+'</h2><p class="sub">'+m.mota+'</p><div class="grid">';
-  for(let i=1;i<=TONG;i++){
-    if(ds[i]) h += '<a class="tile on '+m.cls+'" href="'+ds[i]+'"><span class="l">'+m.nhan+'</span><span class="n">'+i+'</span><span class="t ok">✓ Làm bài</span></a>';
-    else h += '<div class="tile off"><span class="l">'+m.nhan+'</span><span class="n">'+i+'</span><span class="t">Sắp có</span></div>';
+function danhSach(k){
+  const m = MUC[k], ds = BAI[k];
+  let h = '<a class="back" href="#">‹ Quay lại</a>' +
+          '<h2>'+m.ten+' · '+m.han+'</h2>' +
+          '<p class="sub">'+m.mota+'</p>' +
+          '<div class="grid">';
+  for(let i = 1; i <= TONG; i++){
+    if(ds[i]){
+      h += '<a class="tile on '+m.cls+'" href="'+ds[i]+'">' +
+             '<span class="l">'+m.nhan+'</span><span class="n">'+i+'</span><span class="t ok">✓ Làm bài</span>' +
+           '</a>';
+    } else {
+      h += '<div class="tile off">' +
+             '<span class="l">'+m.nhan+'</span><span class="n">'+i+'</span><span class="t">Sắp có</span>' +
+           '</div>';
+    }
   }
   view.innerHTML = h + '</div>';
 }
 
 function dinhTuyen(){
-  const p = location.hash.replace("#","").split("/");
-  if(tim(p[0]) && MUC[p[1]]) danhSach(p[0],p[1]);
-  else if(tim(p[0])) trangCap(p[0]);
+  const p = location.hash.replace("#","");
+  if(MUC[p]) danhSach(p);
   else trangChu();
   window.scrollTo(0,0);
 }
