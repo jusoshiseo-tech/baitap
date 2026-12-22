@@ -4,7 +4,7 @@
 <div id="pet" style="line-height:1.2;margin:24px 0"></div><p id="t" role="status"></p>
 <script>
 const URL_GAS="https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec";
-const PET={THO:"🐰",MEO:"🐱",CUN:"🐶",GAUTRUC:"🐼",KOALA:"🐨",HAMSTER:"🐹",CUU:"🐑",CANHCUT:"🐧",RAICA:"🦦",HEO:"🐷",ECH:"🐸",GACON:"🐥",VIT:"🦆",SOC:"🐿️",NHIM:"🦔",CAVOI:"🐳",RUA:"🐢",NAI:"🦌"};
+const PET={NI:"🦄",THO:"🐰",MEO:"🐱",CUN:"🐶",GAUTRUC:"🐼",KOALA:"🐨",HAMSTER:"🐹",CUU:"🐑",CANHCUT:"🐧",RAICA:"🦦",HEO:"🐷",ECH:"🐸",GACON:"🐥",VIT:"🦆",SOC:"🐿️",NHIM:"🦔",CAVOI:"🐳",RUA:"🐢",NAI:"🦌"};
 const $=x=>document.getElementById(x);
 $("b").onclick=async()=>{const code=$("c").value.trim().toUpperCase();$("t").textContent="Đang xem…";
 try{const r=await(await fetch(URL_GAS,{method:"POST",body:JSON.stringify({code})})).json();if(r.error){$("t").textContent=r.error;return}
