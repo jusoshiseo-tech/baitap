@@ -1,0 +1,137 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhiệm vụ 노동 시장의 변화</title><style>
+:root{color-scheme:light dark;--bg:#fff7fa;--card:#ffffff;--ink:#3b2635;--line:#f3cfe0;--main:#d96b98;--soft:#fdebf2;--accent:#8a7be8}
+@media(prefers-color-scheme:dark){:root{--bg:#1c141d;--card:#271b29;--ink:#f7e9f1;--line:#49314b;--main:#f29bc0;--soft:#362239;--accent:#b4a7ff}}
+body{margin:0 auto;max-width:700px;padding:18px;background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%);min-height:100vh;color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif}
+h1{color:var(--main);letter-spacing:-0.01em}h2{color:var(--main)}.q,details{white-space:pre-line;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 4px 14px rgba(217,107,152,.07)}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;box-sizing:border-box;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px rgba(217,107,152,.16)}
+textarea,.w{width:100%}button{cursor:pointer;margin:4px 0;border-radius:10px;transition:.15s}button:hover:not(:disabled){border-color:var(--main);background:var(--soft)}.go{background:linear-gradient(135deg,var(--main),var(--accent));color:#fff;border:none;font-weight:700;box-shadow:0 4px 12px rgba(217,107,152,.22)}.go:hover:not(:disabled){filter:brightness(1.04);background:linear-gradient(135deg,var(--main),var(--accent))}button:disabled{opacity:.45;cursor:default}label{display:block}#msg{white-space:pre-line;font-weight:700;color:var(--main)}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
+.btn-sm{font-size:.82em;padding:4px 10px;margin:0;border-radius:999px;background:var(--soft);border-color:var(--line)}
+.vi-mean{background:var(--soft);border-left:4px solid var(--main);padding:9px 12px;border-radius:10px;margin:8px 0 10px;font-size:.95em}
+.pool,.ans-box{display:flex;flex-direction:column;gap:7px;margin:8px 0}
+.ans-box{min-height:48px;padding:9px;border:2px dashed var(--line);border-radius:12px;background:rgba(253,235,242,.45)}
+.chip{text-align:left;width:100%;margin:0;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);transition:.15s}
+.chip:hover{border-color:var(--main);transform:translateY(-1px)}
+.chip.picked{background:var(--soft);border-color:var(--main)}
+.chip.ok{border-color:#34a86b;background:rgba(52,168,107,.14)}
+.chip.bad{border-color:#e05a6d;background:rgba(224,90,109,.14)}
+.row-info{font-size:.85em;opacity:.78;margin:4px 0}
+.mcq-res{margin-top:7px;padding:7px 11px;border-radius:10px;font-size:.92em;font-weight:600}
+.mcq-res.ok{color:#1d7a49;background:rgba(52,168,107,.15)}
+.mcq-res.bad{color:#b83248;background:rgba(224,90,109,.15)}
+</style></head><body><h1>다가올 노동 시장의 변화: 5 nhiệm vụ</h1>
+<div id="login"><input id="code" class="w" placeholder="Mã học viên"><button class="go w" id="in">Vào học</button></div>
+<nav id="nav"></nav><main id="main"></main><p id="msg" role="status"></p><script>
+const URL_GAS="https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec";
+const $=s=>document.querySelector(s);
+const add=(p,tag,text="",cls="")=>{const e=document.createElement(tag);e.textContent=text;e.className=cls;p.append(e);return e};
+const mix=a=>[...a].sort(()=>Math.random()-.5);
+const V="선보이다:ra mắt, giới thiệu|바코드:mã vạch|실직:mất việc|고용:thuê lao động, việc làm|감축되다:bị cắt giảm|진보하다:tiến bộ|추산하다:ước tính|보유하다:nắm giữ, sở hữu|직무:nhiệm vụ công việc|추세:xu hướng|공존하다:cùng tồn tại|여건:điều kiện|과세:việc đánh thuế|부과하다:áp (thuế), giao|강구하다:tìm (biện pháp)|구축하다:xây dựng, thiết lập".split("|").map(x=>x.split(":"));
+const mean=V.map(x=>x[1]);
+const m=(q,o)=>({q,o:o.split("|")}),t=q=>({q,text:1});
+const match="자기 스스로 하는 것이 없이 강력하거나 주가 되는 것에 붙어 있게 되다|전에 없던 것이 처음으로 생각되어 만들어지다|감정이나 기운, 세력 등을 점점 높아지게 하다|일정한 기준이나 분량을 채워 부족함이 없게 하다";
+
+const READ_ORDER=[{"title": "Đoạn 1", "vi": "Gần đây, 'Amazon Go' ra mắt tại Mỹ hơi khác siêu thị ta biết: đây là cửa hàng không người đầu tiên, không quầy tính tiền, không thu ngân. Khách cầm hàng đi ra là tiền tự trừ vào thẻ đã đăng ký trên ứng dụng, không còn phải xếp hàng hay quét mã vạch.", "sents": ["최근 미국에서 선보인 ‘아마존 고(Amazon Go)’는 우리가 알고 있는 마트와는 좀 다르다.", "이곳은 계산대와 계산원이 없는 최초의 무인점포이다.", "소비자가 구입을 원하는 상품을 들고 매장을 나가면 스마트폰 앱에 등록된 신용카드에서 자동으로 결제된다.", "이 시스템으로 인해 더 이상 손님들은 계산대 앞에서 길게 줄을 서거나 바코드를 찍을 필요가 없어졌다."]}, {"title": "Đoạn 2", "vi": "Người tiêu dùng rõ ràng thấy tiện hơn, nhưng đằng sau đó là việc làm trong cửa hàng biến mất. Camera và cảm biến trên trần làm thay con người. Cửa hàng cần 80 nhân viên chỉ cần 8 người là đủ.", "sents": ["소비자들은 기술 발전으로 분명 편리해졌지만 이 편리함 뒤에는 매장에서의 일자리가 사라졌다는 사실이 숨겨져 있다.", "‘아마존 고’에서는 천장에 매달린 카메라와 센서 기술이 인간을 대신해서 일한다.", "80명의 직원이 필요한 매장도 이 시스템을 적용하면 8명으로 충분히 운영된다."]}, {"title": "Đoạn 3", "vi": "Cửa hàng không người đang lan nhanh ở Mỹ, Trung Quốc, Nhật Bản. Hệ thống này hấp dẫn với chủ doanh nghiệp vì giảm chi phí, tăng hiệu quả, nhưng khiến người lao động thêm sợ mất việc. Việc làm đã bị cắt giảm và nhiều người lo ngại thất nghiệp hàng loạt.", "sents": ["현재 미국뿐만 아니라 중국, 일본 등을 중심으로 무인점포가 빠르게 확산되고 있다.", "이러한 시스템은 경영자 입장에서는 비용을 절감하고 업무 효율도 높일 수 있어 매력적이겠지만 노동자 입장에서는 실직의 두려움을 고조시키는 존재이다.", "이처럼 우리 사회는 이미 자동화 기술로 고용이 감축되고 있으며 이에 따른 대규모 실직을 우려하는 목소리가 높다."]}, {"title": "Đoạn 4", "vi": "Tuy vậy, việc làm cũ mất đi không có nghĩa tổng số việc làm giảm. Diễn đàn Kinh tế Thế giới ước tính trong 10 năm tới công nghệ sẽ tạo ra 133 triệu việc làm, vì cơ cấu kinh tế xã hội thay đổi làm tăng nhu cầu ở lĩnh vực mới, như nghề IT, chuyên gia chế tạo nội tạng nhân tạo hay robot phỏng sinh.", "sents": ["하지만 기술이 진보하면서 기존의 일자리가 사라지게 될지라도 이것이 전체 일자리 수의 감소를 의미하는 것은 아니다.", "세계경제포럼에서 발표한 미래 직업 보고서에 따르면 향후 10년간 기술 발전으로 세계에서 창출될 일자리를 1억 3,300만 개 정도로 추산했다.", "기술 개발이 가속화되면서 경제·사회적 구조가 변하는 만큼 새로운 분야에서 수요가 증가하기 때문이다.", "예를 들면 소프트웨어 엔지니어나 웹 개발자처럼 정보통신기술(IT)과 관련된 수많은 일자리가 생겨날 것이며 건강에 대한 수요를 충족시키기 위해서 인공 장기 제조 전문가, 생체 모방 로봇 개발자와 같은 새로운 직업도 등장할 것이다."]}, {"title": "Đoạn 5", "vi": "Hình thức tuyển dụng mới cũng xuất hiện, tiêu biểu là Uber: ứng dụng nối tài xế với khách, tài xế dùng xe riêng kiếm tiền. Lao động thời vụ làm khi cần sẽ tăng.", "sents": ["또한 회사가 노동자를 채용했던 기존의 방식과 달리 새로운 고용 형태도 등장하고 있는데 차량 공유 기업인 ‘우버(Uber)’가 대표적인 사례이다.", "‘우버’는 모바일 앱을 통해 운전자와 차량이 필요한 고객을 연결시켜 준다.", "‘우버’에 등록된 운전자는 개인 차량을 활용해 고객을 태워다 주고 돈을 벌 수 있다.", "이제는 재능과 시간을 보유한 구직자가 네트워크를 활용해 필요할 때마다 일하는 임시직 근로자가 늘어날 것이다."]}, {"title": "Đoạn 6", "vi": "Công việc chuyển sang kỹ thuật số nên có thể làm ở nơi mình muốn mà không cần đi lại. Ngày càng nhiều người làm tại nhà để chăm con hoặc vừa du lịch vừa làm. Tương lai, công việc và cuộc sống sẽ cân bằng hơn.", "sents": ["뿐만 아니라 모든 업무가 사이버 공간에서 디지털로 전환되면서 출퇴근 없이 원하는 공간에서 일하는 것이 가능해졌다.", "직무에 따라 재택근무를 하며 아이를 돌보거나 장기간 해외여행을 하면서 일하는 사람이 증가하는 추세이다.", "앞으로 일과 가정, 일과 여가가 공존할 수 있는 근무 형태가 증가하면 노동자들의 일에 대한 선택 범주가 더욱 넓어지고 삶과 일의 균형이 이루어지는 시대가 될 것이다."]}, {"title": "Đoạn 7", "vi": "Công nghệ chắc chắn thay đổi lớn thị trường lao động, nhưng không cần chỉ phóng đại một mặt để lo sợ. Con người có thể làm những việc nhân văn hơn, thể hiện bản thân. Muốn vậy, chính phủ phải đánh thuế doanh nghiệp tự động hóa để hỗ trợ người mất việc, bảo vệ quyền của lao động thời vụ và xây dựng hệ thống đào tạo.", "sents": ["발달된 기술은 미래 노동 시장에 큰 변화를 가져다줄 것이 분명하지만 한 측면만을 확대하여 실직에 대한 불안감을 키울 필요는 없다.", "오히려 변화된 노동 시장에서는 기계가 대신할 수 없는 보다 인간다운 일에 종사하면서 자아를 실현하고 종속된 업무에서 벗어나 삶의 질을 높일 수 있는 여건을 마련할 수 있을 것이다.", "그러한 일이 현실화되기 위해서는 정부가 자동화 시스템으로 인력을 대체한 기업에 과세를 부과하여 실직을 당한 노동자들의 소득을 지원할 수 있는 방안을 마련해야 한다.", "또한 임시직 노동자의 노동권을 보장하는 정책을 강구하고 노동자들이 새로운 환경과 기술에 적응할 수 있도록 교육 시스템을 구축해야 한다.", "기술의 진보에 적극적으로 대처해 나가는 노력이야말로 삶의 질을 높이는 길이 될 것이다."]}];
+
+const S=[
+{n:"Từ vựng",items:[...V.map(([w,v])=>m(w,[v,...mix(mean.filter(x=>x!==v)).slice(0,3)].join("|"))),m("새 기술이 (   ) 일자리가 줄고 있다.","진보하면서|공존하면서|선보이면서"),m("정부는 기업에 세금을 (   ).","부과한다|보유한다|추산한다"),m("실업 문제의 해결책을 (   ) 한다.","강구해야|감축해야|선보여야"),m("재택근무가 늘어나는 (   )이다.","추세|과세|여건")]},
+{n:"Ngữ pháp",note:"-(으)로 인해: do, bởi\n뿐만 아니라: không những… mà còn\n-(으)ㄹ지라도: dù cho\n-(으)ㄴ/는 만큼: vì, tương xứng với\n(이)야말로: chính là",items:[m("무인 시스템(   ) 계산대 줄이 없어졌다.","으로 인해|이야말로|은커녕"),m("미국(   ) 중국에서도 무인점포가 늘고 있다.","뿐만 아니라|만큼|이야말로"),m("일자리가 (   ) 전체 수가 줄지는 않는다.","사라질지라도|사라지느니|사라질 만큼"),m("사회 구조가 (   ) 새 수요가 늘어난다.","변하는 만큼|변할지라도|변하느니"),m("교육(   ) 미래를 준비하는 길이다.","이야말로|으로 인해|뿐만 아니라"),t("‘-(으)로 인해’로 문장을 만드십시오."),t("‘-(으)ㄹ지라도’로 문장을 만드십시오."),t("‘-(이)야말로’로 문장을 만드십시오.")]},
+{n:"Ghép nghĩa",items:["종속되다", "창출되다", "고조시키다", "충족시키다"].map(q=>m(q,match))},
+{n:"Dịch câu",items:["계산원이 없는 무인점포가 빠르게 확산되고 있다.", "자동화 기술로 고용이 감축되어 실직을 우려하는 사람이 많다.", "기존의 일자리가 사라질지라도 새로운 일자리가 창출될 것이다.", "모든 업무가 디지털로 전환되면서 재택근무가 가능해졌다.", "정부는 임시직 노동자의 노동권을 보장해야 한다.", "기술의 진보에 적극적으로 대처하는 것이 삶의 질을 높이는 길이다."].map(q=>t("Dịch sang tiếng Việt: "+q))},
+{n:"Đọc hiểu",note:"Đọc nghĩa tiếng Việt của từng đoạn, sắp xếp các câu tiếng Hàn đúng thứ tự, rồi trả lời câu hỏi.",items:[
+...READ_ORDER.map(o=>({q:o.title,order:o})),
+{...m("이 글을 쓴 목적은?","기술 발전에 따른 노동 시장의 변화를 알리고 대처 방안을 제시하려고|무인점포를 광고하려고|자동화 기술을 금지하자고 주장하려고"),ans:"기술 발전에 따른 노동 시장의 변화를 알리고 대처 방안을 제시하려고"},{...m("이 글에 대한 설명으로 맞는 것은?","회사로 출근하는 것 대신 원하는 장소에서 일하는 사람이 늘 것이다|‘아마존 고’에서는 손님이 직접 계산해야 한다|회사는 비용 때문에 자동화를 꺼린다|전체 일자리 수가 줄어들 것이다"),ans:"회사로 출근하는 것 대신 원하는 장소에서 일하는 사람이 늘 것이다"},{...m("정부가 해야 할 노력으로 틀린 것은?","정규직 근로자의 권리를 지켜 줄 방안을 마련한다|자동화 시스템을 도입한 기업에 세금을 내게 한다|일자리를 빼앗긴 노동자에게 소득을 지원한다|신기술 교육 프로그램을 만든다"),ans:"정규직 근로자의 권리를 지켜 줄 방안을 마련한다"},{...m("‘아마존 고’ 방식을 쓰면 80명이 필요한 매장에 몇 명이 필요합니까?","8명|18명|80명"),ans:"8명"},{...m("새로운 고용 형태의 대표적인 사례는?","우버|아마존 고|세계경제포럼"),ans:"우버"},
+t("여러분이 원하는 근무 방식과 그 이유를 쓰십시오.")]}];
+
+const VI={"자기 스스로 하는 것이 없이 강력하거나 주가 되는 것에 붙어 있게 되다": "bị lệ thuộc vào cái mạnh hơn hoặc cái chính", "전에 없던 것이 처음으로 생각되어 만들어지다": "được tạo ra lần đầu", "감정이나 기운, 세력 등을 점점 높아지게 하다": "làm cảm xúc, khí thế dâng cao dần", "일정한 기준이나 분량을 채워 부족함이 없게 하다": "đáp ứng đủ tiêu chuẩn, số lượng", "기술 발전에 따른 노동 시장의 변화를 알리고 대처 방안을 제시하려고": "cho thấy biến đổi của thị trường lao động và đề xuất cách ứng phó", "무인점포를 광고하려고": "quảng cáo cửa hàng không người", "자동화 기술을 금지하자고 주장하려고": "chủ trương cấm tự động hóa", "회사로 출근하는 것 대신 원하는 장소에서 일하는 사람이 늘 것이다": "sẽ thêm nhiều người làm ở nơi mình muốn thay vì đến công ty", "‘아마존 고’에서는 손님이 직접 계산해야 한다": "khách phải tự tính tiền", "회사는 비용 때문에 자동화를 꺼린다": "công ty ngại tự động hóa vì chi phí", "전체 일자리 수가 줄어들 것이다": "tổng số việc làm sẽ giảm", "정규직 근로자의 권리를 지켜 줄 방안을 마련한다": "bảo vệ quyền của lao động chính thức", "자동화 시스템을 도입한 기업에 세금을 내게 한다": "thu thuế doanh nghiệp tự động hóa", "일자리를 빼앗긴 노동자에게 소득을 지원한다": "hỗ trợ thu nhập người mất việc", "신기술 교육 프로그램을 만든다": "lập chương trình đào tạo công nghệ mới"};
+let me,done=[],fb={};
+async function api(d){if(!URL_GAS){if(d.station!=null)done[d.station]=true;return{done,feedback:[],name:"bạn (XEM THỬ, không lưu điểm)",message:"Xem thử: đã qua nhiệm vụ, kết quả KHÔNG được lưu."}}const r=await(await fetch(URL_GAS,{method:"POST",body:JSON.stringify({...d,bai:"nodong"})})).json();if(r.error)throw r.error;return r}
+const say=x=>$("#msg").textContent=x;
+const fail=e=>say(typeof e=="string"?e:"Chưa kết nối được. Kiểm tra mạng hoặc báo giáo viên.");
+function nav(){const n=$("#nav");n.textContent="";S.forEach((s,i)=>{const open=S.slice(0,i).every((_,j)=>done[j]);const b=add(n,"button",(done[i]?"✅ ":open?"▶ ":"🔒 ")+(i+1)+". "+s.n);b.disabled=!open;b.onclick=()=>show(i)})}
+
+function makeOrderWidget(parent, cfg, head){
+  const resetBtn=add(head,"button","Xáo trộn lại","btn-sm");
+  resetBtn.type="button";
+  add(parent,"div",cfg.vi,"vi-mean");
+  add(parent,"div","Câu đã xếp (bấm vào câu để bỏ ra):","row-info");
+  const ansBox=add(parent,"div","","ans-box");
+  add(parent,"div","Các câu tiếng Hàn (bấm để chọn theo thứ tự):","row-info");
+  const pool=add(parent,"div","","pool");
+  const state={picked:[],shuffled:mix(cfg.sents)};
+
+  function render(){
+    ansBox.textContent="";
+    pool.textContent="";
+    state.picked.forEach((s,idx)=>{
+      const b=add(ansBox,"button",(idx+1)+". "+s,"chip picked");
+      b.type="button";
+      b.onclick=()=>{state.picked.splice(idx,1);render()};
+    });
+    state.shuffled.forEach(s=>{
+      if(state.picked.includes(s))return;
+      const b=add(pool,"button",s,"chip");
+      b.type="button";
+      b.onclick=()=>{state.picked.push(s);render()};
+    });
+  }
+  resetBtn.onclick=()=>{state.picked=[];state.shuffled=mix(cfg.sents);render()};
+  render();
+
+  return{
+    isOrder:true,
+    get value(){return state.picked.length===cfg.sents.length?state.picked.join(" "):""},
+    mark(){
+      [...ansBox.children].forEach((el,idx)=>{
+        el.classList.remove("ok","bad");
+        el.classList.add(state.picked[idx]===cfg.sents[idx]?"ok":"bad");
+      });
+    },
+    isCorrect(){return state.picked.every((s,idx)=>s===cfg.sents[idx])},
+    parentNode:parent
+  };
+}
+
+function show(i){const s=S[i],box=$("#main");box.textContent="";say(fb[i]?"Giáo viên nhận xét: "+fb[i]:"");add(box,"h2",s.n);
+if(s.note)add(box,"p",s.note).style.whiteSpace="pre-line";
+if(i==0){const d=add(box,"details");add(d,"summary","Học 16 từ trước (bấm để mở)");V.forEach(([w,v])=>add(d,"div",w+": "+v))}
+if(i==4&&!s.ready)return say("Giáo viên chưa đăng bài đọc.");
+const fields=s.items.map(it=>{const d=add(box,"div","","q");
+let f;
+if(it.order){const head=add(d,"div","","q-head");add(head,"span",it.q);f=makeOrderWidget(d,it.order,head)}
+else{add(d,"div",it.q);if(it.h)add(d,"small","Từ gợi ý: "+it.h);
+if(it.text){f=add(d,"textarea");f.rows=it.min?10:2;f.onpaste=e=>e.preventDefault();if(it.min){const c=add(d,"small","0자");f.oninput=()=>c.textContent=f.value.length+"자"}}
+else{f=add(d,"select","","w");add(f,"option","Chọn đáp án").value="";mix(it.o).forEach(o=>add(f,"option",VI[o]?o+" ("+VI[o]+")":o).value=o)}}
+return f});
+const b=add(box,"button","Nộp nhiệm vụ","go w");b.onclick=async()=>{
+if(fields.some((f,k)=>!f.value.trim()||f.value.length<(s.items[k].min||0)))return say(i==4?"Em xếp đủ tất cả câu trong mỗi đoạn và chọn đủ đáp án trắc nghiệm rồi nộp nhé.":"Em làm đủ tất cả câu (bài viết từ 250자) rồi nộp nhé.");
+if(i==4){
+  fields.filter(f=>f.isOrder).forEach(f=>f.mark());
+  const wrongCount=fields.filter(f=>f.isOrder&&!f.isCorrect()).length;
+  if(wrongCount>0)return say("Còn "+wrongCount+" đoạn xếp chưa đúng thứ tự (màu đỏ). Em sửa lại rồi nộp nhé!");
+  fields.forEach((f,k)=>{
+    const it=s.items[k];
+    if(!it.ans)return;
+    let badge=f.parentNode.querySelector(".mcq-res");
+    if(!badge)badge=add(f.parentNode,"div","","mcq-res");
+    badge.classList.remove("ok","bad");
+    const rightText=VI[it.ans]?it.ans+" ("+VI[it.ans]+")":it.ans;
+    if(f.value===it.ans){
+      badge.classList.add("ok");
+      badge.textContent="✅ Đúng!";
+    }else{
+      badge.classList.add("bad");
+      badge.textContent="❌ Chưa đúng — Đáp án đúng: "+rightText;
+    }
+  });
+}
+b.disabled=true;say("Đang gửi…");
+try{
+  const picks=fields.filter((_,k)=>!s.items[k].text&&!s.items[k].order).map(f=>f.value);
+  const texts=fields.filter((_,k)=>s.items[k].text||s.items[k].order).map(f=>f.value.trim());
+  const r=await api({code:me,station:i,picks,texts});
+  done=r.done;nav();say(r.message);if(r.model)r.model.forEach((x,k)=>add(fields[k].parentNode,"div","Bản dịch tham khảo: "+x))
+}catch(e){fail(e)}b.disabled=false}}
+$("#in").onclick=async()=>{me=$("#code").value.trim();say("Đang vào…");try{const r=await api({code:me});if(r.bai!=="nodong")throw "Bài này chưa mở. Em báo giáo viên nhé.";done=r.done;fb=r.feedback;S[4].ready=true;$("#login").hidden=true;nav();say("Chào "+r.name+"!")}catch(e){fail(e)}};
+</script></body></html>
