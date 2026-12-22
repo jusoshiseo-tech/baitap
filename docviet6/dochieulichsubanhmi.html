@@ -38,8 +38,8 @@ td{padding:6px;border-bottom:1px solid #eee;vertical-align:top}
   <p class="sub">경희한국어 고급 1 읽고 쓰기 · Unit 1 · 10 câu</p>
 
   <div id="start" class="card">
-    <label for="name">Họ tên học viên</label>
-    <input id="name" type="text" placeholder="Nhập họ tên rồi bấm Bắt đầu" maxlength="60">
+    <label for="name">Mã học viên</label>
+    <input id="name" type="text" placeholder="Mã học viên" maxlength="60">
     <button id="go">Bắt đầu</button>
   </div>
 
@@ -65,7 +65,7 @@ td{padding:6px;border-bottom:1px solid #eee;vertical-align:top}
 
 <script>
 // Điền địa chỉ Google Apps Script (Web app) vào đây nếu muốn nhận kết quả của học viên. Để trống = không gửi.
-const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbwktcg6NyMbycyKCd8C3SD8hnx-DxoCCVkymSMs78ngssHXMV5aIRykRC7vv2nf3gE/exec";
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec";
 
 const QS = [
  {t:"Từ vựng",q:"빵은 서양 사람들의 식탁에서 빼놓을 수 없는 ( )이다.",o:["주식","임금","신분","화폐"],a:0,
@@ -91,13 +91,20 @@ const QS = [
 ];
 
 const $ = id => document.getElementById(id);
-let order, i, score, log, name;
+let order, i, score, log, name, code;
 
 function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
 
-$("go").onclick = () => {
-  name = $("name").value.trim();
-  if(!name){ $("name").focus(); return; }
+$("go").onclick = async () => {
+  code = $("name").value.trim().toUpperCase();
+  if(!code){ $("name").focus(); return; }
+  $("go").disabled = true;
+  try{
+    const r = await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({code})})).json();
+    if(r.error) throw r.error;
+    name = r.name;
+  }catch(e){ alert(typeof e==="string" ? e : "Chưa kết nối được, em thử lại nhé."); return; }
+  finally{ $("go").disabled = false; }
   i = 0; score = 0; log = [];
   $("start").classList.add("hide"); $("result").classList.add("hide"); $("quiz").classList.remove("hide");
   show();
@@ -143,9 +150,8 @@ function finish(){
   $("review").innerHTML = log.map(l=>"<tr><td>Câu "+l.n+"</td><td>"+(l.ok?"✔ Đúng":"✘ Sai")+"</td><td>"+(l.ok?"":QS[l.n-1].o[QS[l.n-1].a])+"</td></tr>").join("");
   $("sent").textContent = "";
   if(SUBMIT_URL){
-    fetch(SUBMIT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},
-      body:JSON.stringify({name:name,score:score,total:QS.length,time:new Date().toISOString(),quiz:"bread-history"})})
-      .then(()=>{$("sent").textContent="Đã gửi kết quả cho giáo viên.";})
+    fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({code,nk:"banhmi",diem:score+"/"+QS.length})})
+      .then(r=>r.json()).then(r=>{if(r.error)throw r.error;$("sent").textContent="Đã gửi kết quả cho giáo viên.";})
       .catch(()=>{$("sent").textContent="Không gửi được kết quả.";});
   }
 }
