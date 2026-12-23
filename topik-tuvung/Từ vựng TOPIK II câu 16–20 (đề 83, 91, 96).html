@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Từ vựng TOPIK II câu 16–20 (đề 83, 91, 96)</title>
+<meta name="claude:search" content="Trắc nghiệm 15 từ vựng tiếng Hàn từ phần đọc TOPIK II câu 16–20, đề 83, 91 và 96. Bấm bắt đầu, mỗi từ có 15 giây, chọn nghĩa tiếng Việt và xem lại từ sai.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fb;--card:#fff;--ink:#14213d;--mute:#5b6784;--line:#c3d0ea;--pen:#2447c6;--ok:#12805c;--no:#c8372d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1629;--card:#18223b;--ink:#eef2ff;--mute:#a5b0cc;--line:#33436b;--pen:#8aa4ff;--ok:#4fd0a4;--no:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1629;--card:#18223b;--ink:#eef2ff;--mute:#a5b0cc;--line:#33436b;--pen:#8aa4ff;--ok:#4fd0a4;--no:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:24px 16px}
+section{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:22px}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 12px}
+.top{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem}
+.time{font-weight:800;color:var(--pen);font-size:1.4rem}
+.bar{height:8px;background:var(--line);margin:8px 0 20px}.bar i{display:block;height:100%;background:var(--pen)}
+.word{font:700 2.6rem/1.3 "Gowun Batang",serif;text-align:center;margin:12px 0 20px;word-break:keep-all}
+button{font:600 1rem "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:6px;padding:12px 14px;width:100%;margin-top:10px;text-align:left;cursor:pointer}
+button:disabled{cursor:default}button:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.go{background:var(--pen);border-color:var(--pen);color:var(--card);text-align:center}
+b.n{display:inline-block;width:26px;height:26px;border:2px solid var(--pen);border-radius:50%;text-align:center;line-height:22px;margin-right:10px;font-size:.8rem}
+.right{border-color:var(--ok);color:var(--ok)}.wrong{border-color:var(--no);color:var(--no)}
+.right b.n{background:var(--ok);border-color:var(--ok);color:var(--card)}.wrong b.n{background:var(--no);border-color:var(--no);color:var(--card)}
+#msg{min-height:1.5em;margin:14px 0 0;font-weight:600}
+li{margin:6px 0}
+</style>
+</head>
+<body>
+<main><section id="app"></section></main>
+<script>
+const W=[
+[83,"투명하다","trong suốt"],[83,"활용하다","tận dụng, ứng dụng"],[83,"드러내다","thể hiện, bộc lộ"],[83,"자극하다","kích thích"],[83,"감소하다","giảm sút"],
+[91,"파악하다","nắm bắt, nhận biết"],[91,"흡수하다","hấp thụ, thấm hút"],[91,"의존도","mức độ phụ thuộc"],[91,"견디다","chịu đựng"],[91,"살아남다","sống sót"],
+[96,"확보하다","đảm bảo, giữ sẵn"],[96,"반영하다","phản ánh"],[96,"예측하다","dự đoán"],[96,"대비하다","đề phòng, chuẩn bị trước"],[96,"구체적이다","cụ thể"]];
+const app=document.getElementById('app');
+let i,score,missed,timer,opts,done;
+const mix=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function home(){app.innerHTML=`<h1>Từ vựng TOPIK II đọc câu 16–20</h1><p>15 từ từ đề 83, 91, 96 (mỗi đề 5 từ). Mỗi từ có 15 giây để chọn nghĩa đúng.</p><button class="go" onclick="start()">Bắt đầu</button>`}
+function start(){i=0;score=0;missed=[];ask()}
+function ask(){
+const [de,ko,vi]=W[i];done=false;
+opts=mix([vi,...mix(W.map(w=>w[2]).filter(v=>v!==vi)).slice(0,3)]);
+app.innerHTML=`<div class="top"><span>Câu ${i+1}/15, đề ${de}</span><span class="time" id="t">15</span></div><div class="bar"><i id="b" style="width:100%"></i></div><div class="word" lang="ko">${ko}</div>${opts.map((o,k)=>`<button class="o" onclick="pick(${k})"><b class="n">${k+1}</b>${o}</button>`).join('')}<p id="msg" aria-live="polite"></p><div id="nx"></div>`;
+const end=Date.now()+15000;
+timer=setInterval(()=>{const left=Math.max(0,end-Date.now());document.getElementById('t').textContent=Math.ceil(left/1000);document.getElementById('b').style.width=left/150+'%';if(!left)pick(-1)},100)}
+function pick(k){
+if(done)return;done=true;clearInterval(timer);
+const vi=W[i][2],ok=opts[k]===vi;
+document.querySelectorAll('.o').forEach((b,j)=>{b.disabled=true;if(opts[j]===vi)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+if(ok)score++;else missed.push(W[i]);
+document.getElementById('msg').textContent=ok?'Đúng rồi!':(k<0?'Hết giờ. ':'Chưa đúng. ')+'Đáp án: '+vi;
+document.getElementById('nx').innerHTML=`<button class="go" onclick="next()">${i<14?'Câu tiếp theo':'Xem kết quả'}</button>`}
+function next(){if(++i<15)return ask();
+app.innerHTML=`<h1>Bạn đúng ${score}/15 từ</h1>${missed.length?'<p>Các từ cần ôn lại:</p><ul>'+missed.map(w=>`<li><span lang="ko">${w[1]}</span>: ${w[2]}</li>`).join('')+'</ul>':'<p>Bạn đã trả lời đúng tất cả.</p>'}<button class="go" onclick="start()">Làm lại</button>`}
+home();
+</script>
+</body>
+</html>
