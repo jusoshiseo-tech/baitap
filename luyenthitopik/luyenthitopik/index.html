@@ -18,7 +18,7 @@ button:disabled{opacity:.5;cursor:default}
 .opt{display:block;width:100%;text-align:left;margin:6px 0}
 .ok{background:var(--ok)!important;opacity:1!important}.no{background:var(--no)!important;opacity:1!important}
 table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}
-#pet{display:flex;align-items:center;gap:10px}#face{font-size:44px;display:inline-block}#say{background:var(--soft);border-radius:14px;padding:4px 14px;font-size:14px}
+#pet{display:flex;align-items:center;gap:10px}#face{font-size:44px;display:inline-block;position:relative;line-height:1.2}#face.tn{margin-top:.4em}#face.tn::before{content:"🎓";position:absolute;font-size:.6em;top:-.6em;left:.35em;z-index:1}#say{background:var(--soft);border-radius:14px;padding:4px 14px;font-size:14px}
 .loai{font-size:12px;background:var(--soft);border-radius:6px;padding:1px 7px;white-space:nowrap}
 .ad{background:var(--soft);border-radius:8px;padding:10px;text-align:center;white-space:pre-line}
 </style>
@@ -58,7 +58,9 @@ function tone(f,at,len,vol){ac=ac||new(window.AudioContext||window.webkitAudioCo
 $("music").onclick=()=>{const b=$("music");if(song){clearInterval(song);song=null;b.textContent="🎵 Bật nhạc";return}
 const notes=[523,659,784,659,587,698,880,698,523,659,784,1047,880,784,659,587];let k=0;const play=()=>{tone(notes[k%16],0,.5,.04);if(k%4==0)tone(notes[k%16]/4,0,1.4,.04);k++};play();song=setInterval(play,400);b.textContent="🔇 Tắt nhạc"};
 const loai=w=>w.includes(" ")?"cụm từ":["포근하다","신선하다"].includes(w)?"tính từ":["미리","정기적으로","꾸준히"].includes(w)?"phó từ":w=="합리적"?"định từ":w.endsWith("다")?"động từ":"danh từ";
-function pet(ok){$("face").textContent=ok?"🥳":"🐰";$("say").textContent=ok?"Giỏi quá! 잘했어요!":"Không sao, xem đáp án rồi làm tiếp nhé. 화이팅!";if(!matchMedia("(prefers-reduced-motion:reduce)").matches)$("face").animate([{transform:"translateY(0)"},{transform:"translateY(-10px)"},{transform:"translateY(0)"}],{duration:450,iterations:ok?2:1})}
+var CON="🐰";function chonCon(){const a="🐰🐱🐶🐼🐯🦊🐻🐨🦁🐸🐵🐧🐥🦄🐷🐮🐹🐭🦉🐢🐳🐬🦖🐘🦒🦔🐿🦦🐙🐝",ds=Array.from(a);let h=0;for(const c of MA.trim().toUpperCase())h=(h*31+c.codePointAt(0))>>>0;CON=ds[h%ds.length];$("face").textContent=CON}
+function lon(them){let n=0;try{const k="tho_"+MA;n=(+localStorage.getItem(k)||0)+them;localStorage.setItem(k,n)}catch(e){}$("face").style.fontSize=44+Math.min(n,50)*1.2+"px";$("face").classList.toggle("tn",n>=50)}
+function pet(ok){lon(ok?1:0);$("face").textContent=CON;$("say").textContent=ok?"Giỏi quá! 잘했어요!":"Không sao, xem đáp án rồi làm tiếp nhé. 화이팅!";if(!matchMedia("(prefers-reduced-motion:reduce)").matches)$("face").animate([{transform:"translateY(0)"},{transform:"translateY(-10px)"},{transform:"translateY(0)"}],{duration:450,iterations:ok?2:1})}
 function boom(x,y){for(let i=0;i<40;i++){const e=document.createElement("span");e.textContent=["✦","●","🌸","✨","🌼"][i%5];e.style.cssText="position:fixed;pointer-events:none;z-index:9;left:"+x+"px;top:"+y+"px;font-size:"+(12+Math.random()*14)+"px;color:hsl("+Math.random()*360+",90%,55%)";document.body.append(e);const a=Math.random()*6.28,d=60+Math.random()*140,dx=Math.cos(a)*d,dy=Math.sin(a)*d;e.animate([{transform:"translate(0,0)",opacity:1},{transform:"translate("+dx+"px,"+dy+"px)",opacity:1,offset:.6},{transform:"translate("+dx+"px,"+(dy+80)+"px)",opacity:0}],{duration:1100,easing:"ease-out"}).onfinish=()=>e.remove()}}
 function nav(id,list,cur,pick){const n=$(id);n.innerHTML="";list.forEach(x=>{const b=document.createElement("button");b.textContent=x;if(x==cur)b.className="on";if(x.includes("sắp"))b.disabled=true;b.onclick=()=>pick(x);n.append(b)})}
 // Mỗi câu một file: audio/de96-c01.mp3 ... audio/de96-c10.mp3
@@ -84,7 +86,7 @@ if(s=="Nghe"){const au=document.createElement("audio");au.controls=true;au.prelo
 v.append(c)}});
 if(s=="Đọc"&&a<=43&&b>=42){const p=document.createElement("p");p.textContent="Lưu ý: đề công bố không in đoạn văn câu 42–43.";v.prepend(p)}
 v.append(res)}
-function draw(){clearInterval(timer);document.querySelectorAll("audio").forEach(a=>a.pause());$("face").textContent="🐰";$("say").textContent="Mình học cùng nhau nhé!";
+function draw(){clearInterval(timer);document.querySelectorAll("audio").forEach(a=>a.pause());$("face").textContent=CON;$("say").textContent="Mình học cùng nhau nhé!";
 nav("skill",["Đọc","Nghe","Viết (sắp ra mắt)"],s,x=>{s=x;draw()});
 nav("range",["1–10","11–15","16–20","21–30","31–40","41–50"],r,x=>{r=x;draw()});
 nav("tab",["Từ vựng","Ngữ pháp","Luyện đề"],t,x=>{t=x;draw()});
@@ -120,7 +122,7 @@ fetch(API,{method:"POST",mode:"no-cors",body:JSON.stringify({ma:MA,de:96,kyNang:
 if(API){$("login").hidden=false;const main=["skill","range","tab","view"];main.forEach(i=>$(i).hidden=true);
 $("vao").onclick=async()=>{const ma=$("ma").value.trim().toUpperCase();if(!ma)return;$("hello").textContent="Đang kiểm tra…";
 try{const x=await(await fetch(API+"?ma="+encodeURIComponent(ma))).json();if(!x.ten){$("hello").textContent="Không tìm thấy mã này.";return}
-MA=ma;$("hello").textContent="Chào "+x.ten+"!";$("ma").disabled=$("vao").disabled=true;main.forEach(i=>$(i).hidden=false)}catch(e){$("hello").textContent="Chưa kết nối được, bạn thử lại nhé."}}}
+MA=ma;chonCon();lon(0);$("hello").textContent="Chào "+x.ten+"!";$("ma").disabled=$("vao").disabled=true;main.forEach(i=>$(i).hidden=false)}catch(e){$("hello").textContent="Chưa kết nối được, bạn thử lại nhé."}}}
 draw();
 </script>
 </body>
