@@ -1,0 +1,59 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Từ vựng TOPIK II – Nghe câu 1–10</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Sans+KR:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eaf1fb;--card:#fff;--ink:#16264a;--sub:#566385;--line:#c6d3ea;--main:#2b4fd8;--ok:#177a52;--no:#c23b4e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1830;--card:#19264a;--ink:#eef2ff;--sub:#aab6d8;--line:#34467a;--main:#7d9bff;--ok:#5fd3a0;--no:#ff8b9b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro','Noto Sans KR',sans-serif;display:flex;justify-content:center;padding:24px 16px}
+main{width:100%;max-width:560px}h1{font-size:1.7rem;margin:8px 0}p{color:var(--sub)}
+button{font:inherit;font-weight:600;width:100%;padding:14px 16px;margin-top:10px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+button:focus-visible{outline:3px solid var(--main)}button:disabled{cursor:default}
+.go{background:var(--main);border-color:var(--main);color:var(--bg);text-align:center;font-size:1.15rem}
+.ok{border-color:var(--ok);color:var(--ok)}.no{border-color:var(--no);color:var(--no)}
+.word{font:800 2.6rem 'Noto Sans KR',sans-serif;text-align:center;margin:24px 0}
+.wave{display:flex;gap:4px;height:44px;align-items:center;margin:12px 0}
+.wave i{flex:1;background:var(--main);border-radius:4px}.wave i.off{background:var(--line);height:6px!important}
+.row{display:flex;justify-content:space-between;font-weight:600}
+li{margin:8px 0}
+</style></head><body><main id="app"></main>
+<script>
+const DATA={
+52:"아프다:đau, ốm|배:bụng|생년월일:ngày tháng năm sinh|청소:việc dọn dẹp|설거지:việc rửa bát|돕다:giúp đỡ|조사 결과:kết quả khảo sát|비율:tỷ lệ|증가하다:tăng lên|걷기:đi bộ|등산:leo núi|잃어버리다:làm mất|다행이다:may mắn|점심시간:giờ ăn trưa|지나다:trôi qua|면접시험:thi phỏng vấn|떨리다:run, hồi hộp|교환 학생:sinh viên trao đổi|신청 기간:thời gian đăng ký|학기:học kỳ|화장품:mỹ phẩm|주문하다:đặt hàng|확인하다:xác nhận, kiểm tra|세탁소:tiệm giặt là|맡기다:gửi, giao giữ|우편물:bưu phẩm|안내 책자:sách hướng dẫn|거래처:đối tác|꺼내다:lấy ra|상자:hộp, thùng",
+60:"지갑:cái ví|이쪽:phía này|다리:chân|일어나다:đứng dậy|천천히:từ từ|직장인:người đi làm|미만:dưới, chưa đến|동료:đồng nghiệp|산책하다:đi dạo|낮잠:giấc ngủ trưa|모임:buổi họp mặt|장소:địa điểm|바뀌다:bị thay đổi|정문:cổng chính|기차표:vé tàu|취소하다:hủy|발표:bài thuyết trình|방학:kỳ nghỉ|외국어:ngoại ngữ|시골:nông thôn|지루하다:nhàm chán|졸다:ngủ gật|만족도:mức độ hài lòng|설문 조사:khảo sát bằng bảng hỏi|정리하다:sắp xếp, chỉnh lại|전시되다:được trưng bày|특이하다:độc đáo|판매하다:bán|신분증:giấy tờ tùy thân|신청서:đơn đăng ký",
+64:"노트북:máy tính xách tay|화면:màn hình|구입하다:mua|들다:cầm|굴리다:lăn|관객 수:số khán giả|감소하다:giảm|여가 활동:hoạt động giải trí|관람료:giá vé|오르다:tăng (giá)|고향:quê hương|걱정하다:lo lắng|약국:hiệu thuốc|계속:liên tục|연습실:phòng tập|관리실:phòng quản lý|공사:công trình thi công|소음:tiếng ồn|먼지:bụi|심하다:nghiêm trọng|시청자:người xem|장면:cảnh|어울리다:phù hợp|기대되다:đáng mong đợi|선물:quà|고르다:chọn|진료:khám chữa bệnh|예약하다:đặt lịch|갈아입다:thay đồ|탈의실:phòng thay đồ"};
+const app=document.getElementById('app'),T=15;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=k=>DATA[k].split('|').map(s=>{const[w,m]=s.split(':');return{w,m,k}});
+let qs,i,score,wrong,timer,end;
+function home(){
+ app.innerHTML=`<h1>Từ vựng TOPIK II<br>Nghe câu 1–10</h1><p>15 từ trộn ngẫu nhiên từ đề 52, 60, 64. Mỗi từ ${T} giây.</p><button class="go" id="go">Bắt đầu</button>`;
+ document.getElementById('go').onclick=start;
+}
+function start(){qs=mix(Object.keys(DATA).flatMap(k=>mix(words(k)).slice(0,5)));i=score=0;wrong=[];ask()}
+function ask(){
+ const q=qs[i],others=mix(words(q.k).filter(x=>x.m!==q.m)).slice(0,3).map(x=>x.m),opts=mix([q.m,...others]);
+ app.innerHTML=`<div class="row"><span>Câu ${i+1}/${qs.length}</span><span id="sec">${T} giây</span></div>
+ <div class="wave" aria-hidden="true">${Array.from({length:T},(_,n)=>`<i style="height:${16+28*Math.abs(Math.sin(n*1.7))}px"></i>`).join('')}</div>
+ <div class="word" lang="ko">${q.w}</div>`+opts.map(o=>`<button class="opt">${o}</button>`).join('')+`<div id="next"></div>`;
+ const bs=[...app.querySelectorAll('.opt')];
+ bs.forEach(b=>b.onclick=()=>done(b.textContent,bs));
+ end=Date.now()+T*1000;
+ timer=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));
+  document.getElementById('sec').textContent=left+' giây';
+  app.querySelectorAll('.wave i').forEach((e,n)=>e.classList.toggle('off',n>=left));
+  if(!left)done(null,bs)},200);
+}
+function done(ans,bs){
+ clearInterval(timer);const q=qs[i];
+ if(ans===q.m)score++;else wrong.push(q);
+ bs.forEach(b=>{b.disabled=true;if(b.textContent===q.m){b.className='opt ok';b.textContent='✓ '+q.m}else if(b.textContent===ans){b.className='opt no';b.textContent='✗ '+ans}});
+ const n=document.getElementById('next');
+ n.innerHTML=(ans===null?'<p role="status">Hết giờ rồi.</p>':'')+`<button class="go">${i<qs.length-1?'Câu tiếp theo':'Xem kết quả'}</button>`;
+ n.querySelector('button').onclick=()=>{++i<qs.length?ask():result()};
+}
+function result(){
+ app.innerHTML=`<h1>Bạn đúng ${score}/${qs.length} từ</h1>`+(wrong.length?`<p>Các từ cần ôn lại:</p><ul>${wrong.map(q=>`<li><b lang="ko">${q.w}</b>: ${q.m} (đề ${q.k})</li>`).join('')}</ul>`:'<p>Đúng hết, giỏi lắm!</p>')+`<button class="go">Làm lại</button>`;
+ app.querySelector('.go').onclick=home;
+}
+home();
+</script></body></html>
