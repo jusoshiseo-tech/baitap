@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일의 의미 – Trắc nghiệm ôn tập</title>
+<style>
+:root{--bg:#FBF4E8;--br:#7A4A1E;--dk:#2F1B0F;--tl:#CDE5DF;--td:#2F6B5E;--ok:#2e7d4f;--no:#b3392f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--dk);font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1{color:var(--br);font-size:26px;margin:8px 0 4px}
+.sub{color:#8A6A4F;margin:0 0 18px}
+.card{background:#fff;border:1px solid #E0D2BC;border-radius:12px;padding:18px;margin-bottom:16px}
+label{font-weight:700;color:var(--td)}
+input[type=text]{width:100%;padding:10px;border:1px solid #cdbb9f;border-radius:8px;font-size:16px;margin:8px 0 14px}
+button{background:var(--br);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px;cursor:pointer}
+button.alt{background:var(--td)}
+button:disabled{opacity:.5;cursor:default}
+.tag{display:inline-block;background:var(--tl);color:var(--td);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;margin-bottom:8px}
+.q{font-size:18px;font-weight:700;margin:4px 0 12px;white-space:pre-line}
+.opt{display:block;width:100%;text-align:left;background:#FBF4E8;color:var(--dk);border:1px solid #E0D2BC;margin:8px 0;padding:12px}
+.opt:hover:not(:disabled){border-color:var(--br)}
+.opt.ok{background:#dff0e5;border-color:var(--ok)}
+.opt.no{background:#f7dedb;border-color:var(--no)}
+.exp{margin-top:12px;padding:12px;background:var(--tl);border-radius:8px;font-size:15px;white-space:pre-line}
+.bar{height:8px;background:#E0D2BC;border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--td);width:0}
+.score{font-size:40px;font-weight:700;color:var(--br)}
+.hide{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:6px;border-bottom:1px solid #eee;vertical-align:top}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>일의 의미 · Trắc nghiệm ôn tập</h1>
+  <p class="sub">경희한국어 고급 1 읽고 쓰기 · Unit 2 · 10 câu</p>
+
+  <div id="start" class="card">
+    <label for="name">Mã học viên</label>
+    <input id="name" type="text" placeholder="Mã học viên" maxlength="60">
+    <button id="go">Bắt đầu</button>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="card">
+      <span class="tag" id="tag"></span>
+      <div class="q" id="q"></div>
+      <div id="opts"></div>
+      <div class="exp hide" id="exp"></div>
+      <p><button id="next" class="alt hide">Câu tiếp</button></p>
+    </div>
+  </div>
+
+  <div id="result" class="card hide">
+    <div>Kết quả của <b id="who"></b></div>
+    <div class="score"><span id="sc"></span>/10</div>
+    <p id="msg"></p>
+    <table id="review"></table>
+    <p style="margin-top:14px"><button id="again">Làm lại</button> <span id="sent"></span></p>
+  </div>
+</div>
+
+<script>
+// Điền địa chỉ Google Apps Script (Web app) vào đây nếu muốn nhận kết quả của học viên. Để trống = không gửi.
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbxfFEqws5asOSWzS-vzz5rTtG7QUsjwxUM5qTnbd39gmDXuL8NJ0Fw4-B3Dl5CDhrHu/exec";
+
+const QS = [
+ {
+  "t": "Từ vựng",
+  "q": "의사는 당분간 쉬어야 한다고 나에게 ( ).",
+  "o": [
+   "당부했다",
+   "허락했다",
+   "사양했다",
+   "장담했다"
+  ],
+  "a": 0,
+  "e": "당부하다 = dặn dò kỹ. 허락하다 = cho phép, 사양하다 = khước từ, 장담하다 = cam đoan."
+ },
+ {
+  "t": "Từ vựng",
+  "q": "오랫동안 자르지 않아서 머리가 ( ).",
+  "o": [
+   "덥수룩해졌다",
+   "허름해졌다",
+   "앙상해졌다",
+   "말끔해졌다"
+  ],
+  "a": 0,
+  "e": "덥수룩하다 = (tóc, râu) rậm rạp, bù xù. 허름하다 = cũ nát, 앙상하다 = gầy trơ xương, 말끔하다 = gọn gàng."
+ },
+ {
+  "t": "Từ vựng",
+  "q": "Từ nào đồng nghĩa nhất với phần trong ngoặc?\n겉보기에 [누추해서] 들어가는 것이 망설여졌다.",
+  "o": [
+   "허름해서",
+   "화려해서",
+   "아늑해서",
+   "번잡해서"
+  ],
+  "a": 0,
+  "e": "누추하다 = tồi tàn ≈ 허름하다. 화려하다 = lộng lẫy, 아늑하다 = ấm cúng, 번잡하다 = đông đúc lộn xộn."
+ },
+ {
+  "t": "Từ vựng",
+  "q": "이발사는 아주 ( ) 솜씨로 이발을 하고 있었다.",
+  "o": [
+   "능숙한",
+   "서투른",
+   "성급한",
+   "무모한"
+  ],
+  "a": 0,
+  "e": "능숙하다 = thành thạo. 서투르다 = vụng về, 성급하다 = hấp tấp, 무모하다 = liều lĩnh."
+ },
+ {
+  "t": "Từ vựng",
+  "q": "열심히 살아왔지만 몸과 마음만 지친 것 같아 ( ).",
+  "o": [
+   "허탈했다",
+   "뿌듯했다",
+   "후련했다",
+   "담담했다"
+  ],
+  "a": 0,
+  "e": "허탈하다 = hụt hẫng, trống rỗng. 뿌듯하다 = mãn nguyện, 후련하다 = nhẹ nhõm, 담담하다 = điềm tĩnh."
+ },
+ {
+  "t": "Từ vựng",
+  "q": "처음에는 그런 이발사의 행동이 ( ) 이해가 되지 않았다.",
+  "o": [
+   "선뜻",
+   "부쩍",
+   "한결",
+   "도리어"
+  ],
+  "a": 0,
+  "e": "선뜻 + 이해가 되지 않다 = không dễ gì hiểu ngay. 부쩍 = tăng rõ rệt, 한결 = hơn hẳn, 도리어 = trái lại."
+ },
+ {
+  "t": "Ngữ pháp",
+  "q": "간절한 부탁을 ( ) 거절할 수 없었다.",
+  "o": [
+   "차마",
+   "미처",
+   "좀처럼",
+   "하마터면"
+  ],
+  "a": 0,
+  "e": "차마 + -(으)ㄹ 수 없다 = không nỡ… 미처 = chưa kịp, 좀처럼 = mãi mà không, 하마터면 = suýt nữa."
+ },
+ {
+  "t": "Ngữ pháp",
+  "q": "요즘 보기 드문 이발소가 ( ) 가까이 가 봤다.",
+  "o": [
+   "보이길래",
+   "보이도록",
+   "보이더라도",
+   "보이느라고"
+  ],
+  "a": 0,
+  "e": "-길래 = vì thấy/nghe… nên (người nói hành động). -도록 = để cho, -더라도 = cho dù, -느라고 = mải… nên."
+ },
+ {
+  "t": "Đọc hiểu",
+  "q": "이발사가 주말에 봉사를 하게 된 계기는 무엇입니까?",
+  "o": [
+   "임종을 앞둔 손님의 아버지 머리를 다듬어 준 일",
+   "건강이 나빠져서 가게를 오래 쉬게 된 일",
+   "글쓴이에게서 봉사 활동을 권유받은 일",
+   "벽에 걸 사진을 찍으러 어르신들을 만난 일"
+  ],
+  "a": 0,
+  "e": "45년 전 집에 가서 머리를 다듬어 준 뒤, 머리 자르는 일이 쉽지 않은 사람들이 있다는 것을 알게 됐다. (임종 = lúc lâm chung)"
+ },
+ {
+  "t": "Đọc hiểu",
+  "q": "이발사를 만난 후 글쓴이가 깨달은 일의 의미는 무엇입니까?",
+  "o": [
+   "자신의 일로 다른 사람도 행복해질 수 있는 것",
+   "남들보다 빨리 승진하여 능력을 인정받는 것",
+   "건강을 위해 일을 그만두고 시골에서 쉬는 것",
+   "안정된 수입을 얻어 편안하게 생활하는 것"
+  ],
+  "a": 0,
+  "e": "나로 인해 다른 사람들이 행복해질 수 있다면 그것이야말로 진짜 행복한 일. N(으)로 인해 = nhờ, do."
+ }
+];
+
+const $ = id => document.getElementById(id);
+let order, i, score, log, name, code;
+
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a;}
+
+$("go").onclick = async () => {
+  code = $("name").value.trim().toUpperCase();
+  if(!code){ $("name").focus(); return; }
+  $("go").disabled = true;
+  try{
+    const r = await (await fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({code})})).json();
+    if(r.error) throw r.error;
+    name = r.name;
+  }catch(e){ alert(typeof e==="string" ? e : "Chưa kết nối được, em thử lại nhé."); return; }
+  finally{ $("go").disabled = false; }
+  i = 0; score = 0; log = [];
+  $("start").classList.add("hide"); $("result").classList.add("hide"); $("quiz").classList.remove("hide");
+  show();
+};
+
+function show(){
+  const Q = QS[i];
+  $("bar").style.width = (i/QS.length*100)+"%";
+  $("tag").textContent = "Câu "+(i+1)+"/"+QS.length+" · "+Q.t;
+  $("q").textContent = Q.q;
+  $("exp").classList.add("hide"); $("next").classList.add("hide");
+  const idx = shuffle(Q.o.map((_,k)=>k));
+  $("opts").innerHTML = "";
+  idx.forEach(k=>{
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = Q.o[k];
+    b.onclick = () => pick(b,k,idx);
+    $("opts").appendChild(b);
+  });
+}
+
+function pick(btn,k,idx){
+  const Q = QS[i], right = k===Q.a;
+  if(right) score++;
+  log.push({n:i+1,ok:right});
+  [...$("opts").children].forEach((b,pos)=>{
+    b.disabled = true;
+    if(idx[pos]===Q.a) b.classList.add("ok");
+  });
+  if(!right) btn.classList.add("no");
+  $("exp").textContent = (right?"Đúng! ":"Chưa đúng. ")+"\n"+Q.e;
+  $("exp").classList.remove("hide");
+  $("next").textContent = i===QS.length-1 ? "Xem kết quả" : "Câu tiếp";
+  $("next").classList.remove("hide");
+}
+
+$("next").onclick = () => { i++; i<QS.length ? show() : finish(); };
+
+function finish(){
+  $("quiz").classList.add("hide"); $("result").classList.remove("hide");
+  $("who").textContent = name; $("sc").textContent = score;
+  $("msg").textContent = score>=9 ? "Xuất sắc!" : score>=7 ? "Tốt, ôn lại các câu sai nhé." : "Hãy xem lại slide từ vựng và ngữ pháp rồi làm lại.";
+  $("review").innerHTML = log.map(l=>"<tr><td>Câu "+l.n+"</td><td>"+(l.ok?"✔ Đúng":"✘ Sai")+"</td><td>"+(l.ok?"":QS[l.n-1].o[QS[l.n-1].a])+"</td></tr>").join("");
+  $("sent").textContent = "";
+  if(SUBMIT_URL){
+    fetch(SUBMIT_URL,{method:"POST",body:JSON.stringify({code,nk:"congviec",diem:score+"/"+QS.length})})
+      .then(r=>r.json()).then(r=>{if(r.error)throw r.error;$("sent").textContent="Đã gửi kết quả cho giáo viên.";})
+      .catch(()=>{$("sent").textContent="Không gửi được kết quả.";});
+  }
+}
+
+$("again").onclick = () => { $("result").classList.add("hide"); $("start").classList.remove("hide"); };
+</script>
+<script>(()=>{const i=document.getElementById("name"),b=document.getElementById("go");let s="";try{s=localStorage.getItem("hv")||""}catch(e){}
+b.addEventListener("click",()=>{i.value=i.value.trim().toUpperCase();try{localStorage.setItem("hv",i.value)}catch(e){}},true);
+if(s){i.value=s;if(0)b.click()}
+const d=document.createElement("button");d.type="button";d.textContent="Đổi mã";d.style.cssText="position:fixed;left:8px;bottom:8px;z-index:100000;font-size:12px;padding:4px 10px";
+d.onclick=()=>{try{localStorage.removeItem("hv")}catch(e){}location.reload()};document.body.append(d)})();</script>
+</body>
+</html>
