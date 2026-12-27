@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kiểm tra từ vựng NPTH5 · 13 giây</title>
+<meta name="claude:search" content="Bài kiểm tra từ vựng tiếng Hàn trắc nghiệm 10 câu, mỗi câu đếm ngược 13 giây, bấm nút bắt đầu để làm. Từ vựng lấy từ ba bài ngữ pháp NPTH5 (-더라도, -도록, -(으)ㄹ 겸). Giao diện hồng kẹo ngọt, hiện đáp án đúng khi chọn sai hoặc hết giờ, có tổng kết điểm.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF0F6;--bgg:linear-gradient(135deg,#FFE3EF 0%,#FFF0F7 50%,#F0E4FF 100%);--card:#fff;--ink:#3B1F4A;--mut:#7A5A8A;--line:#F8C6DC;--acc:#D6247A;--acc2:#8E4FE0;--onacc:#fff;--ok:#1E8E5A;--okbg:#E4F8EE;--bad:#C62C54;--badbg:#FFE6EC;--sel:#FFE3EE;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2A1730;--bgg:linear-gradient(135deg,#2A1730,#3A1F45);--card:#3A2144;--ink:#FBEAF3;--mut:#D2B2C8;--line:#6B3D6E;--acc:#FF7BB0;--acc2:#B98BFF;--onacc:#2A1730;--ok:#7BE3A8;--okbg:#1F4A38;--bad:#FF9AAE;--badbg:#4D2338;--sel:#4D2A55;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2A1730;--bgg:linear-gradient(135deg,#2A1730,#3A1F45);--card:#3A2144;--ink:#FBEAF3;--mut:#D2B2C8;--line:#6B3D6E;--acc:#FF7BB0;--acc2:#B98BFF;--onacc:#2A1730;--ok:#7BE3A8;--okbg:#1F4A38;--bad:#FF9AAE;--badbg:#4D2338;--sel:#4D2A55;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:var(--bg);background-image:var(--bgg);background-attachment:fixed;color:var(--ink);font:18px/1.55 'Nunito','Noto Sans KR','Malgun Gothic',system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 24px rgba(214,36,122,.12)}
+.chip{display:inline-block;background:var(--sel);color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.05em;border:2px solid var(--line);border-radius:999px;padding:3px 14px}
+h1,h2{font-family:'Fredoka','Nunito','Noto Sans KR',sans-serif;font-weight:600;line-height:1.2;margin:10px 0}
+h1{font-size:clamp(26px,5vw,38px)}
+.mut{color:var(--mut)}
+button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 20px;box-shadow:0 3px 0 var(--line)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+button.pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;color:var(--onacc);box-shadow:0 4px 0 rgba(120,30,90,.4);font-size:20px;padding:12px 32px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tm{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.bar{flex:1;height:14px;border-radius:999px;background:var(--sel);border:2px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.bar.low i{background:var(--bad)}
+.sec{font-family:'Fredoka',sans-serif;font-weight:600;font-size:30px;min-width:2.4ch;text-align:right}
+.sec.low{color:var(--bad)}
+.w{word-break:keep-all;font-family:'Noto Sans KR',sans-serif;font-weight:700;font-size:clamp(38px,9vw,56px);line-height:1.25;margin:6px 0}
+.ctx{background:var(--sel);border-radius:16px;padding:10px 14px;font-family:'Noto Sans KR','Nunito',sans-serif;margin:8px 0 16px}
+mark{background:none;color:var(--acc);font-weight:700;text-decoration:underline}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border-radius:18px;padding:12px 16px;box-shadow:0 3px 0 var(--line)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.msg{min-height:1.6em;font-weight:700;margin-top:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.sc{font-family:'Fredoka',sans-serif;font-size:56px;font-weight:600;color:var(--acc)}
+ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+li{border:2px solid var(--line);border-radius:16px;padding:8px 14px}
+li b{font-family:'Noto Sans KR',sans-serif}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input{display:block;width:100%;font:inherit;padding:10px 14px;margin:4px 0 12px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<section id="s0" class="card">
+<span class="chip">🌸 KIỂM TRA TỪ VỰNG · NPTH5</span>
+<h1>Kiểm tra từ vựng 🍭</h1>
+<p>10 từ lấy từ 3 bài ngữ pháp: <b>-더라도</b>, <b>-도록</b>, <b>-(으)ㄹ 겸</b>. Mỗi từ có <b>13 giây</b> để chọn nghĩa đúng. Chọn sai hoặc hết giờ, đáp án đúng sẽ hiện ra.</p>
+<p class="mut">Mẹo: bấm phím 1, 2, 3, 4 để chọn nhanh.</p>
+<label for="ten">Họ tên</label><input id="ten" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="name">
+<label for="lop">Lớp</label><input id="lop" placeholder="Ví dụ: Trung cấp 2 - tối 2-4-6">
+<div class="msg" id="err" style="color:var(--bad)" aria-live="polite"></div>
+<div class="row"><button class="pri" id="go">✨ Bắt đầu</button></div>
+</section>
+<section id="s1" class="card" hidden>
+<div class="top"><span class="chip" id="tag"></span><b id="pg"></b></div>
+<div class="tm"><div class="bar" id="bar"><i id="fill"></i></div><div class="sec" id="sec" role="timer" aria-live="off">13</div></div>
+<div class="w" id="w" lang="ko"></div>
+<div class="ctx" id="cx" lang="ko"></div>
+<div class="mut">Chọn nghĩa tiếng Việt đúng:</div>
+<div class="opts" id="ops" style="margin-top:8px"></div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="row"><button id="nx" hidden>Tiếp theo →</button></div>
+</section>
+<section id="s2" class="card" hidden>
+<span class="chip">🎀 KẾT QUẢ</span>
+<h2 id="rt"></h2>
+<div class="sc" id="sc"></div>
+<div class="mut" id="who"></div>
+<div class="msg" id="st" aria-live="polite"></div>
+<div class="row"><button id="resend" hidden>Gửi lại kết quả</button></div>
+<ul id="rv"></ul>
+<div class="row"><button class="pri" id="again">↺ Làm lại</button></div>
+</section>
+</main>
+<script src="config.js"></script>
+<script>
+// Link Apps Script lấy từ config.js (dùng chung cho các bài khác trong thư mục)
+const SCRIPT_URL=(window.CONFIG&&window.CONFIG.SCRIPT_URL)||"";
+const TEN_BAI="Từ vựng - NPTH5 (bài 4, 5, 6)";
+const T=13;
+const Q=[
+{t:'Bài 4 · -더라도',w:'포기하다',s:'한국어 공부가 어렵더라도 <mark>포기하지</mark> 않을 거예요.',a:'từ bỏ',d:['cố gắng hết sức','trì hoãn, hoãn lại','lo lắng, bất an']},
+{t:'Bài 4 · -더라도',w:'존중하다',s:'나와 생각이 다르더라도 상대방의 의견을 <mark>존중해야</mark> 한다.',a:'tôn trọng',d:['phản đối','phớt lờ','so sánh']},
+{t:'Bài 4 · -더라도',w:'후유증',s:'교통사고 <mark>후유증</mark>은 시간이 지나면 나타난대.',a:'di chứng',d:['nguyên nhân','tiền bồi thường','giấy khám bệnh']},
+{t:'Bài 5 · -도록',w:'건망증',s:'요즘 <mark>건망증</mark>이 심해서 걱정이에요.',a:'chứng đãng trí, hay quên',d:['chứng mất ngủ','chứng đau đầu','sự căng thẳng']},
+{t:'Bài 5 · -도록',w:'서운하다',s:'어머니가 <mark>서운해</mark> 하셨겠네요.',a:'buồn lòng, hụt hẫng',d:['vui mừng, phấn khởi','ngạc nhiên, sửng sốt','xấu hổ, ngượng ngùng']},
+{t:'Bài 5 · -도록',w:'홍보하다',s:'관광객이 많이 찾아오도록 적극적으로 <mark>홍보</mark>를 하고 있다.',a:'quảng bá, giới thiệu',d:['khảo sát, điều tra','lắp đặt, xây dựng','hạn chế, ngăn cấm']},
+{t:'Bài 6 · -(으)ㄹ 겸',w:'머리를 식히다',s:'<mark>머리도 식힐</mark> 겸 커피라도 한잔 마실까?',a:'giải tỏa đầu óc, thư giãn',d:['gội đầu cho mát','nổi nóng, tức giận','vắt óc suy nghĩ']},
+{t:'Bài 6 · -(으)ㄹ 겸',w:'사회 경험을 쌓다',s:'<mark>사회 경험도 쌓을</mark> 겸 용돈도 벌 겸 해서 한번 해 봤어.',a:'tích lũy kinh nghiệm xã hội',d:['tham gia hoạt động tình nguyện','mở rộng quan hệ bạn bè','tìm việc làm chính thức']},
+{t:'Bài 6 · -(으)ㄹ 겸',w:'식비를 아끼다',s:'<mark>식비도 아낄</mark> 겸 시간도 줄일 겸 해서 도시락을 싸 가지고 다녀요.',a:'tiết kiệm tiền ăn',d:['trả tiền ăn','tiêu nhiều tiền ăn uống','tiết kiệm tiền đi lại']},
+{t:'Bài 6 · -(으)ㄹ 겸',w:'효율적이다',s:'서랍장 겸 화장대를 놓으면 좁은 공간을 <mark>효율적</mark>으로 쓸 수 있어요.',a:'hiệu quả',d:['tốn kém','phức tạp','đẹp mắt']}
+];
+const $=s=>document.querySelector(s);
+let i,score,log,opts,locked,iv,au,dl,ten,lop,det,t0,payload;
+const sh=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const view=n=>[0,1,2].forEach(k=>$('#s'+k).hidden=k!==n);
+function start(){const a=$('#ten').value.trim(),b=$('#lop').value.trim();if(!a||!b){$('#err').textContent='Vui lòng nhập đủ họ tên và lớp nhé 🌷';return}ten=a;lop=b;$('#err').textContent='';i=0;score=0;log=[];det=[];view(1);ask()}
+function ask(){
+const q=Q[i];locked=false;clearTimeout(au);
+opts=sh([q.a,...q.d]);
+$('#tag').textContent=q.t;$('#pg').textContent='Câu '+(i+1)+'/'+Q.length;
+$('#w').textContent=q.w;$('#cx').innerHTML=q.s;
+$('#ops').innerHTML=opts.map((o,k)=>`<button class="opt" data-k="${k}"><b>${k+1}.</b> ${o}</button>`).join('');
+$('#msg').textContent='';$('#nx').hidden=true;
+t0=performance.now();dl=t0+T*1000;clearInterval(iv);tick();iv=setInterval(tick,100);
+}
+function tick(){
+const r=Math.max(0,(dl-performance.now())/1000);
+$('#fill').style.width=(r/T*100)+'%';
+$('#sec').textContent=Math.ceil(r);
+const low=r<=4;$('#sec').classList.toggle('low',low);$('#bar').classList.toggle('low',low);
+if(r<=0)pick(-1);
+}
+function pick(k){
+if(locked)return;locked=true;clearInterval(iv);
+const q=Q[i],bs=[...document.querySelectorAll('.opt')],ci=opts.indexOf(q.a);
+det.push({cau:i+1,nhom:+q.t.match(/\d/)[0],loai:'v',chon:k<0?'(hết giờ)':opts[k],dapan:q.a,dung:k===ci?1:0,giay:k<0?T:Math.round((performance.now()-t0)/100)/10});
+bs.forEach((b,n)=>{if(n===ci){b.classList.add('ok');b.insertAdjacentText('afterbegin','✓ ')}else if(n===k){b.classList.add('bad');b.insertAdjacentText('afterbegin','✗ ')}});
+const m=$('#msg');
+if(k===ci){score++;m.textContent='Đúng rồi nè, giỏi quá! 💖';log.push({q,r:'ok'})}
+else if(k===-1){m.textContent='⏰ Hết giờ rồi! Đáp án đúng: '+q.a;log.push({q,r:'to'})}
+else{m.textContent='Chưa đúng rồi 🌷 Đáp án đúng: '+q.a;log.push({q,r:'no',p:opts[k]})}
+const last=i===Q.length-1;$('#nx').textContent=last?'Xem kết quả 🎀':'Tiếp theo →';$('#nx').hidden=false;$('#nx').focus();
+au=setTimeout(next,3000);
+}
+function gui(){
+const st=$('#st');
+if(SCRIPT_URL.indexOf('script.google.com')===-1){st.textContent='⚠️ Chưa cài link Google Sheet nên kết quả chưa được lưu.';return}
+st.textContent='Đang gửi kết quả cho giáo viên...';$('#resend').hidden=true;
+fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+.then(()=>{st.textContent='✅ Đã gửi kết quả cho giáo viên.'})
+.catch(()=>{st.textContent='❌ Gửi chưa được. Kiểm tra mạng rồi bấm gửi lại.';$('#resend').hidden=false});
+}
+function next(){clearTimeout(au);if(i>=Q.length-1){end()}else{i++;ask()}}
+function end(){
+clearInterval(iv);view(2);
+$('#sc').textContent=score+'/'+Q.length;
+$('#rt').textContent=score>=9?'Xuất sắc luôn! 🏆':score>=7?'Giỏi quá trời! 🍭':score>=5?'Khá ổn rồi, thêm chút nữa nha 🌷':'Cố lên nè, làm lại phát nữa thử 💪';
+$('#rv').innerHTML=log.map(l=>{const ic=l.r==='ok'?'✓':l.r==='to'?'⏰':'✗';return `<li>${ic} <b lang="ko">${l.q.w}</b>: ${l.q.a}${l.r==='no'?'<br><span class="mut">Bạn chọn: '+l.p+'</span>':''}${l.r==='to'?'<br><span class="mut">Hết giờ</span>':''}</li>`}).join('');
+const tg=det.reduce((s,x)=>s+x.giay,0);
+$('#who').textContent=ten+' – '+lop+' · '+Math.floor(tg/60)+' phút '+Math.round(tg%60)+' giây';
+payload={thoiGian:new Date().toLocaleString('vi-VN'),hoTen:ten,lop:lop,tenBai:TEN_BAI,tongDiem:score,tongCau:Q.length,tuVung:score,nguPhap:'',nguPhap1:'',nguPhap2:'',nguPhap3:'',tongGiay:Math.round(tg),chiTiet:JSON.stringify(det)};
+gui();
+$('#again').focus();
+}
+$('#go').onclick=start;$('#again').onclick=start;$('#nx').onclick=next;$('#resend').onclick=gui;
+$('#ops').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(+b.dataset.k)};
+document.addEventListener('keydown',e=>{if($('#s1').hidden)return;const n=+e.key;if(n>=1&&n<=4)pick(n-1)});
+</script>
+</body>
+</html>
