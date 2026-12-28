@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiểm tra từ vựng: 일의 의미</title>
+<meta name="claude:search" content="Hai đề trắc nghiệm từ vựng tiếng Hàn trung cấp của bài 일의 의미. Người học chọn đề, bấm Bắt đầu, chọn nghĩa tiếng Việt trong 13 giây mỗi từ, rồi xem điểm và đáp án.">
+<style>
+:root{--bg:#fff0f5;--card:#fff;--ink:#4a1630;--pink:#c2185b;--soft:#ffd6e5;--ok:#d5f2df;--no:#ffdada;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#24101a;--card:#35182a;--ink:#ffe3ee;--pink:#ff7fae;--soft:#5a2642;--ok:#1f5034;--no:#6b2630}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#24101a;--card:#35182a;--ink:#ffe3ee;--pink:#ff7fae;--soft:#5a2642;--ok:#1f5034;--no:#6b2630}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 16px}
+h1{color:var(--pink);font-size:1.6rem;text-align:center;margin:0 0 20px}
+.card{background:var(--card);border-radius:20px;padding:22px}
+button,input{font:inherit;color:var(--ink);width:100%;border:2px solid var(--soft);background:var(--card);border-radius:12px;padding:13px;margin-top:10px}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink)}
+.tabs{display:flex;gap:10px}
+.on{background:var(--soft);border-color:var(--pink);font-weight:700}
+.main{background:var(--pink);border-color:var(--pink);color:var(--bg);font-weight:700}
+.word{font-size:2.4rem;font-weight:800;text-align:center;margin:18px 0;word-break:keep-all}
+.top{display:flex;justify-content:space-between;font-weight:700}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:100%;background:var(--pink)}
+.row{padding:10px 12px;border-radius:10px;margin-top:8px}
+.ok{background:var(--ok)}.no{background:var(--no)}
+</style>
+</head>
+<body>
+<main>
+<h1>Kiểm tra từ vựng<br>일의 의미</h1>
+<div class="card" id="app"></div>
+</main>
+<script>
+const DE=[
+[["승진하다","thăng chức"],["인정받다","được công nhận"],["야근","làm thêm ban đêm, tăng ca"],["응급실","phòng cấp cứu"],["당분간","tạm thời, trước mắt"],["당부하다","dặn dò"],["조바심을 내다","sốt ruột, nôn nóng"],["회복하다","hồi phục"],["덥수룩하다","bù xù, rậm rạp"],["능숙하다","thành thạo"]],
+[["쓰러지다","ngã quỵ, ngất"],["쇠약하다","suy nhược"],["병가","nghỉ ốm"],["한적하다","vắng vẻ, yên tĩnh"],["망설이다","do dự"],["눈길을 끌다","thu hút ánh nhìn"],["간절하다","tha thiết"],["거절하다","từ chối"],["계기","dịp, động lực"],["허탈하다","hụt hẫng, trống rỗng"]]];
+const app=document.getElementById('app');
+let de=0,name='',qs,i,log,timer;
+const mix=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+function home(){
+  app.textContent='';
+  const tabs=el('div','tabs');
+  [0,1].forEach(n=>{const b=el('button',n===de?'on':'','Đề '+(n+1));b.onclick=()=>{de=n;home()};tabs.append(b)});
+  const inp=el('input');inp.placeholder='Họ và tên';inp.value=name;inp.oninput=()=>name=inp.value;
+  const go=el('button','main','Bắt đầu');go.onclick=start;
+  app.append(tabs,el('p','','10 từ trung cấp, mỗi từ 13 giây. Chọn nghĩa tiếng Việt đúng.'),inp,go);
+}
+function start(){qs=mix(DE[de]);i=0;log=[];ask()}
+function ask(){
+  const [w,m]=qs[i];
+  app.textContent='';
+  const top=el('div','top'),sec=el('span','','13 giây');
+  top.append(el('span','',`Đề ${de+1}, câu ${i+1}/${qs.length}`),sec);
+  const bar=el('div','bar'),fill=el('i');bar.append(fill);
+  app.append(top,bar,el('div','word',w));
+  const wrong=mix(DE[de].filter(x=>x[0]!==w)).slice(0,3).map(x=>x[1]);
+  let done=false;
+  const answer=a=>{
+    if(done)return;done=true;clearInterval(timer);
+    log.push([w,m,a]);
+    app.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===m)b.classList.add('ok');else if(b.textContent===a)b.classList.add('no')});
+    setTimeout(()=>{++i<qs.length?ask():result()},900);
+  };
+  mix([m,...wrong]).forEach(t=>{const b=el('button','',t);b.onclick=()=>answer(t);app.append(b)});
+  const end=Date.now()+13000;
+  timer=setInterval(()=>{
+    const left=Math.max(0,end-Date.now());
+    sec.textContent=Math.ceil(left/1000)+' giây';
+    fill.style.width=left/130+'%';
+    if(!left)answer(null);
+  },100);
+}
+function result(){
+  app.textContent='';
+  const score=log.filter(r=>r[1]===r[2]).length;
+  app.append(el('div','word',score+'/'+log.length),el('p','',(name?name+', ':'')+'Đề '+(de+1)));
+  log.forEach(([w,m,a])=>app.append(el('div','row '+(a===m?'ok':'no'),`${w}: ${m}`+(a===m?'':a?` (đã chọn: ${a})`:' (hết giờ)'))));
+  const again=el('button','main','Về trang chọn đề');again.onclick=home;app.append(again);
+}
+home();
+</script>
+</body>
+</html>
