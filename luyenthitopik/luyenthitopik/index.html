@@ -81,20 +81,21 @@ const LQ={"11":["여자가 이어서 할 행동을 고르십시오.",["① 대�
 const PAGE={"Nghe":["n",5,[[1, 2], [3, 5], [6, 12], [13, 16], [17, 20], [21, 24], [25, 28], [29, 32], [33, 36], [37, 40], [41, 44], [45, 48], [49, 50]]],"Đọc":["d",5,[[1, 4], [5, 8], [9, 10], [11, 12], [13, 15], [16, 18], [19, 20], [21, 22], [23, 24], [25, 27], [28, 29], [30, 31], [32, 33], [34, 35], [36, 37], [38, 39], [40, 41], [42, 43], [44, 45], [46, 47], [48, 50]]]},KEY={"Nghe":"12231243424232443141424211231243311432433214433341","Đọc":"41142411324423113142232133442433123431132312422344"};
 let de="96";
 const KEY52={"Nghe":"21224412312344332443143321234431123442113213142143","Đọc":"21412212131212322321443213432341344231443313414434"};
-function con(v){const moi=de=="52";const [a,b]=r.split("–").map(Number),[k,first,pages]=PAGE[s];let done=0,score=0;const res=document.createElement("div");res.className="box";res.textContent="Đã làm 0 câu";
-pages.forEach((pg,i)=>{if(pg[1]<a||pg[0]>b)return;const nghe=s=="Nghe";const im=new Image();im.src=(moi?"trang52/":"trang/")+k+(first+i)+(pg[0]<a||pg[1]>b?"-"+a:"")+".jpg";im.style.cssText="width:100%;border-radius:8px;background:#fff";im.alt="Đề câu "+pg[0]+"–"+pg[1];if(moi)v.append(im);
-for(let n=Math.max(a,pg[0]);n<=Math.min(b,pg[1]);n++){if(!moi&&!nghe&&DP[n]){const d=document.createElement("div");d.className="box";d.innerHTML=DP[n];v.append(d)}const c=ask("<b>Câu "+n+"</b>"+(moi?"":"<br>"+(nghe?LQ:DQ)[n][0]),moi?["①","②","③","④"]:(nghe?LQ:DQ)[n][1],(moi?KEY52:KEY)[s][n-1]-1,ok=>{done++;if(ok)score++;res.textContent="Đã làm "+done+" câu, đúng "+score});
+const KEY91={"Nghe":"21311223113441314112234324414432421223234414334323","Đọc":"44142311423223213131341413112334224414133213422424"};
+function con(v){const moi=de!="96";const [a,b]=r.split("–").map(Number),[k,first,pages]=PAGE[s];let done=0,score=0;const res=document.createElement("div");res.className="box";res.textContent="Đã làm 0 câu";
+pages.forEach((pg,i)=>{if(pg[1]<a||pg[0]>b)return;const nghe=s=="Nghe";const im=new Image();im.src=(moi?"trang"+de+"/":"trang/")+k+(first+i)+(pg[0]<a||pg[1]>b?"-"+a:"")+".jpg";im.style.cssText="width:100%;border-radius:8px;background:#fff";im.alt="Đề câu "+pg[0]+"–"+pg[1];if(moi)v.append(im);
+for(let n=Math.max(a,pg[0]);n<=Math.min(b,pg[1]);n++){if(!moi&&!nghe&&DP[n]){const d=document.createElement("div");d.className="box";d.innerHTML=DP[n];v.append(d)}const c=ask("<b>Câu "+n+"</b>"+(moi?"":"<br>"+(nghe?LQ:DQ)[n][0]),moi?["①","②","③","④"]:(nghe?LQ:DQ)[n][1],(de=="52"?KEY52:de=="91"?KEY91:KEY)[s][n-1]-1,ok=>{done++;if(ok)score++;res.textContent="Đã làm "+done+" câu, đúng "+score});
 if(s=="Nghe"){const au=document.createElement("audio");au.controls=true;au.preload="none";au.style.width="100%";au.src="audio/de"+de+"-c"+String(n).padStart(2,"0")+".mp3";au.onplay=()=>{if(song)$("music").click();document.querySelectorAll("audio").forEach(x=>{if(x!=au)x.pause()})};c.firstChild.after(au)}
 v.append(c)}});
 if(!moi&&s=="Đọc"&&a<=43&&b>=42){const p=document.createElement("p");p.textContent="Lưu ý: đề công bố không in đoạn văn câu 42–43.";v.prepend(p)}
 v.append(res)}
 function draw(){clearInterval(timer);document.querySelectorAll("audio").forEach(a=>a.pause());$("face").textContent=CON;$("say").textContent="Mình học cùng nhau nhé!";
-nav("de",["Đề 96","Đề 52"],"Đề "+de,x=>{de=x.slice(3);if(de=="52")t="Luyện đề";draw()});
+nav("de",["Đề 96","Đề 52","Đề 91"],"Đề "+de,x=>{de=x.slice(3);if(de!="96")t="Luyện đề";draw()});
 nav("skill",["Đọc","Nghe","Viết (sắp ra mắt)"],s,x=>{s=x;draw()});
 nav("range",["1–10","11–15","16–20","21–30","31–40","41–50"],r,x=>{r=x;draw()});
 nav("tab",["Từ vựng","Ngữ pháp","Luyện đề"],t,x=>{t=x;draw()});
 const v=$("view");v.innerHTML="<h2>Đề "+de+", "+s+" câu "+r+"</h2>";
-if(de=="52"){if(t!="Luyện đề")v.innerHTML+="<div class=box>Từ vựng và ngữ pháp đề 52 đang soạn. Bạn làm câu đề ở tab Luyện đề nhé.</div>";else con(v);return}
+if(de!="96"){if(t!="Luyện đề")v.innerHTML+="<div class=box>Từ vựng và ngữ pháp đề "+de+" đang soạn. Bạn làm câu đề ở tab Luyện đề nhé.</div>";else con(v);return}
 if(r!="1–10"){if(t!="Luyện đề"){v.innerHTML+="<div class=box>Từ vựng và ngữ pháp cụm này đang soạn. Bạn làm câu đề ở tab Luyện đề nhé.</div>"}else con(v);return}
 if(t=="Luyện đề"){
  if(s=="Nghe"){player(v);return}
