@@ -82,7 +82,7 @@ const PAGE={"Nghe":["n",5,[[1, 2], [3, 5], [6, 12], [13, 16], [17, 20], [21, 24]
 let de="96";
 const KEY52={"Nghe":"21224412312344332443143321234431123442113213142143","Đọc":"21412212131212322321443213432341344231443313414434"};
 function con(v){const moi=de=="52";const [a,b]=r.split("–").map(Number),[k,first,pages]=PAGE[s];let done=0,score=0;const res=document.createElement("div");res.className="box";res.textContent="Đã làm 0 câu";
-pages.forEach((pg,i)=>{if(pg[1]<a||pg[0]>b)return;const nghe=s=="Nghe";const im=new Image();im.src=(moi?"trang52/":"trang/")+k+(first+i)+(pg[0]<a||pg[1]>b?"-"+a:"")+".jpg";im.style.cssText="width:100%;border-radius:8px;background:#fff";im.alt="Đề câu "+pg[0]+"–"+pg[1];
+pages.forEach((pg,i)=>{if(pg[1]<a||pg[0]>b)return;const nghe=s=="Nghe";const im=new Image();im.src=(moi?"trang52/":"trang/")+k+(first+i)+(pg[0]<a||pg[1]>b?"-"+a:"")+".jpg";im.style.cssText="width:100%;border-radius:8px;background:#fff";im.alt="Đề câu "+pg[0]+"–"+pg[1];if(moi)v.append(im);
 for(let n=Math.max(a,pg[0]);n<=Math.min(b,pg[1]);n++){if(!moi&&!nghe&&DP[n]){const d=document.createElement("div");d.className="box";d.innerHTML=DP[n];v.append(d)}const c=ask("<b>Câu "+n+"</b>"+(moi?"":"<br>"+(nghe?LQ:DQ)[n][0]),moi?["①","②","③","④"]:(nghe?LQ:DQ)[n][1],(moi?KEY52:KEY)[s][n-1]-1,ok=>{done++;if(ok)score++;res.textContent="Đã làm "+done+" câu, đúng "+score});
 if(s=="Nghe"){const au=document.createElement("audio");au.controls=true;au.preload="none";au.style.width="100%";au.src="audio/de"+de+"-c"+String(n).padStart(2,"0")+".mp3";au.onplay=()=>{if(song)$("music").click();document.querySelectorAll("audio").forEach(x=>{if(x!=au)x.pause()})};c.firstChild.after(au)}
 v.append(c)}});
