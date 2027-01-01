@@ -1,0 +1,57 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiểm tra Sơ cấp 1 – Bài 1-3</title><style>
+:root{color-scheme:light dark;--bg:#eef4ef;--card:#fff;--ink:#17251e;--line:#c5d6ca;--main:#1f6b4a;--ok:#d9f2df;--no:#fbe0de}
+@media(prefers-color-scheme:dark){:root{--bg:#101813;--card:#18231c;--ink:#e6efe8;--line:#34473a;--main:#6fc79b;--ok:#1f4a2e;--no:#532a28}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:700px;margin:auto;padding:20px 16px}h1{color:var(--main);line-height:1.3;border-bottom:4px double var(--main);padding-bottom:12px}
+h2{font-size:1.05rem;margin-top:36px}.q,.r{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin:12px 0;white-space:pre-line}
+label{display:block;padding:6px 8px;border-radius:4px;white-space:normal}.ok{background:var(--ok)}.no{background:var(--no)}
+input[type=text],textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+button{font:inherit;width:100%;padding:12px;background:var(--main);color:var(--card);border:0;border-radius:6px;cursor:pointer}
+#out{font-size:1.2rem;font-weight:700;margin:16px 0;white-space:pre-line}</style></head><body><main>
+<h1>Kiểm tra tổng hợp Sơ cấp 1<br>Bài 1-3</h1><input type="text" id="name" placeholder="Họ và tên của bạn">
+<div id="quiz"></div><button id="btn">Nộp bài</button><div id="out" role="status"></div></main><script>
+// Dán link Google Apps Script vào đây để nhận điểm về Google Sheet
+const SHEET_URL="https://script.google.com/macros/s/AKfycbzNSkrXGQ8Wk7Jc1g8_3JEDObqp8LoQlMMFEJ3O6u9GLW_Lrv-BsX02Ls9ueAn82NLe/exec";
+const D=[{"t": "1. 관계가 가장 먼 것을 골라 쓰십시오. Chọn từ không liên quan với các từ còn lại (2 điểm)", "r": "", "items": [{"q": "1) 관계가 가장 먼 것", "o": ["의사", "간호사", "베트남", "공무원"], "a": 2, "p": 0.5}, {"q": "2) 관계가 가장 먼 것", "o": ["책상", "의자", "칠판", "일본"], "a": 3, "p": 0.5}, {"q": "3) 관계가 가장 먼 것", "o": ["커피", "신문", "우유", "주스"], "a": 1, "p": 0.5}, {"q": "4) 관계가 가장 먼 것", "o": ["도서관", "선생님", "식당", "백화점"], "a": 1, "p": 0.5}]}, {"t": "2. 다음 <보기>에서 맞는 것을 골라 쓰십시오. Chọn và viết ra từ đúng (2 điểm)", "r": "", "items": [{"q": "1) 가: 이것은 (      )입니까?\n나: 한국어 사전입니다.", "o": ["병원", "무엇", "에서", "좋아합니다"], "a": 1, "p": 0.5}, {"q": "2) 가: 의사 선생님이 어디에 있습니까?\n나: (      )에 있습니다.", "o": ["병원", "무엇", "에서", "좋아합니다"], "a": 0, "p": 0.5}, {"q": "3) 가: 무슨 운동을 (      )?\n나: 저는 축구를 좋아합니다.", "o": ["병원", "무엇", "에서", "좋아합니다"], "a": 3, "p": 0.5}, {"q": "4) 저는 도서관(      ) 친구와 공부합니다.", "o": ["병원", "무엇", "에서", "좋아합니다"], "a": 2, "p": 0.5}]}, {"t": "3. 다음 대화에 알맞은 것을 고르세요. Chọn đáp án phù hợp (2 điểm)", "r": "", "items": [{"q": "1) 가: 뚜안 씨는 회사원입니까?\n나: (      ).", "o": ["아니요, 학생입니다", "네, 뚜안입니다"], "a": 0, "p": 0.5}, {"q": "2) 가: (      )?\n나: 도서관입니다.", "o": ["이것은 무엇입니까", "여기는 어디입니까"], "a": 1, "p": 0.5}, {"q": "3) 가: 이것은 시계입니까?\n나: (      ).", "o": ["아니요, 시계가 아닙니다", "아니요, 시계가 없습니다"], "a": 0, "p": 0.5}, {"q": "4) 가: (      )?\n나: 백화점에서 옷을 삽니다.", "o": ["누구를 만납니까", "어디에서 무엇을 합니까"], "a": 1, "p": 0.5}]}, {"t": "4. 다음 대화를 읽고 질문에 맞게 답하십시오. Đọc đoạn hội thoại sau và trả lời câu hỏi (2 điểm)", "r": "민재: 흐엉 씨, 오늘 무엇을 합니까?\n흐엉: 도서관에서 한국어를 공부합니다.\n민재: 도서관이 큽니까?\n흐엉: 네, 큽니다. 그리고 책이 많습니다. 민재 씨는 오늘 무엇을 합니까?\n민재: 저는 식당에서 친구를 만납니다. 비빔밥을 먹습니다.\n흐엉: 비빔밥을 좋아합니까?\n민재: 네, 아주 좋아합니다.", "items": [{"q": "(1) 흐엉 씨는 오늘 어디에서 무엇을 합니까?", "s": "도서관에서 한국어를 공부합니다."}, {"q": "(2) 민재 씨는 오늘 누구를 만납니까?", "s": "친구를 만납니다."}]}, {"t": "5. 다음 글을 읽고 질문에 맞게 답하십시오. Đọc đoạn văn sau và trả lời câu hỏi (2 điểm)", "r": "안녕하세요? 제 이름은 란입니다. 베트남 사람입니다. 저는 대학생입니다.\n저는 학교 기숙사에서 삽니다. 기숙사에 침대와 책상이 있습니다. 컴퓨터는 없습니다.\n학교에 도서관과 식당과 카페가 있습니다. 저는 카페에서 커피를 마십니다. 학교생활이 재미있습니다.", "items": [{"q": "(1) 위 글의 내용과 같은 것을 고르십시오.", "o": ["란 씨는 중국 사람입니다.", "란 씨는 기숙사에서 삽니다.", "기숙사에 식당이 있습니다.", "란 씨는 카페에서 일합니다."], "a": 1, "p": 1}, {"q": "(2) 위 글의 내용과 다른 것을 고르십시오.", "o": ["란 씨는 대학생입니다.", "학교에 도서관이 있습니다.", "기숙사에 컴퓨터가 있습니다.", "란 씨는 카페에서 커피를 마십니다."], "a": 2, "p": 1}]}];const $=s=>document.querySelector(s);
+const el=(tag,cls,text,parent)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e};
+const all=[];
+D.forEach((s,i)=>{const box=$("#quiz");el("h2","",s.t,box);if(i==1)el("div","r","<보기>  "+s.items[0].o.join(" / "),box);if(s.r)el("div","r",s.r,box);
+s.items.forEach(it=>{const d=el("div","q",it.q,box);const n="c"+all.length;
+if(it.o){it.o.forEach((o,j)=>{const l=el("label","","",d);const r=document.createElement("input");r.type="radio";r.name=n;r.value=j;l.append(r," "+o)})}
+else it.t=el("textarea","","",d);all.push({it,d})})});
+$("#btn").onclick=()=>{const name=$("#name").value.trim(),out=$("#out");
+if(!name){out.textContent="Bạn hãy nhập họ tên rồi nộp bài nhé.";$("#name").focus();return}
+const miss=all.filter(({it,d})=>it.o?!d.querySelector("input:checked"):!it.t.value.trim()).length;
+if(miss){out.textContent="Còn "+miss+" câu chưa làm.";return}
+let score=0;const written=[];
+all.forEach(({it,d})=>{if(it.o){const c=d.querySelector("input:checked"),ls=d.querySelectorAll("label");ls[it.a].classList.add("ok");if(+c.value===it.a)score+=it.p;else c.parentNode.classList.add("no");d.querySelectorAll("input").forEach(x=>x.disabled=true)}
+else{written.push(it.t.value.trim());it.t.readOnly=true;el("div","ok","Đáp án mẫu: "+it.s,d)}});
+$("#btn").hidden=true;out.textContent=name+": "+score+"/8 điểm phần trắc nghiệm.\nPhần 4 (2 điểm) giáo viên sẽ chấm.";
+if(SHEET_URL)fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({name:name+" [SC1]",score,written})}).catch(()=>{out.textContent+="\nChưa gửi được điểm, hãy chụp màn hình gửi giáo viên."})};
+const MINUTES = 30;
+const clock = el("div", "", "", document.body);
+clock.style.cssText = "position:fixed;top:8px;right:8px;padding:6px 14px;border-radius:6px;background:var(--main);color:var(--card);font-weight:700";
+const end = Date.now() + MINUTES * 60000;
+
+function tick() {
+  if ($("#btn").hidden) return clearInterval(timer); // đã nộp bài
+  const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+  clock.textContent = "⏰ " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+  if (left > 0) return;
+  clearInterval(timer);
+  if (!$("#name").value.trim()) $("#name").value = "(chưa nhập tên)";
+  all.forEach(({it, d}) => {
+    if (it.t) {
+      if (!it.t.value.trim()) it.t.value = "(chưa làm)";
+    } else if (!d.querySelector("input:checked")) {
+      const s = el("span", "", "", d);
+      s.hidden = true;
+      s.innerHTML = '<input type="radio" value="-1" checked>';
+    }
+  });
+  $("#btn").click(); // hết giờ, tự nộp
+}
+const timer = setInterval(tick, 1000);
+tick();
+</script></body></html>
